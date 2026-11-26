@@ -1,0 +1,8 @@
+{
+  "internalDomain": "copperleaf.example",
+  "roles": {
+    "priya.nair@copperleaf.example": "presenter",
+    "dana.ruiz@copperleaf.example": "executive",
+    "marcus.webb@copperleaf.example": "executive"
+  }
+}

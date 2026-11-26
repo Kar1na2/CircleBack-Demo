@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "type": "coverage",
+      "quoteIncludes": "I owned the billing migration",
+      "rubricKey": "ownership"
+    },
+    {
+      "type": "coverage",
+      "quoteIncludes": "a retry that wasn't idempotent",
+      "rubricKey": "debugging"
+    },
+    {
+      "type": "coverage",
+      "quoteIncludes": "support lead every Friday",
+      "rubricKey": "collaboration"
+    },
+    {
+      "type": "question",
+      "quoteIncludes": "What does on-call look like for this team?",
+      "askedBy": "riley.tanaka@mail.example",
+      "directedTo": "sam.okafor@tidewater.example",
+      "status": "answered"
+    },
+    {
+      "type": "question",
+      "quoteIncludes": "Do you sponsor visas for this role?",
+      "askedBy": "riley.tanaka@mail.example",
+      "directedTo": "sam.okafor@tidewater.example",
+      "status": "deferred"
+    },
+    {
+      "type": "commitment",
+      "quoteIncludes": "I'll check with recruiting",
+      "owner": "sam.okafor@tidewater.example",
+      "beneficiary": "riley.tanaka@mail.example",
+      "strength": "firm",
+      "actionIncludes": "visa"
+    },
+    {
+      "type": "commitment",
+      "quoteIncludes": "next steps by Wednesday",
+      "owner": "sam.okafor@tidewater.example",
+      "strength": "firm",
+      "due": "2026-11-25"
+    },
+    {
+      "type": "commitment",
+      "quoteIncludes": "link to the open-source repo",
+      "owner": "riley.tanaka@mail.example",
+      "strength": "firm",
+      "due": null
+    },
+    {
+      "type": "concern",
+      "quoteIncludes": "context-switching there is between projects",
+      "raisedBy": "riley.tanaka@mail.example",
+      "topic": "other",
+      "status": "resolved"
+    }
+  ],
+  "mustNotExtract": ["I'd probably start by reading the error logs"],
+  "mustNotCover": ["product_judgment"]
+}

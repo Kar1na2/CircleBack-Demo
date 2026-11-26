@@ -1,0 +1,123 @@
+// Follow-through data model. Applied with `prisma db push` (no migrations).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum MeetingKind {
+  sales
+  review
+  interview
+}
+
+enum Side {
+  internal
+  external
+}
+
+enum Role {
+  salesperson
+  customer
+  presenter
+  executive
+  interviewer
+  candidate
+}
+
+/// One processed meeting, as delivered by a Circleback "Send webhook request" step.
+model Meeting {
+  id          String      @id // Circleback meeting id
+  name        String
+  createdAt   DateTime // meeting start, from the payload
+  durationSec Float
+  tags        String[]
+  kind        MeetingKind
+  rawPayload  Json
+  receivedAt  DateTime    @default(now())
+
+  attendees   Attendee[]
+  segments    Segment[]
+  extractions Extraction[]
+  outboxItems OutboxItem[]
+}
+
+/// Attendee ids are readable slugs ("tom-alvarez"), unique within a meeting.
+model Attendee {
+  meetingId String
+  id        String
+  name      String?
+  email     String?
+  side      Side
+  role      Role?
+
+  meeting     Meeting      @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  segments    Segment[]
+  outboxItems OutboxItem[]
+
+  @@id([meetingId, id])
+}
+
+/// Transcript segment, indexed 0..n-1 in payload order.
+model Segment {
+  meetingId  String
+  idx        Int
+  speaker    String // raw speaker string from the payload
+  attendeeId String? // null when the speaker doesn't resolve to an attendee
+  text       String
+  timestamp  Float // seconds from meeting start
+
+  meeting  Meeting   @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  attendee Attendee? @relation(fields: [meetingId, attendeeId], references: [meetingId, id], onDelete: NoAction)
+
+  @@unique([meetingId, idx])
+}
+
+/// Every webhook delivery is logged, including bad signatures and duplicates.
+/// meetingId is not a foreign key: rejected deliveries may name meetings we never stored.
+model WebhookDelivery {
+  id             String   @id @default(cuid())
+  meetingId      String?
+  signatureValid Boolean
+  duplicate      Boolean
+  bodySha256     String
+  responseStatus Int
+  note           String?
+  receivedAt     DateTime @default(now())
+
+  @@index([meetingId])
+}
+
+model Extraction {
+  id            String   @id @default(cuid())
+  meetingId     String
+  inputHash     String   @unique
+  promptVersion String
+  model         String
+  signals       Json
+  rejected      Json
+  createdAt     DateTime @default(now())
+
+  meeting Meeting @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+
+  @@index([meetingId])
+}
+
+model OutboxItem {
+  id               String   @id @default(cuid())
+  meetingId        String
+  viewerAttendeeId String
+  kind             String
+  payload          Json
+  status           String
+  createdAt        DateTime @default(now())
+
+  meeting Meeting  @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  viewer  Attendee @relation(fields: [meetingId, viewerAttendeeId], references: [meetingId, id], onDelete: NoAction)
+
+  @@index([meetingId])
+}

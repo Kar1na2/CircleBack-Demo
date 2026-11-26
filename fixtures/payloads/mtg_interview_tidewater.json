@@ -1,0 +1,281 @@
+{
+  "id": "mtg_interview_tidewater",
+  "name": "Product Engineer interview — Riley Tanaka",
+  "createdAt": "2026-11-19T21:00:00.000Z",
+  "duration": 398,
+  "url": null,
+  "recordingUrl": null,
+  "tags": [
+    "Interview"
+  ],
+  "icalUid": "evt-20261119-interview-riley-tanaka@calendar.tidewater.example",
+  "attendees": [
+    {
+      "name": "Sam Okafor",
+      "email": "sam.okafor@tidewater.example"
+    },
+    {
+      "name": "Riley Tanaka",
+      "email": "riley.tanaka@mail.example"
+    }
+  ],
+  "notes": "## Topics\n- Billing migration project\n- Duplicate charges incident\n- Working with support and design\n\n## Candidate questions\n- On-call rotation\n- Visa sponsorship\n- Project context-switching",
+  "actionItems": [
+    {
+      "id": 1,
+      "title": "Check visa sponsorship",
+      "description": "Ask recruiting about visa sponsorship for this role.",
+      "assignee": {
+        "name": "Sam Okafor",
+        "email": "sam.okafor@tidewater.example"
+      },
+      "status": "PENDING"
+    },
+    {
+      "id": 2,
+      "title": "Share next steps",
+      "description": "Follow up with Riley about next steps.",
+      "assignee": {
+        "name": "Sam Okafor",
+        "email": "sam.okafor@tidewater.example"
+      },
+      "status": "PENDING"
+    },
+    {
+      "id": 3,
+      "title": "Send open-source repo link",
+      "description": "Share the repo link mentioned in the interview.",
+      "assignee": {
+        "name": "Riley Tanaka",
+        "email": "riley.tanaka@mail.example"
+      },
+      "status": "PENDING"
+    }
+  ],
+  "transcript": [
+    {
+      "speaker": "Sam Okafor",
+      "text": "Hi Riley, thanks for joining. I'm Sam, I manage one of the product engineering teams here at Tidewater.",
+      "timestamp": 4.0
+    },
+    {
+      "speaker": "Riley Tanaka",
+      "text": "Hi Sam, nice to meet you. Thanks for having me.",
+      "timestamp": 14.3
+    },
+    {
+      "speaker": "Sam Okafor",
+      "text": "So here's the plan for the next half hour. I'll ask you about a couple of projects you've worked on, and then I'll leave plenty of time at the end for your questions.",
+      "timestamp": 20.8
+    },
+    {
+      "speaker": "Riley Tanaka",
+      "text": "Sounds great.",
+      "timestamp": 38.2
+    },
+    {
+      "speaker": "Sam Okafor",
+      "text": "To start, tell me about a project from your current role that you were responsible for.",
+      "timestamp": 40.5
+    },
+    {
+      "speaker": "Riley Tanaka",
+      "text": "Sure. The biggest one was moving our billing off a homegrown system and onto a payments provider. It touched pretty much every part of the product, from signup to invoices.",
+      "timestamp": 52.5
+    },
+    {
+      "speaker": "Riley Tanaka",
+      "text": "I owned the billing migration from the first spec to the rollout.",
+      "timestamp": 71.0
+    },
+    {
+      "speaker": "Riley Tanaka",
+      "text": "That meant writing the spec, splitting the work between three engineers, and running the cutover itself, which took about six weeks from the first customers to the last.",
+      "timestamp": 77.9
+    },
+    {
+      "speaker": "Sam Okafor",
+      "text": "Okay. Walk me through something that went wrong during that project.",
+      "timestamp": 92.5
+    },
+    {
+      "speaker": "Riley Tanaka",
+      "text": "A couple of weeks into the rollout, a handful of customers wrote in saying they'd been charged twice for the same invoice.",
+      "timestamp": 101.8
+    },
+    {
+      "speaker": "Riley Tanaka",
+      "text": "We pulled the payment logs for those accounts and lined them up against our job queue, and every duplicate happened right after a timeout on the provider's side.",
+      "timestamp": 115.6
+    },
+    {
+      "speaker": "Riley Tanaka",
+      "text": "We traced the duplicate charges to a retry that wasn't idempotent.",
+      "timestamp": 130.3
+    },
+    {
+      "speaker": "Riley Tanaka",
+      "text": "The fix was adding an idempotency key to every charge request. We refunded everyone affected the same day and added an alert for any repeat charge on the same invoice.",
+      "timestamp": 136.7
+    },
+    {
+      "speaker": "Sam Okafor",
+      "text": "Got it. Let me give you a hypothetical. Say a deploy goes out and checkout errors suddenly double. Where would you start?",
+      "timestamp": 152.2
+    },
+    {
+      "speaker": "Riley Tanaka",
+      "text": "Um, I think, I'm not totally sure, but I'd probably start by reading the error logs?",
+      "timestamp": 167.0
+    },
+    {
+      "speaker": "Riley Tanaka",
+      "text": "Then I'd line up the error spike against the deploy timeline, to see whether it's one endpoint or everything.",
+      "timestamp": 175.9
+    },
+    {
+      "speaker": "Sam Okafor",
+      "text": "Okay. Let's switch gears a bit. Tell me about how you've worked with people outside engineering.",
+      "timestamp": 186.5
+    },
+    {
+      "speaker": "Riley Tanaka",
+      "text": "During the migration, support was hearing about billing problems before we were, so I wanted a much tighter loop with them.",
+      "timestamp": 198.3
+    },
+    {
+      "speaker": "Riley Tanaka",
+      "text": "I sat with our support lead every Friday to go through tickets.",
+      "timestamp": 211.3
+    },
+    {
+      "speaker": "Riley Tanaka",
+      "text": "We'd tag anything billing related together, and a few of those sessions turned into small fixes we shipped the next week. I also paired with our designer on the new invoice emails.",
+      "timestamp": 218.1
+    },
+    {
+      "speaker": "Sam Okafor",
+      "text": "Okay, thanks. Tell me a bit about anything you work on outside your day job.",
+      "timestamp": 235.1
+    },
+    {
+      "speaker": "Riley Tanaka",
+      "text": "I maintain a small open-source library for parsing bank statement files. It started as a weekend project, and now a few companies use it in production.",
+      "timestamp": 243.6
+    },
+    {
+      "speaker": "Sam Okafor",
+      "text": "Nice. Okay, those are all my questions. The rest of the time is yours.",
+      "timestamp": 257.8
+    },
+    {
+      "speaker": "Riley Tanaka",
+      "text": "Great, I have a few.",
+      "timestamp": 266.3
+    },
+    {
+      "speaker": "Riley Tanaka",
+      "text": "What does on-call look like for this team?",
+      "timestamp": 270.0
+    },
+    {
+      "speaker": "Sam Okafor",
+      "text": "One week in six, and there's always a secondary on the rotation.",
+      "timestamp": 274.7
+    },
+    {
+      "speaker": "Sam Okafor",
+      "text": "Most weeks are quiet. We also do a short handoff every Monday, so nobody starts their week cold.",
+      "timestamp": 282.1
+    },
+    {
+      "speaker": "Riley Tanaka",
+      "text": "Okay, that sounds manageable.",
+      "timestamp": 292.5
+    },
+    {
+      "speaker": "Riley Tanaka",
+      "text": "Do you sponsor visas for this role?",
+      "timestamp": 295.6
+    },
+    {
+      "speaker": "Sam Okafor",
+      "text": "I'm honestly not sure. I'll check with recruiting and get back to you.",
+      "timestamp": 300.5
+    },
+    {
+      "speaker": "Riley Tanaka",
+      "text": "Thanks, I appreciate that.",
+      "timestamp": 307.9
+    },
+    {
+      "speaker": "Riley Tanaka",
+      "text": "I'm a little worried about how much context-switching there is between projects.",
+      "timestamp": 311.7
+    },
+    {
+      "speaker": "Riley Tanaka",
+      "text": "At my current job I'm often split across three things at once, and it's hard to go deep on any of them.",
+      "timestamp": 319.2
+    },
+    {
+      "speaker": "Sam Okafor",
+      "text": "Fair question. Most people stay on one project for a full quarter.",
+      "timestamp": 331.6
+    },
+    {
+      "speaker": "Sam Okafor",
+      "text": "We plan quarterly, and we try hard not to move people mid-quarter unless something is really on fire.",
+      "timestamp": 339.3
+    },
+    {
+      "speaker": "Riley Tanaka",
+      "text": "That's good to hear. That's all my questions for now.",
+      "timestamp": 349.1
+    },
+    {
+      "speaker": "Sam Okafor",
+      "text": "Great. In terms of process, there's one more round after this one, with two engineers from the team.",
+      "timestamp": 355.3
+    },
+    {
+      "speaker": "Sam Okafor",
+      "text": "You'll hear from us about next steps by Wednesday.",
+      "timestamp": 365.7
+    },
+    {
+      "speaker": "Riley Tanaka",
+      "text": "Sounds good.",
+      "timestamp": 371.7
+    },
+    {
+      "speaker": "Riley Tanaka",
+      "text": "I'll send you the link to the open-source repo I mentioned.",
+      "timestamp": 373.9
+    },
+    {
+      "speaker": "Sam Okafor",
+      "text": "Perfect, thanks. It was great to meet you, Riley.",
+      "timestamp": 380.1
+    },
+    {
+      "speaker": "Riley Tanaka",
+      "text": "You too. Have a good rest of your day.",
+      "timestamp": 385.9
+    }
+  ],
+  "insights": {
+    "Candidate questions": [
+      {
+        "insight": "On-call rotation",
+        "speaker": "Riley Tanaka",
+        "timestamp": 270.0
+      },
+      {
+        "insight": "Visa sponsorship",
+        "speaker": "Riley Tanaka",
+        "timestamp": 295.6
+      }
+    ]
+  }
+}

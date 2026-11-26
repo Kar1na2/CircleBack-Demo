@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "type": "concern",
+      "quoteIncludes": "Eighteen dollars a seat is more than we budgeted",
+      "raisedBy": "tom.alvarez@harborpine.example",
+      "topic": "price",
+      "status": "partially_addressed"
+    },
+    {
+      "type": "commitment",
+      "quoteIncludes": "run that by our CFO",
+      "owner": "tom.alvarez@harborpine.example",
+      "strength": "tentative",
+      "conditionIncludes": "CFO"
+    },
+    {
+      "type": "question",
+      "quoteIncludes": "Does it integrate with NetSuite?",
+      "askedBy": "tom.alvarez@harborpine.example",
+      "directedTo": "maya.chen@ledgerline.example",
+      "status": "deferred"
+    },
+    {
+      "type": "question",
+      "quoteIncludes": "Do you support SSO with Okta?",
+      "askedBy": "tom.alvarez@harborpine.example",
+      "status": "answered"
+    },
+    {
+      "type": "concern",
+      "quoteIncludes": "also talking to Brightspend",
+      "raisedBy": "tom.alvarez@harborpine.example",
+      "topic": "competition",
+      "status": "open"
+    },
+    {
+      "type": "commitment",
+      "quoteIncludes": "security questionnaire by Thursday",
+      "owner": "maya.chen@ledgerline.example",
+      "strength": "firm",
+      "due": "2026-11-19"
+    },
+    {
+      "type": "commitment",
+      "quoteIncludes": "final seat count by Friday",
+      "owner": "tom.alvarez@harborpine.example",
+      "strength": "firm",
+      "due": "2026-11-20"
+    },
+    {
+      "type": "decision",
+      "quoteIncludes": "pilot with your finance team, twelve seats, starting in January",
+      "status": "made"
+    }
+  ],
+  "mustNotExtract": ["if you ever expand to the warehouse teams"]
+}

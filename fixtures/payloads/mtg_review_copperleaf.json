@@ -1,0 +1,265 @@
+{
+  "id": "mtg_review_copperleaf",
+  "name": "Onboarding v2 review",
+  "createdAt": "2026-11-18T23:00:00.000Z",
+  "duration": 395,
+  "url": null,
+  "recordingUrl": null,
+  "tags": [
+    "Review"
+  ],
+  "icalUid": "evt-20261118-onboarding-v2-review@calendar.copperleaf.example",
+  "attendees": [
+    {
+      "name": "Priya Nair",
+      "email": "priya.nair@copperleaf.example"
+    },
+    {
+      "name": "Dana Ruiz",
+      "email": "dana.ruiz@copperleaf.example"
+    },
+    {
+      "name": "Marcus Webb",
+      "email": "marcus.webb@copperleaf.example"
+    }
+  ],
+  "notes": "## Overview\nPriya presented results from the onboarding v2 beta.\n\n## Discussion\n- Median setup time dropped from 34 to 11 minutes for new teams.\n- Migration of existing workspaces has not been tested.\n- Beta expands to 20% of new signups.\n\n## Next steps\n- Rollback plan, design support, sales enablement.",
+  "actionItems": [
+    {
+      "id": 1,
+      "title": "Write rollback plan",
+      "description": "Rollback plan doc for onboarding v2.",
+      "assignee": {
+        "name": "Priya Nair",
+        "email": "priya.nair@copperleaf.example"
+      },
+      "status": "PENDING"
+    },
+    {
+      "id": 2,
+      "title": "Check designer availability",
+      "description": "Ask the design lead about the next two sprints.",
+      "assignee": {
+        "name": "Marcus Webb",
+        "email": "marcus.webb@copperleaf.example"
+      },
+      "status": "PENDING"
+    },
+    {
+      "id": 3,
+      "title": "Brief sales leadership",
+      "description": "Let sales leadership know onboarding is changing.",
+      "assignee": {
+        "name": "Dana Ruiz",
+        "email": "dana.ruiz@copperleaf.example"
+      },
+      "status": "PENDING"
+    }
+  ],
+  "transcript": [
+    {
+      "speaker": "Dana Ruiz",
+      "text": "Okay, I think we're all here. Marcus, glad you made it.",
+      "timestamp": 2.1
+    },
+    {
+      "speaker": "Marcus Webb",
+      "text": "Just barely. I came straight from the incident review, so give me a second to get my notes open.",
+      "timestamp": 8.7
+    },
+    {
+      "speaker": "Dana Ruiz",
+      "text": "No rush. Priya, whenever you're ready, the floor is yours.",
+      "timestamp": 22.9
+    },
+    {
+      "speaker": "Priya Nair",
+      "text": "Thanks. So the goal for today is to walk you both through what we learned from the onboarding v2 beta, and to talk about what it would take to roll it out more widely.",
+      "timestamp": 29.1
+    },
+    {
+      "speaker": "Priya Nair",
+      "text": "Quick reminder of the setup. For the last six weeks, ten percent of new signups got the new flow, which replaces the old nine-step wizard with a short checklist and a sample project that's already filled in.",
+      "timestamp": 47.5
+    },
+    {
+      "speaker": "Priya Nair",
+      "text": "Let me share the dashboard. This first chart is time to complete setup, which we measure from account creation to the first project with at least two members in it.",
+      "timestamp": 67.8
+    },
+    {
+      "speaker": "Priya Nair",
+      "text": "In the beta, new teams finished setup in eleven minutes instead of thirty-four.",
+      "timestamp": 90.4
+    },
+    {
+      "speaker": "Dana Ruiz",
+      "text": "That's a much bigger gap than I expected.",
+      "timestamp": 98.4
+    },
+    {
+      "speaker": "Priya Nair",
+      "text": "Same here, honestly. That's the median, and the spread got tighter too. The slowest quarter of teams used to take over an hour, and in the beta they're closer to twenty minutes.",
+      "timestamp": 103.7
+    },
+    {
+      "speaker": "Priya Nair",
+      "text": "The full funnel breakdown is in the appendix, but the short version is that the drop-off at the workspace naming step basically disappeared.",
+      "timestamp": 121.2
+    },
+    {
+      "speaker": "Priya Nair",
+      "text": "The other number I'd point to is invites. Teams in the new flow invited a second teammate on day one about twice as often, and most of that came from the prompt inside the sample project.",
+      "timestamp": 136.0
+    },
+    {
+      "speaker": "Marcus Webb",
+      "text": "Those numbers look good for new teams. I'm more worried about everyone who's already on the platform.",
+      "timestamp": 158.0
+    },
+    {
+      "speaker": "Marcus Webb",
+      "text": "My concern is migrating existing workspaces. If this breaks their settings, that's a support nightmare.",
+      "timestamp": 167.8
+    },
+    {
+      "speaker": "Priya Nair",
+      "text": "That's fair. The beta only covered brand new workspaces, so we haven't run the migration path against real customer settings yet.",
+      "timestamp": 177.0
+    },
+    {
+      "speaker": "Marcus Webb",
+      "text": "Right. Some of those older workspaces have permission setups that nobody fully understands anymore, including us.",
+      "timestamp": 189.4
+    },
+    {
+      "speaker": "Marcus Webb",
+      "text": "Someday we really should rebuild the whole settings page.",
+      "timestamp": 199.3
+    },
+    {
+      "speaker": "Dana Ruiz",
+      "text": "Let's keep that one for another day.",
+      "timestamp": 205.8
+    },
+    {
+      "speaker": "Marcus Webb",
+      "text": "What's the rollback plan if activation drops?",
+      "timestamp": 210.3
+    },
+    {
+      "speaker": "Priya Nair",
+      "text": "I don't have that written up yet.",
+      "timestamp": 214.9
+    },
+    {
+      "speaker": "Priya Nair",
+      "text": "I'll have a rollback plan doc to you by Tuesday.",
+      "timestamp": 220.1
+    },
+    {
+      "speaker": "Marcus Webb",
+      "text": "Okay. Tuesday works.",
+      "timestamp": 226.6
+    },
+    {
+      "speaker": "Dana Ruiz",
+      "text": "Let me zoom out for a second, because I think the bigger question is how much we invest in this next quarter.",
+      "timestamp": 229.1
+    },
+    {
+      "speaker": "Dana Ruiz",
+      "text": "I like it, but I want to see the activation numbers from the full beta before we commit Q1 headcount to it.",
+      "timestamp": 243.9
+    },
+    {
+      "speaker": "Priya Nair",
+      "text": "That makes sense. The full beta runs through the end of the month, so those numbers will be complete by then.",
+      "timestamp": 256.9
+    },
+    {
+      "speaker": "Dana Ruiz",
+      "text": "For now, let's expand the beta to twenty percent of new signups.",
+      "timestamp": 269.4
+    },
+    {
+      "speaker": "Marcus Webb",
+      "text": "That works for me. It's new signups only, so it doesn't touch the migration question.",
+      "timestamp": 276.5
+    },
+    {
+      "speaker": "Priya Nair",
+      "text": "Great. That's more than I was hoping to get out of today, to be honest.",
+      "timestamp": 285.2
+    },
+    {
+      "speaker": "Priya Nair",
+      "text": "There's one more thing I wanted to raise while I have you both here.",
+      "timestamp": 293.6
+    },
+    {
+      "speaker": "Priya Nair",
+      "text": "Could we get a designer for the next two sprints?",
+      "timestamp": 302.7
+    },
+    {
+      "speaker": "Priya Nair",
+      "text": "Most of the remaining work is empty states and checklist copy, and right now I'm doing those mockups myself, which is slowing everything else down.",
+      "timestamp": 308.8
+    },
+    {
+      "speaker": "Marcus Webb",
+      "text": "Let me check with the design lead and get back to you.",
+      "timestamp": 323.2
+    },
+    {
+      "speaker": "Marcus Webb",
+      "text": "I know the design team is stretched with the billing redesign right now, so I can't promise anything yet.",
+      "timestamp": 330.7
+    },
+    {
+      "speaker": "Dana Ruiz",
+      "text": "One more thing on my side. Sales has been asking what's changing in onboarding, since they demo it every day.",
+      "timestamp": 341.8
+    },
+    {
+      "speaker": "Dana Ruiz",
+      "text": "I'll loop in sales leadership so they know it's coming.",
+      "timestamp": 353.4
+    },
+    {
+      "speaker": "Priya Nair",
+      "text": "That would be great. The sample project looks quite different now, so they'll want to see it before their demos change.",
+      "timestamp": 360.2
+    },
+    {
+      "speaker": "Dana Ruiz",
+      "text": "Okay, I think that covers it from my side.",
+      "timestamp": 372.4
+    },
+    {
+      "speaker": "Marcus Webb",
+      "text": "Same here. Thanks for pulling the numbers together, Priya.",
+      "timestamp": 378.1
+    },
+    {
+      "speaker": "Priya Nair",
+      "text": "Thanks, both of you. Talk soon.",
+      "timestamp": 383.6
+    },
+    {
+      "speaker": "Dana Ruiz",
+      "text": "Thanks, everyone.",
+      "timestamp": 387.9
+    }
+  ],
+  "insights": {
+    "Risks": [
+      {
+        "insight": "Existing workspace migration could break settings.",
+        "speaker": "Marcus Webb",
+        "timestamp": 167.8
+      }
+    ]
+  }
+}

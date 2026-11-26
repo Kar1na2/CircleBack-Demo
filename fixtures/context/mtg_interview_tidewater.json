@@ -1,0 +1,25 @@
+{
+  "internalDomain": "tidewater.example",
+  "roles": {
+    "sam.okafor@tidewater.example": "interviewer",
+    "riley.tanaka@mail.example": "candidate"
+  },
+  "rubric": [
+    {
+      "key": "ownership",
+      "label": "Owned work end to end"
+    },
+    {
+      "key": "debugging",
+      "label": "Debugging production issues"
+    },
+    {
+      "key": "product_judgment",
+      "label": "Product judgment and tradeoffs"
+    },
+    {
+      "key": "collaboration",
+      "label": "Working with design and support"
+    }
+  ]
+}

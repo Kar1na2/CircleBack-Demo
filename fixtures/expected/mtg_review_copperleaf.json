@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "type": "concern",
+      "quoteIncludes": "My concern is migrating existing workspaces",
+      "raisedBy": "marcus.webb@copperleaf.example",
+      "topic": "risk",
+      "status": "open"
+    },
+    {
+      "type": "question",
+      "quoteIncludes": "What's the rollback plan if activation drops?",
+      "askedBy": "marcus.webb@copperleaf.example",
+      "directedTo": "priya.nair@copperleaf.example",
+      "status": "unanswered"
+    },
+    {
+      "type": "commitment",
+      "quoteIncludes": "rollback plan doc to you by Tuesday",
+      "owner": "priya.nair@copperleaf.example",
+      "beneficiary": "marcus.webb@copperleaf.example",
+      "strength": "firm",
+      "due": "2026-11-24"
+    },
+    {
+      "type": "decision",
+      "quoteIncludes": "before we commit Q1 headcount to it",
+      "decidedBy": ["dana.ruiz@copperleaf.example"],
+      "status": "conditional",
+      "conditionIncludes": "activation"
+    },
+    {
+      "type": "decision",
+      "quoteIncludes": "expand the beta to twenty percent of new signups",
+      "decidedBy": ["dana.ruiz@copperleaf.example"],
+      "status": "made"
+    },
+    {
+      "type": "question",
+      "quoteIncludes": "Could we get a designer for the next two sprints?",
+      "askedBy": "priya.nair@copperleaf.example",
+      "directedTo": "marcus.webb@copperleaf.example",
+      "status": "deferred"
+    },
+    {
+      "type": "commitment",
+      "quoteIncludes": "check with the design lead",
+      "owner": "marcus.webb@copperleaf.example",
+      "beneficiary": "priya.nair@copperleaf.example",
+      "strength": "tentative"
+    },
+    {
+      "type": "commitment",
+      "quoteIncludes": "loop in sales leadership",
+      "owner": "dana.ruiz@copperleaf.example",
+      "strength": "firm"
+    }
+  ],
+  "mustNotExtract": ["rebuild the whole settings page"]
+}

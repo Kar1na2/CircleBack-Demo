@@ -1,0 +1,282 @@
+{
+  "id": "mtg_sales_ledgerline",
+  "name": "Ledgerline pilot — Harbor & Pine",
+  "createdAt": "2026-11-17T18:00:00.000Z",
+  "duration": 437,
+  "url": null,
+  "recordingUrl": null,
+  "tags": [
+    "Sales"
+  ],
+  "icalUid": "evt-20261117-ledgerline-harborpine@calendar.ledgerline.example",
+  "attendees": [
+    {
+      "name": "Maya Chen",
+      "email": "maya.chen@ledgerline.example"
+    },
+    {
+      "name": "Tom Alvarez",
+      "email": "tom.alvarez@harborpine.example"
+    }
+  ],
+  "notes": "## Overview\nMaya and Tom reviewed the Harbor & Pine trial, pricing, and a January pilot.\n\n## Discussion\n- Receipt matching and approval digests were the most-used trial features.\n- Standard plan is $18/seat/month; $15 with an annual plan.\n- NetSuite integration to be confirmed by the solutions team. Okta SAML SSO is included.\n\n## Next steps\n- Security questionnaire, final seat count, pilot planning.",
+  "actionItems": [
+    {
+      "id": 1,
+      "title": "Send security questionnaire",
+      "description": "Send the security questionnaire to Tom.",
+      "assignee": {
+        "name": "Maya Chen",
+        "email": "maya.chen@ledgerline.example"
+      },
+      "status": "PENDING"
+    },
+    {
+      "id": 2,
+      "title": "Confirm NetSuite integration",
+      "description": "Check NetSuite support with the solutions team.",
+      "assignee": {
+        "name": "Maya Chen",
+        "email": "maya.chen@ledgerline.example"
+      },
+      "status": "PENDING"
+    },
+    {
+      "id": 3,
+      "title": "Send final seat count",
+      "description": "Share the final pilot seat count.",
+      "assignee": {
+        "name": "Tom Alvarez",
+        "email": "tom.alvarez@harborpine.example"
+      },
+      "status": "PENDING"
+    }
+  ],
+  "transcript": [
+    {
+      "speaker": "Maya Chen",
+      "text": "Hi Tom, good to see you again. Thanks for making time this morning, I know the end of the month gets busy for your team.",
+      "timestamp": 3.4
+    },
+    {
+      "speaker": "Tom Alvarez",
+      "text": "Of course. Sorry I'm a couple of minutes late, our ops standup ran long. We had a carrier issue out of the Oakland yard this morning.",
+      "timestamp": 16.1
+    },
+    {
+      "speaker": "Maya Chen",
+      "text": "No worries at all, I hope that got sorted out. It's a busy stretch for everyone with the holidays coming up.",
+      "timestamp": 29.6
+    },
+    {
+      "speaker": "Tom Alvarez",
+      "text": "It really is. Half my team is already out next week, so I'm trying to get as much lined up as I can before Thanksgiving.",
+      "timestamp": 41.0
+    },
+    {
+      "speaker": "Maya Chen",
+      "text": "Makes sense. So for today, I wanted to recap what your team saw in the trial, walk through pricing, and then figure out what a pilot could actually look like.",
+      "timestamp": 53.4
+    },
+    {
+      "speaker": "Tom Alvarez",
+      "text": "Sounds good. I pulled together some notes from the team on the trial, so I'll share those as we go.",
+      "timestamp": 68.6
+    },
+    {
+      "speaker": "Maya Chen",
+      "text": "Perfect. Let me share my screen. You should be seeing the spend dashboard from your trial workspace, with the last two weeks of activity on the left.",
+      "timestamp": 79.3
+    },
+    {
+      "speaker": "Tom Alvarez",
+      "text": "Yep, I can see it.",
+      "timestamp": 99.0
+    },
+    {
+      "speaker": "Maya Chen",
+      "text": "So across the two weeks, your team pushed a little over four hundred card transactions through it, and receipt matching paired almost all of them automatically. The ones it missed were mostly hotel folios, which tend to come in as long PDFs.",
+      "timestamp": 102.1
+    },
+    {
+      "speaker": "Tom Alvarez",
+      "text": "That lines up with what I heard. Receipt matching was the part people liked most. Right now our AP folks spend the first three days of every month chasing receipts over email, and it's honestly the most painful part of close.",
+      "timestamp": 122.0
+    },
+    {
+      "speaker": "Maya Chen",
+      "text": "Yeah, we hear that a lot. This next view is the approvals queue. Instead of an email for every single expense, managers get one digest each morning and can clear everything under their limit in one pass.",
+      "timestamp": 141.8
+    },
+    {
+      "speaker": "Tom Alvarez",
+      "text": "Our regional managers would like that. They complain about the volume of approval emails constantly, and half the time they're approving from their phones between site visits.",
+      "timestamp": 163.2
+    },
+    {
+      "speaker": "Maya Chen",
+      "text": "And then on the close side, every transaction lands in the categories and GL codes you set up, so by the time you get to month end, the export is basically already coded.",
+      "timestamp": 176.5
+    },
+    {
+      "speaker": "Tom Alvarez",
+      "text": "Okay. That's the piece my controller is going to care about the most, so I'm glad we're seeing it in our own data and not a demo account.",
+      "timestamp": 195.8
+    },
+    {
+      "speaker": "Maya Chen",
+      "text": "Totally. So that's the recap. Let me pull up the pricing we talked about last time.",
+      "timestamp": 209.6
+    },
+    {
+      "speaker": "Maya Chen",
+      "text": "The standard plan is eighteen dollars per seat per month, and that covers cards, approvals, receipt matching and the accounting sync. There's no separate platform fee.",
+      "timestamp": 221.6
+    },
+    {
+      "speaker": "Tom Alvarez",
+      "text": "Eighteen dollars a seat is more than we budgeted for this year.",
+      "timestamp": 235.2
+    },
+    {
+      "speaker": "Maya Chen",
+      "text": "If you commit to an annual plan, I can bring that down to fifteen.",
+      "timestamp": 241.8
+    },
+    {
+      "speaker": "Tom Alvarez",
+      "text": "Maybe. I'd have to run that by our CFO before I can say yes.",
+      "timestamp": 250.1
+    },
+    {
+      "speaker": "Maya Chen",
+      "text": "Totally understood. Annual or monthly both work on our side, so it really comes down to whatever fits your budget cycle.",
+      "timestamp": 257.2
+    },
+    {
+      "speaker": "Tom Alvarez",
+      "text": "Appreciate that. Before we go any further on price, there's one thing on the systems side I need to settle first.",
+      "timestamp": 268.5
+    },
+    {
+      "speaker": "Tom Alvarez",
+      "text": "Does it integrate with NetSuite? That's a dealbreaker for us.",
+      "timestamp": 279.8
+    },
+    {
+      "speaker": "Maya Chen",
+      "text": "I believe it does, but let me confirm with our solutions team and get back to you.",
+      "timestamp": 285.2
+    },
+    {
+      "speaker": "Tom Alvarez",
+      "text": "Okay. We moved our general ledger to NetSuite last year, and I'm not going to ask the team to go back to double entry.",
+      "timestamp": 294.5
+    },
+    {
+      "speaker": "Maya Chen",
+      "text": "That's completely fair. What you saw in the trial was our generic CSV export, so the direct connection is a separate piece.",
+      "timestamp": 306.7
+    },
+    {
+      "speaker": "Tom Alvarez",
+      "text": "Do you support SSO with Okta?",
+      "timestamp": 318.6
+    },
+    {
+      "speaker": "Maya Chen",
+      "text": "Yes, SAML SSO with Okta is included on every plan.",
+      "timestamp": 322.3
+    },
+    {
+      "speaker": "Tom Alvarez",
+      "text": "Good. That was the main thing our IT team asked me to check on.",
+      "timestamp": 328.2
+    },
+    {
+      "speaker": "Tom Alvarez",
+      "text": "We're also talking to Brightspend, so timing matters on our side.",
+      "timestamp": 336.3
+    },
+    {
+      "speaker": "Maya Chen",
+      "text": "I appreciate you being upfront about that. On timing, the step that usually takes longest is the security review, so it helps to start that early.",
+      "timestamp": 342.8
+    },
+    {
+      "speaker": "Maya Chen",
+      "text": "I'll send over our security questionnaire by Thursday.",
+      "timestamp": 355.6
+    },
+    {
+      "speaker": "Tom Alvarez",
+      "text": "That would help. Security review is usually the slowest part of any new vendor for us, so the sooner IT has it the better.",
+      "timestamp": 360.1
+    },
+    {
+      "speaker": "Tom Alvarez",
+      "text": "I'll get you our final seat count by Friday.",
+      "timestamp": 372.8
+    },
+    {
+      "speaker": "Maya Chen",
+      "text": "Perfect. And for the pilot itself, it probably makes sense to start with the same people who were in the trial.",
+      "timestamp": 378.2
+    },
+    {
+      "speaker": "Tom Alvarez",
+      "text": "Right, that'd be the finance team. It's around twelve people, give or take, once I've confirmed the count.",
+      "timestamp": 389.6
+    },
+    {
+      "speaker": "Maya Chen",
+      "text": "So we're agreed on a pilot with your finance team, twelve seats, starting in January.",
+      "timestamp": 398.7
+    },
+    {
+      "speaker": "Tom Alvarez",
+      "text": "Yes, that works for us.",
+      "timestamp": 407.2
+    },
+    {
+      "speaker": "Maya Chen",
+      "text": "Down the road, if you ever expand to the warehouse teams, we could talk volume pricing.",
+      "timestamp": 411.1
+    },
+    {
+      "speaker": "Tom Alvarez",
+      "text": "Good to know, thanks.",
+      "timestamp": 420.2
+    },
+    {
+      "speaker": "Maya Chen",
+      "text": "Sounds good. Thanks again, Tom. Enjoy the time off next week.",
+      "timestamp": 422.7
+    },
+    {
+      "speaker": "Tom Alvarez",
+      "text": "You too, Maya. Talk soon.",
+      "timestamp": 428.9
+    }
+  ],
+  "insights": {
+    "Customer objections": [
+      {
+        "insight": "Per-seat price is above this year's budget.",
+        "speaker": "Tom Alvarez",
+        "timestamp": 235.2
+      }
+    ],
+    "Deal details": [
+      {
+        "insight": {
+          "seats": 12,
+          "team": "Finance",
+          "start": "January"
+        },
+        "speaker": null,
+        "timestamp": null
+      }
+    ]
+  }
+}
