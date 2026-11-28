@@ -184,3 +184,39 @@ pnpm test                                 # 130 tests, no network, no DB
   needed, as type + reason only.
 - The evidence `quote` is an exact substring of `Segment.text` (the same text as the payload transcript).
 - After changing the prompt, the validator or a transcript: `pnpm extract` → `pnpm eval` → `pnpm extract:export` → `pnpm test`.
+
+## Prompt 2: gap check against the actual prompt text (2026-11-28)
+
+The real Prompt 2 text arrived after the work above (both sessions had started from "continue"). This pass
+checked the work against it and fixed only what was missing and mattered. Nothing was redone.
+
+### Gaps against Prompt 2
+| Item | Status | Where / note |
+|---|---|---|
+| 1. Zod union + TS types | done | `lib/signals/schema.ts` |
+| 1. JSON Schema for the LLM | done, differently | `lib/server/extraction/llm-output.ts`, sent as a structured-output format through the SDK's `zodOutputFormat`, not as a tool `input_schema` (see 3) |
+| 1. schema ↔ JSON Schema sync test | **was missing, added** | `tests/llm-schema-sync.test.ts`: same types, fields, nullability, enums and evidence shape, plus a round-trip parse. Breaking `beneficiary`'s nullability and `topic`'s enum on purpose made it fail |
+| 2. Prompt file | partial | Named `lib/server/prompts/extraction.ts`, not `extract.ts`. Exports `PROMPT_VERSION` |
+| 2. Definitions, verbatim quotes, date + weekday, hypotheticals, action rule, neutral summaries, interview rules | done | Weekdays come from a 15-day date → weekday calendar in the user message |
+| 2. "I believe… let me confirm" / "let me check" → question deferred | done in substance | Worded as "said they'd find out and get back"; the literal phrases aren't in the prompt |
+| 2. Strength rules | partial | The tentative examples are "maybe", "I'd have to run it by…" and "I can't promise". "probably" and "let me check" aren't listed. The cached Maya commitment ("let me confirm with our solutions team and get back to you") is `firm`; by Prompt 2's rule it would be `tentative`. Not changed |
+| 2. User message format | partial | `[12] 04:31 tom-alvarez: …` (no parentheses; attendee id instead of the name) |
+| 3. One forced `record_signals` tool, temperature 0 | **not possible** | Probed live on `claude-sonnet-5-5`: `temperature` → 400 "temperature: Extra inputs are not permitted"; forced `tool_choice` → 400 "tool_choice: type "tool" and "any" are not supported for this model." Structured outputs were used instead |
+| 3. Validation pipeline + stable ids, store `{signals, rejected}` | done | `lib/server/extraction/validate.ts`, `run.ts` (the file isn't `lib/server/extract.ts`); also stores `raw`, `servedModel`, `usage` |
+| 4. Modes, `--force`, clear error | done | `lib/server/extraction/run.ts` |
+| 5. `extract`, `extract:export` | done | `scripts/` |
+| 5. `eval` match rule | partial | Matches on the cited *segment* containing `quoteIncludes`, not the *quote*. Re-scoring the cache with the stricter quote rule also gives 25/25 |
+| 5. `eval` table | partial | A ✓/✗ line per item with failure reasons, distractor and mustNotCover lines, extras listed, rejected count with reasons, exit 1 on any failure. It is a list, not a table, and "missing" and "wrong field" are both ✗ with a reason |
+| 6. Quote, interview-guard and action-guard tests | done | `tests/quotes.test.ts`, `tests/validate.test.ts` (fabricated quote, real quote on the wrong segment, banned terms, internal concerns, "Maybe send…") |
+| 6. Tests written by a subagent | **missing, not redone** | The previous session wrote every test itself (0 subagent calls) |
+| Acceptance | done | 7 prompt versions (6 revisions) to reach 25/25. `fixtures/expected` has been unchanged since Prompt 1 (`git log` shows only 7a8cd46). Fixtures exported and committed |
+
+### This pass
+- `pnpm db:reset` (with your consent), `pnpm seed` (3 stored, 3 duplicates, all signatures valid) and
+  `pnpm extract`: the DB now holds only the three v7 rows, loaded from the fixtures with no LLM call.
+- `pnpm eval` 25/25 items, 3/3 meetings · `pnpm test` 137/137 · typecheck and lint clean.
+- **Held-out check** (`fixtures/heldout/`, see its README): a subagent that couldn't read the prompt or the
+  expected files wrote the payload and expected file. One live run: **6/6 pass, 0 extras, 0 rejected**,
+  6668 in / 1582 out tokens. It is not seeded, not in the UI, and not in `pnpm eval`. The runner was a
+  one-off scratch script (not committed): it built the input from the payload and context files the same
+  way the tests do, made one `callExtractionModel` call, then ran `validateRawOutput` and `scoreExtraction`.

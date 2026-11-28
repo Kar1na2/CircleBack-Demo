@@ -1,0 +1,277 @@
+{
+  "id": "mtg_heldout_quillworks",
+  "name": "Ledgerline renewal — Quillworks",
+  "createdAt": "2026-11-16T19:00:00.000Z",
+  "duration": 416,
+  "url": null,
+  "recordingUrl": null,
+  "tags": [
+    "Sales"
+  ],
+  "icalUid": "evt-20261116-ledgerline-quillworks@calendar.ledgerline.example",
+  "attendees": [
+    {
+      "name": "Jordan Lee",
+      "email": "jordan.lee@ledgerline.example"
+    },
+    {
+      "name": "Aisha Rahman",
+      "email": "aisha.rahman@quillworks.example"
+    }
+  ],
+  "notes": "## Overview\nJordan and Aisha reviewed Quillworks' first year on Ledgerline ahead of the December 15 renewal.\n\n## Discussion\n- About 9,000 expenses submitted this year; roughly 90% of receipts matched automatically.\n- Month-end close went from about 8 days to just under 5.\n- 36 of 40 seats active in the last 90 days; renewal to be for 36 seats.\n- Monthly billing is $22/seat; annual is $19/seat billed up front.\n- Possible Toronto studio next year as a separate Canadian entity; multi-entity packaging not yet set.\n\n## Next steps\n- Updated renewal quote.",
+  "actionItems": [
+    {
+      "id": 1,
+      "title": "Send updated renewal quote",
+      "description": "Send Aisha the updated renewal quote for 36 seats.",
+      "assignee": {
+        "name": "Jordan Lee",
+        "email": "jordan.lee@ledgerline.example"
+      },
+      "status": "PENDING"
+    }
+  ],
+  "transcript": [
+    {
+      "speaker": "Jordan Lee",
+      "text": "Hi Aisha, thanks for making time on a Monday. How was your weekend?",
+      "timestamp": 2.6
+    },
+    {
+      "speaker": "Aisha Rahman",
+      "text": "Pretty good, thanks. We set up our booth for the holiday market on Saturday, so I spent most of it carrying boxes of notebooks and wrapping paper around.",
+      "timestamp": 10.2
+    },
+    {
+      "speaker": "Jordan Lee",
+      "text": "Ha, that definitely counts as a workout. The holiday stretch must be your busiest time of year.",
+      "timestamp": 25
+    },
+    {
+      "speaker": "Aisha Rahman",
+      "text": "It is. The stores do about a third of their annual sales between now and New Year's, so finance gets pretty hectic from here on.",
+      "timestamp": 34
+    },
+    {
+      "speaker": "Jordan Lee",
+      "text": "Then let's keep this efficient. Your contract renews on December fifteenth, so today I wanted to look back at how the year went, and then go through seats and terms for the renewal.",
+      "timestamp": 46.9
+    },
+    {
+      "speaker": "Aisha Rahman",
+      "text": "Sounds good. I've got our controller's notes open as well, so I can fill in anything from her side.",
+      "timestamp": 63.9
+    },
+    {
+      "speaker": "Jordan Lee",
+      "text": "Great. Let me share my screen. This is your account overview for the last twelve months, with spend by team on the left.",
+      "timestamp": 74.4
+    },
+    {
+      "speaker": "Aisha Rahman",
+      "text": "Okay, I can see it.",
+      "timestamp": 86.2
+    },
+    {
+      "speaker": "Jordan Lee",
+      "text": "So your team submitted a little over nine thousand expenses this year, and about ninety percent of receipts were matched automatically. Most of the misses were freight invoices that came in as scanned PDFs.",
+      "timestamp": 90.5
+    },
+    {
+      "speaker": "Aisha Rahman",
+      "text": "That tracks. The print shop crew is our heaviest user by far, mostly paper and ink supply runs and freight charges.",
+      "timestamp": 108.2
+    },
+    {
+      "speaker": "Jordan Lee",
+      "text": "Makes sense. We improved how multi-page scans are read in the September release, so freight receipts should be matching more often now than they did in the spring.",
+      "timestamp": 119.5
+    },
+    {
+      "speaker": "Jordan Lee",
+      "text": "And on the close side, based on your export dates, month-end close went from about eight days at the start of the year to a little under five.",
+      "timestamp": 133.9
+    },
+    {
+      "speaker": "Aisha Rahman",
+      "text": "Our controller noticed that too. The morning approval digest made a big difference for the store managers, since most of them were approving things from their phones between shifts.",
+      "timestamp": 149
+    },
+    {
+      "speaker": "Jordan Lee",
+      "text": "Good to hear. One more number on this screen. Thirty-six of your forty seats were active in the last ninety days.",
+      "timestamp": 164.4
+    },
+    {
+      "speaker": "Aisha Rahman",
+      "text": "Right, the other four are people who left over the summer. We just never got around to removing them.",
+      "timestamp": 175.3
+    },
+    {
+      "speaker": "Jordan Lee",
+      "text": "That happens a lot, honestly. People tend to clean up seats at renewal time.",
+      "timestamp": 185.7
+    },
+    {
+      "speaker": "Aisha Rahman",
+      "text": "Before we get into terms, I should be upfront that we've also had a couple of calls with Tallyframe this quarter.",
+      "timestamp": 193.4
+    },
+    {
+      "speaker": "Jordan Lee",
+      "text": "I appreciate you telling me. That's helpful to know going in.",
+      "timestamp": 205
+    },
+    {
+      "speaker": "Aisha Rahman",
+      "text": "If we renew, do our cardholders keep their current cards, or does everyone get reissued?",
+      "timestamp": 211.2
+    },
+    {
+      "speaker": "Jordan Lee",
+      "text": "They keep their current cards. Nothing changes for cardholders at renewal.",
+      "timestamp": 219.8
+    },
+    {
+      "speaker": "Jordan Lee",
+      "text": "Card numbers, spending limits and merchant rules all carry over as they are. The only thing that changes is the term on your invoice.",
+      "timestamp": 226.4
+    },
+    {
+      "speaker": "Aisha Rahman",
+      "text": "Okay, good. That was the first thing the store managers asked me about.",
+      "timestamp": 238.8
+    },
+    {
+      "speaker": "Jordan Lee",
+      "text": "Makes sense. So on seats, you're at forty today, and as we saw, thirty-six of those are in use.",
+      "timestamp": 245.8
+    },
+    {
+      "speaker": "Aisha Rahman",
+      "text": "Let's drop the four unused seats, so the renewal is for thirty-six.",
+      "timestamp": 256.8
+    },
+    {
+      "speaker": "Jordan Lee",
+      "text": "That makes sense. There's no reason to pay for seats nobody is using.",
+      "timestamp": 264.6
+    },
+    {
+      "speaker": "Jordan Lee",
+      "text": "On pricing, you're on monthly billing at twenty-two dollars a seat today, and the annual option works out to nineteen, billed up front.",
+      "timestamp": 271.7
+    },
+    {
+      "speaker": "Aisha Rahman",
+      "text": "Okay. It's useful to have both numbers side by side.",
+      "timestamp": 283.9
+    },
+    {
+      "speaker": "Aisha Rahman",
+      "text": "We went with monthly last year because we weren't sure how many people would actually use it, so it felt like the safer choice at the time.",
+      "timestamp": 290.7
+    },
+    {
+      "speaker": "Aisha Rahman",
+      "text": "There's one more thing I wanted to ask about. We may open a small design studio in Toronto next year, and it would be set up as a separate Canadian entity.",
+      "timestamp": 304.6
+    },
+    {
+      "speaker": "Jordan Lee",
+      "text": "Oh, congratulations. That's a big step.",
+      "timestamp": 320.6
+    },
+    {
+      "speaker": "Aisha Rahman",
+      "text": "Thanks, it's still early days.",
+      "timestamp": 324.9
+    },
+    {
+      "speaker": "Aisha Rahman",
+      "text": "Will multi-entity support be included in our plan next year?",
+      "timestamp": 329
+    },
+    {
+      "speaker": "Jordan Lee",
+      "text": "I don't know yet. Product is still working out how to package it, so let's come back to that one in January.",
+      "timestamp": 334.8
+    },
+    {
+      "speaker": "Aisha Rahman",
+      "text": "Fair enough. The board doesn't vote on the Toronto lease until early December anyway.",
+      "timestamp": 346.2
+    },
+    {
+      "speaker": "Aisha Rahman",
+      "text": "If the board approves the lease, I'll probably add six seats for the Toronto team.",
+      "timestamp": 355
+    },
+    {
+      "speaker": "Jordan Lee",
+      "text": "Understood. Adding seats mid-term is simple, they're just prorated on your next invoice.",
+      "timestamp": 363.4
+    },
+    {
+      "speaker": "Aisha Rahman",
+      "text": "Good to know. The studio team would mostly be designers, so their spend would be pretty light.",
+      "timestamp": 370.7
+    },
+    {
+      "speaker": "Aisha Rahman",
+      "text": "Someday, if we ever bring the wholesale printing in-house, we'd probably want purchase orders in Ledgerline too.",
+      "timestamp": 380.2
+    },
+    {
+      "speaker": "Jordan Lee",
+      "text": "Sure, that's a conversation for another day.",
+      "timestamp": 389.5
+    },
+    {
+      "speaker": "Jordan Lee",
+      "text": "Okay, that covers everything I had.",
+      "timestamp": 393.7
+    },
+    {
+      "speaker": "Jordan Lee",
+      "text": "I'll send you the updated renewal quote by end of day Wednesday.",
+      "timestamp": 398.4
+    },
+    {
+      "speaker": "Aisha Rahman",
+      "text": "Perfect, thank you.",
+      "timestamp": 405.3
+    },
+    {
+      "speaker": "Jordan Lee",
+      "text": "Good luck with the holiday rush, Aisha.",
+      "timestamp": 407.9
+    },
+    {
+      "speaker": "Aisha Rahman",
+      "text": "Thanks, Jordan. Talk soon.",
+      "timestamp": 412
+    }
+  ],
+  "insights": {
+    "Competitors mentioned": [
+      {
+        "insight": "Tallyframe",
+        "speaker": "Aisha Rahman",
+        "timestamp": 193.4
+      }
+    ],
+    "Deal details": [
+      {
+        "insight": {
+          "currentSeats": 40,
+          "renewalSeats": 36,
+          "contractEnd": "2026-12-15"
+        },
+        "speaker": null,
+        "timestamp": null
+      }
+    ]
+  }
+}

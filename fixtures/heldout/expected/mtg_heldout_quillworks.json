@@ -1,0 +1,52 @@
+{
+  "items": [
+    {
+      "type": "concern",
+      "quoteIncludes": "we've also had a couple of calls with Tallyframe this quarter",
+      "raisedBy": "aisha.rahman@quillworks.example",
+      "topic": "competition",
+      "status": "open"
+    },
+    {
+      "type": "question",
+      "quoteIncludes": "do our cardholders keep their current cards, or does everyone get reissued?",
+      "askedBy": "aisha.rahman@quillworks.example",
+      "directedTo": "jordan.lee@ledgerline.example",
+      "status": "answered"
+    },
+    {
+      "type": "decision",
+      "quoteIncludes": "Let's drop the four unused seats, so the renewal is for thirty-six.",
+      "decidedBy": ["aisha.rahman@quillworks.example"],
+      "status": "made"
+    },
+    {
+      "type": "question",
+      "quoteIncludes": "Will multi-entity support be included in our plan next year?",
+      "askedBy": "aisha.rahman@quillworks.example",
+      "directedTo": "jordan.lee@ledgerline.example",
+      "status": "deferred"
+    },
+    {
+      "type": "commitment",
+      "quoteIncludes": "I'll probably add six seats for the Toronto team",
+      "owner": "aisha.rahman@quillworks.example",
+      "strength": "tentative",
+      "conditionIncludes": "lease",
+      "actionIncludes": "seats",
+      "due": null
+    },
+    {
+      "type": "commitment",
+      "quoteIncludes": "I'll send you the updated renewal quote by end of day Wednesday.",
+      "owner": "jordan.lee@ledgerline.example",
+      "beneficiary": "aisha.rahman@quillworks.example",
+      "strength": "firm",
+      "actionIncludes": "quote",
+      "due": "2026-11-18"
+    }
+  ],
+  "mustNotExtract": [
+    "Someday, if we ever bring the wholesale printing in-house, we'd probably want purchase orders in Ledgerline too."
+  ]
+}

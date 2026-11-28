@@ -1,0 +1,7 @@
+{
+  "internalDomain": "ledgerline.example",
+  "roles": {
+    "jordan.lee@ledgerline.example": "salesperson",
+    "aisha.rahman@quillworks.example": "customer"
+  }
+}

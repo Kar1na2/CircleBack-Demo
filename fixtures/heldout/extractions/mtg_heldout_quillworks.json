@@ -1,0 +1,224 @@
+{
+  "meetingId": "mtg_heldout_quillworks",
+  "inputHash": "f824c70c24c2d03773a768249c879c32bc0f327be1acdff948bdca4594db0c33",
+  "promptVersion": "extraction-v7",
+  "model": "claude-sonnet-5-5",
+  "servedModel": "claude-sonnet-5-5",
+  "createdAt": "2026-11-28T11:24:12.209Z",
+  "usage": {
+    "inputTokens": 6668,
+    "outputTokens": 1582
+  },
+  "raw": {
+    "commitments": [
+      {
+        "owner": "jordan-lee",
+        "beneficiary": "aisha-rahman",
+        "action": "Send updated renewal quote",
+        "summary": "Jordan Lee will send Aisha Rahman the updated renewal quote.",
+        "due": "2026-11-18",
+        "strength": "firm",
+        "condition": null,
+        "evidence": [
+          {
+            "segment": 40,
+            "quote": "I'll send you the updated renewal quote by end of day Wednesday."
+          }
+        ]
+      },
+      {
+        "owner": "aisha-rahman",
+        "beneficiary": null,
+        "action": "Add six seats for Toronto team",
+        "summary": "Aisha Rahman may add six seats for a Toronto team after the board's lease vote.",
+        "due": null,
+        "strength": "tentative",
+        "condition": "Board approval of Toronto lease",
+        "evidence": [
+          {
+            "segment": 34,
+            "quote": "If the board approves the lease, I'll probably add six seats for the Toronto team."
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "decidedBy": [
+          "aisha-rahman"
+        ],
+        "status": "made",
+        "condition": null,
+        "summary": "Aisha Rahman decided to drop four unused seats and renew for thirty-six seats.",
+        "evidence": [
+          {
+            "segment": 23,
+            "quote": "Let's drop the four unused seats, so the renewal is for thirty-six."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "askedBy": "aisha-rahman",
+        "directedTo": "jordan-lee",
+        "status": "answered",
+        "summary": "Aisha Rahman asked whether cardholders keep current cards at renewal or get reissued.",
+        "evidence": [
+          {
+            "segment": 18,
+            "quote": "If we renew, do our cardholders keep their current cards, or does everyone get reissued?"
+          }
+        ],
+        "answerEvidence": [
+          {
+            "segment": 19,
+            "quote": "They keep their current cards."
+          }
+        ]
+      },
+      {
+        "askedBy": "aisha-rahman",
+        "directedTo": "jordan-lee",
+        "status": "deferred",
+        "summary": "Aisha Rahman asked whether multi-entity support will be included in her plan next year.",
+        "evidence": [
+          {
+            "segment": 31,
+            "quote": "Will multi-entity support be included in our plan next year?"
+          }
+        ],
+        "answerEvidence": [
+          {
+            "segment": 32,
+            "quote": "let's come back to that one in January"
+          }
+        ]
+      }
+    ],
+    "concerns": [
+      {
+        "raisedBy": "aisha-rahman",
+        "topic": "competition",
+        "status": "open",
+        "summary": "Aisha Rahman said her company has also had calls with Tallyframe this quarter.",
+        "evidence": [
+          {
+            "segment": 16,
+            "quote": "we've also had a couple of calls with Tallyframe this quarter"
+          }
+        ],
+        "resolutionEvidence": []
+      }
+    ],
+    "coverage": []
+  },
+  "signals": [
+    {
+      "type": "commitment",
+      "summary": "Jordan Lee will send Aisha Rahman the updated renewal quote.",
+      "evidence": [
+        {
+          "segment": 40,
+          "quote": "I'll send you the updated renewal quote by end of day Wednesday."
+        }
+      ],
+      "owner": "jordan-lee",
+      "beneficiary": "aisha-rahman",
+      "action": "Send updated renewal quote",
+      "due": "2026-11-18",
+      "strength": "firm",
+      "condition": null,
+      "id": "sig_b4c44fbf6c37"
+    },
+    {
+      "type": "commitment",
+      "summary": "Aisha Rahman may add six seats for a Toronto team after the board's lease vote.",
+      "evidence": [
+        {
+          "segment": 34,
+          "quote": "If the board approves the lease, I'll probably add six seats for the Toronto team."
+        }
+      ],
+      "owner": "aisha-rahman",
+      "beneficiary": null,
+      "action": "Add six seats for Toronto team",
+      "due": null,
+      "strength": "tentative",
+      "condition": "Board approval of Toronto lease",
+      "id": "sig_ff53d3cf5843"
+    },
+    {
+      "type": "decision",
+      "summary": "Aisha Rahman decided to drop four unused seats and renew for thirty-six seats.",
+      "evidence": [
+        {
+          "segment": 23,
+          "quote": "Let's drop the four unused seats, so the renewal is for thirty-six."
+        }
+      ],
+      "decidedBy": [
+        "aisha-rahman"
+      ],
+      "status": "made",
+      "condition": null,
+      "id": "sig_fe70a0a01541"
+    },
+    {
+      "type": "question",
+      "summary": "Aisha Rahman asked whether cardholders keep current cards at renewal or get reissued.",
+      "evidence": [
+        {
+          "segment": 18,
+          "quote": "If we renew, do our cardholders keep their current cards, or does everyone get reissued?"
+        }
+      ],
+      "askedBy": "aisha-rahman",
+      "directedTo": "jordan-lee",
+      "status": "answered",
+      "answerEvidence": [
+        {
+          "segment": 19,
+          "quote": "They keep their current cards."
+        }
+      ],
+      "id": "sig_d8dbd352891d"
+    },
+    {
+      "type": "question",
+      "summary": "Aisha Rahman asked whether multi-entity support will be included in her plan next year.",
+      "evidence": [
+        {
+          "segment": 31,
+          "quote": "Will multi-entity support be included in our plan next year?"
+        }
+      ],
+      "askedBy": "aisha-rahman",
+      "directedTo": "jordan-lee",
+      "status": "deferred",
+      "answerEvidence": [
+        {
+          "segment": 32,
+          "quote": "let's come back to that one in January"
+        }
+      ],
+      "id": "sig_116c05641770"
+    },
+    {
+      "type": "concern",
+      "summary": "Aisha Rahman said her company has also had calls with Tallyframe this quarter.",
+      "evidence": [
+        {
+          "segment": 16,
+          "quote": "we've also had a couple of calls with Tallyframe this quarter"
+        }
+      ],
+      "raisedBy": "aisha-rahman",
+      "topic": "competition",
+      "status": "open",
+      "resolutionEvidence": [],
+      "id": "sig_3ccf86ba8065"
+    }
+  ],
+  "rejected": []
+}
