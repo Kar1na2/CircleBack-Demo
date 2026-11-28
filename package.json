@@ -13,9 +13,13 @@
     "db:push": "prisma db push && prisma generate",
     "db:reset": "prisma db push --force-reset && prisma generate",
     "seed": "tsx scripts/seed.ts",
+    "extract": "tsx --conditions=react-server scripts/extract.ts",
+    "extract:export": "tsx --conditions=react-server scripts/extract-export.ts",
+    "eval": "tsx --conditions=react-server scripts/eval.ts",
     "test": "vitest run"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "1.14.0",
     "@next/env": "^16.4.6",
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",

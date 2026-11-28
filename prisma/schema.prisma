@@ -92,14 +92,18 @@ model WebhookDelivery {
   @@index([meetingId])
 }
 
+/// One LLM extraction per meeting input. inputHash = sha256(transcript + context + PROMPT_VERSION + model).
 model Extraction {
   id            String   @id @default(cuid())
   meetingId     String
   inputHash     String   @unique
   promptVersion String
-  model         String
-  signals       Json
-  rejected      Json
+  model         String // requested model (part of the cache key)
+  servedModel   String? // model the API reports it used
+  raw           Json // the model's structured output, before validation
+  signals       Json // validated Signal[]
+  rejected      Json // RejectedSignal[] (dropped by the validation pipeline, with reasons)
+  usage         Json? // { inputTokens, outputTokens }
   createdAt     DateTime @default(now())
 
   meeting Meeting @relation(fields: [meetingId], references: [id], onDelete: Cascade)

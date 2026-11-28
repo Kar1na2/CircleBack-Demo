@@ -1,0 +1,336 @@
+{
+  "meetingId": "mtg_sales_ledgerline",
+  "inputHash": "6f0b1256c99847a13f1e21e6a0e0251f3ba9a91d518553baa392c19f9c8addee",
+  "promptVersion": "extraction-v7",
+  "model": "claude-sonnet-5-5",
+  "servedModel": "claude-sonnet-5-5",
+  "createdAt": "2026-11-28T10:48:40.025Z",
+  "usage": {
+    "inputTokens": 6637,
+    "outputTokens": 2231
+  },
+  "raw": {
+    "commitments": [
+      {
+        "owner": "maya-chen",
+        "beneficiary": "tom-alvarez",
+        "action": "Confirm NetSuite integration with solutions team",
+        "summary": "Maya Chen will check with the solutions team about NetSuite and get back to Tom Alvarez.",
+        "due": null,
+        "strength": "firm",
+        "condition": null,
+        "evidence": [
+          {
+            "segment": 22,
+            "quote": "let me confirm with our solutions team and get back to you."
+          }
+        ]
+      },
+      {
+        "owner": "maya-chen",
+        "beneficiary": "tom-alvarez",
+        "action": "Send security questionnaire",
+        "summary": "Maya Chen will send Tom Alvarez the security questionnaire by Thursday.",
+        "due": "2026-11-19",
+        "strength": "firm",
+        "condition": null,
+        "evidence": [
+          {
+            "segment": 30,
+            "quote": "I'll send over our security questionnaire by Thursday."
+          }
+        ]
+      },
+      {
+        "owner": "tom-alvarez",
+        "beneficiary": "maya-chen",
+        "action": "Send final seat count",
+        "summary": "Tom Alvarez will send Maya Chen the final seat count by Friday.",
+        "due": "2026-11-20",
+        "strength": "firm",
+        "condition": null,
+        "evidence": [
+          {
+            "segment": 32,
+            "quote": "I'll get you our final seat count by Friday."
+          }
+        ]
+      },
+      {
+        "owner": "tom-alvarez",
+        "beneficiary": "maya-chen",
+        "action": "Run annual pricing by CFO",
+        "summary": "Tom Alvarez would take the annual plan pricing to his CFO before giving an answer.",
+        "due": null,
+        "strength": "tentative",
+        "condition": "CFO approval",
+        "evidence": [
+          {
+            "segment": 18,
+            "quote": "Maybe. I'd have to run that by our CFO before I can say yes."
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "decidedBy": [
+          "maya-chen",
+          "tom-alvarez"
+        ],
+        "status": "made",
+        "condition": null,
+        "summary": "Maya Chen and Tom Alvarez agreed to a January pilot with the finance team at twelve seats.",
+        "evidence": [
+          {
+            "segment": 35,
+            "quote": "So we're agreed on a pilot with your finance team, twelve seats, starting in January."
+          },
+          {
+            "segment": 36,
+            "quote": "Yes, that works for us."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "askedBy": "tom-alvarez",
+        "directedTo": "maya-chen",
+        "status": "deferred",
+        "summary": "Tom Alvarez asked whether the product integrates with NetSuite.",
+        "evidence": [
+          {
+            "segment": 21,
+            "quote": "Does it integrate with NetSuite?"
+          }
+        ],
+        "answerEvidence": [
+          {
+            "segment": 22,
+            "quote": "let me confirm with our solutions team and get back to you."
+          }
+        ]
+      },
+      {
+        "askedBy": "tom-alvarez",
+        "directedTo": "maya-chen",
+        "status": "answered",
+        "summary": "Tom Alvarez asked whether the product supports SSO with Okta.",
+        "evidence": [
+          {
+            "segment": 25,
+            "quote": "Do you support SSO with Okta?"
+          }
+        ],
+        "answerEvidence": [
+          {
+            "segment": 26,
+            "quote": "Yes, SAML SSO with Okta is included on every plan."
+          }
+        ]
+      }
+    ],
+    "concerns": [
+      {
+        "raisedBy": "tom-alvarez",
+        "topic": "price",
+        "status": "partially_addressed",
+        "summary": "Tom Alvarez said the per-seat price is above this year's budget.",
+        "evidence": [
+          {
+            "segment": 16,
+            "quote": "Eighteen dollars a seat is more than we budgeted for this year."
+          }
+        ],
+        "resolutionEvidence": [
+          {
+            "segment": 17,
+            "quote": "If you commit to an annual plan, I can bring that down to fifteen."
+          }
+        ]
+      },
+      {
+        "raisedBy": "tom-alvarez",
+        "topic": "competition",
+        "status": "open",
+        "summary": "Tom Alvarez said his company is also talking to Brightspend, so timing matters.",
+        "evidence": [
+          {
+            "segment": 28,
+            "quote": "We're also talking to Brightspend, so timing matters on our side."
+          }
+        ],
+        "resolutionEvidence": []
+      }
+    ],
+    "coverage": []
+  },
+  "signals": [
+    {
+      "type": "commitment",
+      "summary": "Maya Chen will check with the solutions team about NetSuite and get back to Tom Alvarez.",
+      "evidence": [
+        {
+          "segment": 22,
+          "quote": "let me confirm with our solutions team and get back to you."
+        }
+      ],
+      "owner": "maya-chen",
+      "beneficiary": "tom-alvarez",
+      "action": "Confirm NetSuite integration with solutions team",
+      "due": null,
+      "strength": "firm",
+      "condition": null,
+      "id": "sig_c8d633a69226"
+    },
+    {
+      "type": "commitment",
+      "summary": "Maya Chen will send Tom Alvarez the security questionnaire by Thursday.",
+      "evidence": [
+        {
+          "segment": 30,
+          "quote": "I'll send over our security questionnaire by Thursday."
+        }
+      ],
+      "owner": "maya-chen",
+      "beneficiary": "tom-alvarez",
+      "action": "Send security questionnaire",
+      "due": "2026-11-19",
+      "strength": "firm",
+      "condition": null,
+      "id": "sig_4665573919d1"
+    },
+    {
+      "type": "commitment",
+      "summary": "Tom Alvarez will send Maya Chen the final seat count by Friday.",
+      "evidence": [
+        {
+          "segment": 32,
+          "quote": "I'll get you our final seat count by Friday."
+        }
+      ],
+      "owner": "tom-alvarez",
+      "beneficiary": "maya-chen",
+      "action": "Send final seat count",
+      "due": "2026-11-20",
+      "strength": "firm",
+      "condition": null,
+      "id": "sig_73af5037c777"
+    },
+    {
+      "type": "commitment",
+      "summary": "Tom Alvarez would take the annual plan pricing to his CFO before giving an answer.",
+      "evidence": [
+        {
+          "segment": 18,
+          "quote": "Maybe. I'd have to run that by our CFO before I can say yes."
+        }
+      ],
+      "owner": "tom-alvarez",
+      "beneficiary": "maya-chen",
+      "action": "Run annual pricing by CFO",
+      "due": null,
+      "strength": "tentative",
+      "condition": "CFO approval",
+      "id": "sig_d2826de33cc6"
+    },
+    {
+      "type": "decision",
+      "summary": "Maya Chen and Tom Alvarez agreed to a January pilot with the finance team at twelve seats.",
+      "evidence": [
+        {
+          "segment": 35,
+          "quote": "So we're agreed on a pilot with your finance team, twelve seats, starting in January."
+        },
+        {
+          "segment": 36,
+          "quote": "Yes, that works for us."
+        }
+      ],
+      "decidedBy": [
+        "maya-chen",
+        "tom-alvarez"
+      ],
+      "status": "made",
+      "condition": null,
+      "id": "sig_783fa498f87f"
+    },
+    {
+      "type": "question",
+      "summary": "Tom Alvarez asked whether the product integrates with NetSuite.",
+      "evidence": [
+        {
+          "segment": 21,
+          "quote": "Does it integrate with NetSuite?"
+        }
+      ],
+      "askedBy": "tom-alvarez",
+      "directedTo": "maya-chen",
+      "status": "deferred",
+      "answerEvidence": [
+        {
+          "segment": 22,
+          "quote": "let me confirm with our solutions team and get back to you."
+        }
+      ],
+      "id": "sig_a0f660e263ed"
+    },
+    {
+      "type": "question",
+      "summary": "Tom Alvarez asked whether the product supports SSO with Okta.",
+      "evidence": [
+        {
+          "segment": 25,
+          "quote": "Do you support SSO with Okta?"
+        }
+      ],
+      "askedBy": "tom-alvarez",
+      "directedTo": "maya-chen",
+      "status": "answered",
+      "answerEvidence": [
+        {
+          "segment": 26,
+          "quote": "Yes, SAML SSO with Okta is included on every plan."
+        }
+      ],
+      "id": "sig_0f09c7ac879c"
+    },
+    {
+      "type": "concern",
+      "summary": "Tom Alvarez said the per-seat price is above this year's budget.",
+      "evidence": [
+        {
+          "segment": 16,
+          "quote": "Eighteen dollars a seat is more than we budgeted for this year."
+        }
+      ],
+      "raisedBy": "tom-alvarez",
+      "topic": "price",
+      "status": "partially_addressed",
+      "resolutionEvidence": [
+        {
+          "segment": 17,
+          "quote": "If you commit to an annual plan, I can bring that down to fifteen."
+        }
+      ],
+      "id": "sig_209e1ec0f09b"
+    },
+    {
+      "type": "concern",
+      "summary": "Tom Alvarez said his company is also talking to Brightspend, so timing matters.",
+      "evidence": [
+        {
+          "segment": 28,
+          "quote": "We're also talking to Brightspend, so timing matters on our side."
+        }
+      ],
+      "raisedBy": "tom-alvarez",
+      "topic": "competition",
+      "status": "open",
+      "resolutionEvidence": [],
+      "id": "sig_4e4ec3dfe997"
+    }
+  ],
+  "rejected": []
+}

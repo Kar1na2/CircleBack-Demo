@@ -1,0 +1,310 @@
+{
+  "meetingId": "mtg_interview_tidewater",
+  "inputHash": "88c5a31e8e687c71512ce4cc42c12b6c22b901b6b87c6f4faf202db4a6225ba9",
+  "promptVersion": "extraction-v7",
+  "model": "claude-sonnet-5-5",
+  "servedModel": "claude-sonnet-5-5",
+  "createdAt": "2026-11-28T10:48:59.867Z",
+  "usage": {
+    "inputTokens": 6529,
+    "outputTokens": 2105
+  },
+  "raw": {
+    "commitments": [
+      {
+        "owner": "sam-okafor",
+        "beneficiary": "riley-tanaka",
+        "action": "Check visa sponsorship with recruiting",
+        "summary": "Sam will ask recruiting about visa sponsorship for the role and report back to Riley.",
+        "due": null,
+        "strength": "firm",
+        "condition": null,
+        "evidence": [
+          {
+            "segment": 29,
+            "quote": "I'll check with recruiting and get back to you."
+          }
+        ]
+      },
+      {
+        "owner": "sam-okafor",
+        "beneficiary": "riley-tanaka",
+        "action": "Share next steps with Riley",
+        "summary": "Sam said Riley will hear about next steps by Wednesday.",
+        "due": "2026-11-25",
+        "strength": "firm",
+        "condition": null,
+        "evidence": [
+          {
+            "segment": 37,
+            "quote": "You'll hear from us about next steps by Wednesday."
+          }
+        ]
+      },
+      {
+        "owner": "riley-tanaka",
+        "beneficiary": "sam-okafor",
+        "action": "Send open-source repo link",
+        "summary": "Riley will send Sam the link to the open-source repository mentioned in the interview.",
+        "due": null,
+        "strength": "firm",
+        "condition": null,
+        "evidence": [
+          {
+            "segment": 39,
+            "quote": "I'll send you the link to the open-source repo I mentioned."
+          }
+        ]
+      }
+    ],
+    "decisions": [],
+    "questions": [
+      {
+        "askedBy": "riley-tanaka",
+        "directedTo": "sam-okafor",
+        "status": "answered",
+        "summary": "Riley asked Sam what on-call looks like for the team.",
+        "evidence": [
+          {
+            "segment": 24,
+            "quote": "What does on-call look like for this team?"
+          }
+        ],
+        "answerEvidence": [
+          {
+            "segment": 25,
+            "quote": "One week in six, and there's always a secondary on the rotation."
+          }
+        ]
+      },
+      {
+        "askedBy": "riley-tanaka",
+        "directedTo": "sam-okafor",
+        "status": "deferred",
+        "summary": "Riley asked Sam whether the company sponsors visas for this role.",
+        "evidence": [
+          {
+            "segment": 28,
+            "quote": "Do you sponsor visas for this role?"
+          }
+        ],
+        "answerEvidence": [
+          {
+            "segment": 29,
+            "quote": "I'll check with recruiting and get back to you."
+          }
+        ]
+      }
+    ],
+    "concerns": [
+      {
+        "raisedBy": "riley-tanaka",
+        "topic": "other",
+        "status": "resolved",
+        "summary": "Riley raised the amount of context-switching between projects on the team.",
+        "evidence": [
+          {
+            "segment": 31,
+            "quote": "I'm a little worried about how much context-switching there is between projects."
+          }
+        ],
+        "resolutionEvidence": [
+          {
+            "segment": 33,
+            "quote": "Most people stay on one project for a full quarter."
+          }
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "rubricKey": "ownership",
+        "summary": "Riley described owning a billing migration from spec through rollout.",
+        "evidence": [
+          {
+            "segment": 6,
+            "quote": "I owned the billing migration from the first spec to the rollout."
+          }
+        ]
+      },
+      {
+        "rubricKey": "debugging",
+        "summary": "Riley described tracing duplicate charges during the billing rollout to a non-idempotent retry.",
+        "evidence": [
+          {
+            "segment": 11,
+            "quote": "We traced the duplicate charges to a retry that wasn't idempotent."
+          }
+        ]
+      },
+      {
+        "rubricKey": "collaboration",
+        "summary": "Riley described weekly ticket reviews with the support lead and pairing with a designer.",
+        "evidence": [
+          {
+            "segment": 18,
+            "quote": "I sat with our support lead every Friday to go through tickets."
+          },
+          {
+            "segment": 19,
+            "quote": "I also paired with our designer on the new invoice emails."
+          }
+        ]
+      }
+    ]
+  },
+  "signals": [
+    {
+      "type": "commitment",
+      "summary": "Sam will ask recruiting about visa sponsorship for the role and report back to Riley.",
+      "evidence": [
+        {
+          "segment": 29,
+          "quote": "I'll check with recruiting and get back to you."
+        }
+      ],
+      "owner": "sam-okafor",
+      "beneficiary": "riley-tanaka",
+      "action": "Check visa sponsorship with recruiting",
+      "due": null,
+      "strength": "firm",
+      "condition": null,
+      "id": "sig_3b6f7f730f82"
+    },
+    {
+      "type": "commitment",
+      "summary": "Sam said Riley will hear about next steps by Wednesday.",
+      "evidence": [
+        {
+          "segment": 37,
+          "quote": "You'll hear from us about next steps by Wednesday."
+        }
+      ],
+      "owner": "sam-okafor",
+      "beneficiary": "riley-tanaka",
+      "action": "Share next steps with Riley",
+      "due": "2026-11-25",
+      "strength": "firm",
+      "condition": null,
+      "id": "sig_e44a3ee40cf0"
+    },
+    {
+      "type": "commitment",
+      "summary": "Riley will send Sam the link to the open-source repository mentioned in the interview.",
+      "evidence": [
+        {
+          "segment": 39,
+          "quote": "I'll send you the link to the open-source repo I mentioned."
+        }
+      ],
+      "owner": "riley-tanaka",
+      "beneficiary": "sam-okafor",
+      "action": "Send open-source repo link",
+      "due": null,
+      "strength": "firm",
+      "condition": null,
+      "id": "sig_9a4a7cc979dd"
+    },
+    {
+      "type": "question",
+      "summary": "Riley asked Sam what on-call looks like for the team.",
+      "evidence": [
+        {
+          "segment": 24,
+          "quote": "What does on-call look like for this team?"
+        }
+      ],
+      "askedBy": "riley-tanaka",
+      "directedTo": "sam-okafor",
+      "status": "answered",
+      "answerEvidence": [
+        {
+          "segment": 25,
+          "quote": "One week in six, and there's always a secondary on the rotation."
+        }
+      ],
+      "id": "sig_61173c7ff546"
+    },
+    {
+      "type": "question",
+      "summary": "Riley asked Sam whether the company sponsors visas for this role.",
+      "evidence": [
+        {
+          "segment": 28,
+          "quote": "Do you sponsor visas for this role?"
+        }
+      ],
+      "askedBy": "riley-tanaka",
+      "directedTo": "sam-okafor",
+      "status": "deferred",
+      "answerEvidence": [
+        {
+          "segment": 29,
+          "quote": "I'll check with recruiting and get back to you."
+        }
+      ],
+      "id": "sig_751b3879ecf8"
+    },
+    {
+      "type": "concern",
+      "summary": "Riley raised the amount of context-switching between projects on the team.",
+      "evidence": [
+        {
+          "segment": 31,
+          "quote": "I'm a little worried about how much context-switching there is between projects."
+        }
+      ],
+      "raisedBy": "riley-tanaka",
+      "topic": "other",
+      "status": "resolved",
+      "resolutionEvidence": [
+        {
+          "segment": 33,
+          "quote": "Most people stay on one project for a full quarter."
+        }
+      ],
+      "id": "sig_caa62ff9192a"
+    },
+    {
+      "type": "coverage",
+      "summary": "Riley described owning a billing migration from spec through rollout.",
+      "evidence": [
+        {
+          "segment": 6,
+          "quote": "I owned the billing migration from the first spec to the rollout."
+        }
+      ],
+      "rubricKey": "ownership",
+      "id": "sig_e9211503e425"
+    },
+    {
+      "type": "coverage",
+      "summary": "Riley described tracing duplicate charges during the billing rollout to a non-idempotent retry.",
+      "evidence": [
+        {
+          "segment": 11,
+          "quote": "We traced the duplicate charges to a retry that wasn't idempotent."
+        }
+      ],
+      "rubricKey": "debugging",
+      "id": "sig_f73d5188be00"
+    },
+    {
+      "type": "coverage",
+      "summary": "Riley described weekly ticket reviews with the support lead and pairing with a designer.",
+      "evidence": [
+        {
+          "segment": 18,
+          "quote": "I sat with our support lead every Friday to go through tickets."
+        },
+        {
+          "segment": 19,
+          "quote": "I also paired with our designer on the new invoice emails."
+        }
+      ],
+      "rubricKey": "collaboration",
+      "id": "sig_ffd2ac3b7101"
+    }
+  ],
+  "rejected": []
+}
