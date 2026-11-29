@@ -1,21 +1,21 @@
 {
   "meetingId": "mtg_interview_tidewater",
-  "inputHash": "526bca25ad6870714fffe4238e1f94224e0d0c0808c4bf6509e0eb11489cfee0",
-  "promptVersion": "extraction-v8",
+  "inputHash": "42faa6a4bc7ab653178167e34e77a09d41c47130ff0a42350b241860db9d9ff3",
+  "promptVersion": "extraction-v9",
   "model": "claude-sonnet-5-5",
   "servedModel": "claude-sonnet-5-5",
-  "createdAt": "2026-11-28T11:34:02.018Z",
+  "createdAt": "2026-11-29T08:08:47.687Z",
   "usage": {
-    "inputTokens": 6652,
-    "outputTokens": 2015
+    "inputTokens": 6758,
+    "outputTokens": 2169
   },
   "raw": {
     "commitments": [
       {
         "owner": "sam-okafor",
         "beneficiary": "riley-tanaka",
-        "action": "Check visa sponsorship with recruiting",
-        "summary": "Sam will ask recruiting about visa sponsorship for the role and get back to Riley.",
+        "action": "Check with recruiting on visa sponsorship",
+        "summary": "Sam Okafor will check with recruiting about visa sponsorship and get back to Riley Tanaka.",
         "due": null,
         "strength": "firm",
         "condition": null,
@@ -29,8 +29,8 @@
       {
         "owner": "sam-okafor",
         "beneficiary": "riley-tanaka",
-        "action": "Share next steps",
-        "summary": "Sam will tell Riley about next steps by Wednesday.",
+        "action": "Update Riley on next steps",
+        "summary": "Sam Okafor said Riley Tanaka will hear about next steps by Wednesday.",
         "due": "2026-11-25",
         "strength": "firm",
         "condition": null,
@@ -44,8 +44,8 @@
       {
         "owner": "riley-tanaka",
         "beneficiary": "sam-okafor",
-        "action": "Send open-source repo link",
-        "summary": "Riley will send Sam the link to the open-source repository she mentioned.",
+        "action": "Send link to open-source repo",
+        "summary": "Riley Tanaka will send Sam Okafor the link to the open-source repo mentioned.",
         "due": null,
         "strength": "firm",
         "condition": null,
@@ -63,7 +63,7 @@
         "askedBy": "riley-tanaka",
         "directedTo": "sam-okafor",
         "status": "answered",
-        "summary": "Riley asked what on-call looks like for the team.",
+        "summary": "Riley Tanaka asked what on-call looks like for the team.",
         "evidence": [
           {
             "segment": 24,
@@ -81,7 +81,7 @@
         "askedBy": "riley-tanaka",
         "directedTo": "sam-okafor",
         "status": "deferred",
-        "summary": "Riley asked whether the company sponsors visas for this role.",
+        "summary": "Riley Tanaka asked whether the company sponsors visas for this role.",
         "evidence": [
           {
             "segment": 28,
@@ -101,7 +101,7 @@
         "raisedBy": "riley-tanaka",
         "topic": "other",
         "status": "resolved",
-        "summary": "Riley raised the amount of context-switching between projects on the team.",
+        "summary": "Riley Tanaka raised context-switching between projects as a concern.",
         "evidence": [
           {
             "segment": 31,
@@ -112,6 +112,10 @@
           {
             "segment": 33,
             "quote": "Most people stay on one project for a full quarter."
+          },
+          {
+            "segment": 34,
+            "quote": "We plan quarterly, and we try hard not to move people mid-quarter unless something is really on fire."
           }
         ]
       }
@@ -133,7 +137,7 @@
       },
       {
         "rubricKey": "debugging",
-        "summary": "Riley described tracing duplicate charges in production to a non-idempotent retry and fixing it.",
+        "summary": "Riley described tracing duplicate charges during the rollout to a non-idempotent retry and the fix.",
         "evidence": [
           {
             "segment": 11,
@@ -164,7 +168,7 @@
   "signals": [
     {
       "type": "commitment",
-      "summary": "Sam will ask recruiting about visa sponsorship for the role and get back to Riley.",
+      "summary": "Sam Okafor will check with recruiting about visa sponsorship and get back to Riley Tanaka.",
       "evidence": [
         {
           "segment": 29,
@@ -173,15 +177,15 @@
       ],
       "owner": "sam-okafor",
       "beneficiary": "riley-tanaka",
-      "action": "Check visa sponsorship with recruiting",
+      "action": "Check with recruiting on visa sponsorship",
       "due": null,
       "strength": "firm",
       "condition": null,
-      "id": "sig_ba88ed7f87f3"
+      "id": "sig_9b1309dbce1e"
     },
     {
       "type": "commitment",
-      "summary": "Sam will tell Riley about next steps by Wednesday.",
+      "summary": "Sam Okafor said Riley Tanaka will hear about next steps by Wednesday.",
       "evidence": [
         {
           "segment": 37,
@@ -190,15 +194,15 @@
       ],
       "owner": "sam-okafor",
       "beneficiary": "riley-tanaka",
-      "action": "Share next steps",
+      "action": "Update Riley on next steps",
       "due": "2026-11-25",
       "strength": "firm",
       "condition": null,
-      "id": "sig_c93d8d6fbbdd"
+      "id": "sig_0dccfa928de5"
     },
     {
       "type": "commitment",
-      "summary": "Riley will send Sam the link to the open-source repository she mentioned.",
+      "summary": "Riley Tanaka will send Sam Okafor the link to the open-source repo mentioned.",
       "evidence": [
         {
           "segment": 39,
@@ -207,15 +211,15 @@
       ],
       "owner": "riley-tanaka",
       "beneficiary": "sam-okafor",
-      "action": "Send open-source repo link",
+      "action": "Send link to open-source repo",
       "due": null,
       "strength": "firm",
       "condition": null,
-      "id": "sig_faa98974dd80"
+      "id": "sig_57ef893ce485"
     },
     {
       "type": "question",
-      "summary": "Riley asked what on-call looks like for the team.",
+      "summary": "Riley Tanaka asked what on-call looks like for the team.",
       "evidence": [
         {
           "segment": 24,
@@ -231,11 +235,11 @@
           "quote": "One week in six, and there's always a secondary on the rotation."
         }
       ],
-      "id": "sig_3cf39b062537"
+      "id": "sig_5a396ea341ca"
     },
     {
       "type": "question",
-      "summary": "Riley asked whether the company sponsors visas for this role.",
+      "summary": "Riley Tanaka asked whether the company sponsors visas for this role.",
       "evidence": [
         {
           "segment": 28,
@@ -251,11 +255,11 @@
           "quote": "I'll check with recruiting and get back to you."
         }
       ],
-      "id": "sig_7668574b79cb"
+      "id": "sig_5b5702ff01b3"
     },
     {
       "type": "concern",
-      "summary": "Riley raised the amount of context-switching between projects on the team.",
+      "summary": "Riley Tanaka raised context-switching between projects as a concern.",
       "evidence": [
         {
           "segment": 31,
@@ -269,9 +273,13 @@
         {
           "segment": 33,
           "quote": "Most people stay on one project for a full quarter."
+        },
+        {
+          "segment": 34,
+          "quote": "We plan quarterly, and we try hard not to move people mid-quarter unless something is really on fire."
         }
       ],
-      "id": "sig_caa62ff9192a"
+      "id": "sig_683216534f2e"
     },
     {
       "type": "coverage",
@@ -291,7 +299,7 @@
     },
     {
       "type": "coverage",
-      "summary": "Riley described tracing duplicate charges in production to a non-idempotent retry and fixing it.",
+      "summary": "Riley described tracing duplicate charges during the rollout to a non-idempotent retry and the fix.",
       "evidence": [
         {
           "segment": 11,
@@ -303,7 +311,7 @@
         }
       ],
       "rubricKey": "debugging",
-      "id": "sig_c163f2c93e05"
+      "id": "sig_d3393bce7bcd"
     },
     {
       "type": "coverage",

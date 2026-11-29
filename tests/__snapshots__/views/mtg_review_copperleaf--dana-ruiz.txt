@@ -1,14 +1,14 @@
 ■ Onboarding v2 review · Wed, Nov 18, 2026 15:00 PT
   Viewing as Dana Ruiz · Executive · Internal
   Your decisions
-    04:03  decision    Dana will decide on committing Q1 headcount after seeing full beta activation numbers. · conditional · condition: Full-beta activation numbers · by You
-    04:29  decision    Dana decided to expand the beta to twenty percent of new signups. · made · by You
+    04:03  decision    Dana Ruiz will decide on committing Q1 headcount after seeing full beta activation numbers. · conditional · condition: Activation numbers from the full beta · by You
+    04:29  decision    Expand the beta to twenty percent of new signups. · made · by You
   What you asked for
     Nothing here
   Owed to you or the team
     03:40  commitment  Priya: Send rollback plan doc · due Tue, Nov 24 · firm · for Marcus · ← Marcus asked: "What's the rollback plan if activation drops?" 03:30 (unanswered)
-    05:23  commitment  Marcus: Check with design lead on designer · firm · for Priya · ← Priya asked: "Could we get a designer for the next two sprints?" 05:02 (deferred)
+    05:23  commitment  Marcus: Check with design lead about designer · firm · for Priya · ← Priya asked: "Could we get a designer for the next two sprints?" 05:02 (deferred)
   Your follow-ups
-    05:53  commitment  You: Loop in sales leadership · firm · for Priya
+    05:53  commitment  You: Loop in sales leadership · firm
   Open concerns
-    02:47  concern     [risk] Marcus is concerned that migrating existing workspaces could break their settings and create support load. · open
+    02:47  concern     [risk] Marcus Webb is concerned that migrating existing workspaces could break their settings and create support load. · open

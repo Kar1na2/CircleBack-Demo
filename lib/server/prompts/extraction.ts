@@ -3,7 +3,7 @@ import { BANNED_EVALUATIVE_TERMS } from "@/lib/server/guards";
 import type { ExtractionInput } from "@/lib/server/extraction/input";
 
 /** Bump whenever the prompt text or the output schema changes: it is part of the cache key. */
-export const PROMPT_VERSION = "extraction-v8";
+export const PROMPT_VERSION = "extraction-v9";
 
 export const MEETING_TIME_ZONE = "America/Los_Angeles";
 
@@ -41,6 +41,7 @@ Every item cites one to three transcript lines in evidence: the segment number a
 
 ## Writing
 - summary: one short sentence of at most 20 words (aim for about 12), third person, plain and neutral, using people's names. Say what the item is; don't restate the answer or the resolution, which have their own evidence. No adjectives or adverbs describing people, and no judgment of anyone.
+- A question's summary includes any stakes the asker states in the same segment as the question, briefly and in their terms: "Does it support X? That's a dealbreaker for us." becomes "…asked whether it supports X and said it's a dealbreaker". Only stakes in that same segment; reasons given in later lines stay out of the summary.
 - Text only: never describe emotion, sentiment, mood, tone, confidence, hesitation, engagement or delivery. Report what was said, not how it was said.
 - Refer to attendees by the id shown in the attendee list.
 

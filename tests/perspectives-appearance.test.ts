@@ -66,7 +66,7 @@ describe("a signal appears at most once per view", () => {
   it("the first section that claims a signal keeps it (Maya: NetSuite question and Tom's CFO step stay in Deal blockers)", () => {
     const maya = internal("mtg_sales_ledgerline", "maya-chen");
     const blockers = section(maya, "Deal blockers").items;
-    const cfo = blockers.find((i) => i.type === "commitment" && i.action === "Run annual pricing past CFO");
+    const cfo = blockers.find((i) => i.type === "commitment" && i.evidence[0].quote.includes("run that by our CFO"));
     const netsuite = blockers.find(
       (i): i is Extract<typeof i, { type: "question" }> => i.type === "question" && i.evidence[0].quote.includes("NetSuite"),
     );
@@ -135,7 +135,9 @@ describe("the paired question is attached wherever the commitment appears (inter
 
   it("an unpaired commitment carries no question", () => {
     const sam = internal("mtg_interview_tidewater", "sam-okafor");
-    const nextSteps = section(sam, "Your follow-ups").items.find((i) => i.type === "commitment" && i.action === "Share next steps");
+    const nextSteps = section(sam, "Your follow-ups").items.find(
+      (i) => i.type === "commitment" && i.evidence[0].quote.includes("next steps by Wednesday"),
+    );
     expect(nextSteps).toMatchObject({ pairedQuestion: null });
   });
 });

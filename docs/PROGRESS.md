@@ -380,3 +380,19 @@ pnpm typecheck       # also enforces the @ts-expect-error leak checks
   Riley's shows Sam's, Tom's decision says Agreed. Three assertions in the subagent's `perspectives-leak.test.ts` were
   updated to the revised field table (concern whitelist + `resolutionEvidence`, decision status mapping, internal-only
   key list). Nothing else in its tests changed, and all its pairing and guard tests passed unchanged.
+
+### Prompt v9 (question stakes): accepted by you after reviewing the signal diff (2026-11-29)
+- `lib/server/prompts/extraction.ts` → `extraction-v9`. A question's summary now includes stakes the asker states in the
+  same segment (generic example in the prompt, not the fixture line). CLAUDE.md's Signals `summary` bullet says the same.
+- `pnpm extract --force`: 3 live calls, 0 rejected (6866/2391, 6582/1003, 6758/2169 tokens in/out).
+  `pnpm eval` 25/25, 3/3. Exported to `fixtures/extractions/`, snapshots updated, `pnpm test` 298/298.
+- The diff against v8 is 6 question-summary changes plus 32 other changes. It was held for your review, and you accepted v8 → v9 as is. The ones that
+  matter: Tom's CFO commitment beneficiary maya-chen → null (and action "Run annual pricing by CFO"); Dana's loop-in
+  beneficiary priya-nair → null (it leaves Priya's "Waiting on others"); Q1 condition "Full-beta activation numbers" →
+  "Activation numbers from the full beta"; the expand-beta decision summary lost its subject ("Expand the beta to …");
+  several quotes lost a trailing period or a leading word ("Yes," on the SSO answer, "So" on the pilot decision);
+  Riley's concern gained a second resolution quote (seg 34); summaries in the review and interview now use full names.
+  Tom's and Riley's views change too (actions, decision summary, the SSO reply quote).
+- The NetSuite summary says "said it's a dealbreaker", but its evidence quote is still only "Does it integrate with
+  NetSuite?". The stakes are in the cited segment, not in the quoted span.
+- `fixtures/heldout/extraction.json` is stale under v9. `pnpm eval:heldout` needs one live call (`--live`) to refresh.

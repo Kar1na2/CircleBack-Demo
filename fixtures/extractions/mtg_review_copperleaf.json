@@ -1,13 +1,13 @@
 {
   "meetingId": "mtg_review_copperleaf",
-  "inputHash": "8176b3606876e45ea5d90a2ef0786068c262273a44a3a6c9dba4660793e18423",
-  "promptVersion": "extraction-v8",
+  "inputHash": "23874f52221e40a543340b75504a0deedb940509afc67e8ff327d759ebb6d690",
+  "promptVersion": "extraction-v9",
   "model": "claude-sonnet-5-5",
   "servedModel": "claude-sonnet-5-5",
-  "createdAt": "2026-11-28T11:33:49.888Z",
+  "createdAt": "2026-11-29T08:08:33.800Z",
   "usage": {
-    "inputTokens": 6476,
-    "outputTokens": 985
+    "inputTokens": 6582,
+    "outputTokens": 1003
   },
   "raw": {
     "commitments": [
@@ -15,7 +15,7 @@
         "owner": "priya-nair",
         "beneficiary": "marcus-webb",
         "action": "Send rollback plan doc",
-        "summary": "Priya will deliver a rollback plan document to Marcus by Tuesday.",
+        "summary": "Priya Nair will get Marcus Webb a rollback plan doc by Tuesday.",
         "due": "2026-11-24",
         "strength": "firm",
         "condition": null,
@@ -29,8 +29,8 @@
       {
         "owner": "marcus-webb",
         "beneficiary": "priya-nair",
-        "action": "Check with design lead on designer",
-        "summary": "Marcus will check with the design lead about a designer and report back to Priya.",
+        "action": "Check with design lead about designer",
+        "summary": "Marcus Webb will check with the design lead about a designer and get back to Priya Nair.",
         "due": null,
         "strength": "firm",
         "condition": null,
@@ -43,9 +43,9 @@
       },
       {
         "owner": "dana-ruiz",
-        "beneficiary": "priya-nair",
+        "beneficiary": null,
         "action": "Loop in sales leadership",
-        "summary": "Dana will inform sales leadership about the upcoming onboarding changes.",
+        "summary": "Dana Ruiz will inform sales leadership that the onboarding change is coming.",
         "due": null,
         "strength": "firm",
         "condition": null,
@@ -64,11 +64,11 @@
         ],
         "status": "made",
         "condition": null,
-        "summary": "Dana decided to expand the beta to twenty percent of new signups.",
+        "summary": "Expand the beta to twenty percent of new signups.",
         "evidence": [
           {
             "segment": 24,
-            "quote": "let's expand the beta to twenty percent of new signups."
+            "quote": "let's expand the beta to twenty percent of new signups"
           }
         ]
       },
@@ -77,8 +77,8 @@
           "dana-ruiz"
         ],
         "status": "conditional",
-        "condition": "Full-beta activation numbers",
-        "summary": "Dana will decide on committing Q1 headcount after seeing full beta activation numbers.",
+        "condition": "Activation numbers from the full beta",
+        "summary": "Dana Ruiz will decide on committing Q1 headcount after seeing full beta activation numbers.",
         "evidence": [
           {
             "segment": 22,
@@ -92,7 +92,7 @@
         "askedBy": "marcus-webb",
         "directedTo": "priya-nair",
         "status": "unanswered",
-        "summary": "Marcus asked what the rollback plan is if activation drops.",
+        "summary": "Marcus Webb asked what the rollback plan is if activation drops.",
         "evidence": [
           {
             "segment": 17,
@@ -105,7 +105,7 @@
         "askedBy": "priya-nair",
         "directedTo": "marcus-webb",
         "status": "deferred",
-        "summary": "Priya asked whether a designer could be assigned for the next two sprints.",
+        "summary": "Priya Nair asked whether the team could get a designer for the next two sprints.",
         "evidence": [
           {
             "segment": 28,
@@ -125,7 +125,7 @@
         "raisedBy": "marcus-webb",
         "topic": "risk",
         "status": "open",
-        "summary": "Marcus is concerned that migrating existing workspaces could break their settings and create support load.",
+        "summary": "Marcus Webb is concerned that migrating existing workspaces could break their settings and create support load.",
         "evidence": [
           {
             "segment": 12,
@@ -140,7 +140,7 @@
   "signals": [
     {
       "type": "commitment",
-      "summary": "Priya will deliver a rollback plan document to Marcus by Tuesday.",
+      "summary": "Priya Nair will get Marcus Webb a rollback plan doc by Tuesday.",
       "evidence": [
         {
           "segment": 19,
@@ -153,11 +153,11 @@
       "due": "2026-11-24",
       "strength": "firm",
       "condition": null,
-      "id": "sig_e35cc9a77f8c"
+      "id": "sig_bf6e40bf42e9"
     },
     {
       "type": "commitment",
-      "summary": "Marcus will check with the design lead about a designer and report back to Priya.",
+      "summary": "Marcus Webb will check with the design lead about a designer and get back to Priya Nair.",
       "evidence": [
         {
           "segment": 30,
@@ -166,15 +166,15 @@
       ],
       "owner": "marcus-webb",
       "beneficiary": "priya-nair",
-      "action": "Check with design lead on designer",
+      "action": "Check with design lead about designer",
       "due": null,
       "strength": "firm",
       "condition": null,
-      "id": "sig_e86caa08f4c3"
+      "id": "sig_153efb3df31a"
     },
     {
       "type": "commitment",
-      "summary": "Dana will inform sales leadership about the upcoming onboarding changes.",
+      "summary": "Dana Ruiz will inform sales leadership that the onboarding change is coming.",
       "evidence": [
         {
           "segment": 33,
@@ -182,20 +182,20 @@
         }
       ],
       "owner": "dana-ruiz",
-      "beneficiary": "priya-nair",
+      "beneficiary": null,
       "action": "Loop in sales leadership",
       "due": null,
       "strength": "firm",
       "condition": null,
-      "id": "sig_a2348af85c2d"
+      "id": "sig_d596e2ff9591"
     },
     {
       "type": "decision",
-      "summary": "Dana decided to expand the beta to twenty percent of new signups.",
+      "summary": "Expand the beta to twenty percent of new signups.",
       "evidence": [
         {
           "segment": 24,
-          "quote": "let's expand the beta to twenty percent of new signups."
+          "quote": "let's expand the beta to twenty percent of new signups"
         }
       ],
       "decidedBy": [
@@ -203,11 +203,11 @@
       ],
       "status": "made",
       "condition": null,
-      "id": "sig_1fb0f50eac99"
+      "id": "sig_e511124b0d75"
     },
     {
       "type": "decision",
-      "summary": "Dana will decide on committing Q1 headcount after seeing full beta activation numbers.",
+      "summary": "Dana Ruiz will decide on committing Q1 headcount after seeing full beta activation numbers.",
       "evidence": [
         {
           "segment": 22,
@@ -218,12 +218,12 @@
         "dana-ruiz"
       ],
       "status": "conditional",
-      "condition": "Full-beta activation numbers",
-      "id": "sig_0a8e118c8ac6"
+      "condition": "Activation numbers from the full beta",
+      "id": "sig_a878aa10af51"
     },
     {
       "type": "question",
-      "summary": "Marcus asked what the rollback plan is if activation drops.",
+      "summary": "Marcus Webb asked what the rollback plan is if activation drops.",
       "evidence": [
         {
           "segment": 17,
@@ -234,11 +234,11 @@
       "directedTo": "priya-nair",
       "status": "unanswered",
       "answerEvidence": [],
-      "id": "sig_bacc4fa38542"
+      "id": "sig_67d6205f5666"
     },
     {
       "type": "question",
-      "summary": "Priya asked whether a designer could be assigned for the next two sprints.",
+      "summary": "Priya Nair asked whether the team could get a designer for the next two sprints.",
       "evidence": [
         {
           "segment": 28,
@@ -254,11 +254,11 @@
           "quote": "Let me check with the design lead and get back to you."
         }
       ],
-      "id": "sig_67b808dfe77d"
+      "id": "sig_212d11d22d66"
     },
     {
       "type": "concern",
-      "summary": "Marcus is concerned that migrating existing workspaces could break their settings and create support load.",
+      "summary": "Marcus Webb is concerned that migrating existing workspaces could break their settings and create support load.",
       "evidence": [
         {
           "segment": 12,
@@ -269,7 +269,7 @@
       "topic": "risk",
       "status": "open",
       "resolutionEvidence": [],
-      "id": "sig_b2200d3e70dc"
+      "id": "sig_952ee9b7ede7"
     }
   ],
   "rejected": []

@@ -86,7 +86,8 @@ Core ideas the demo must make obvious:
                  Transcript segments are indexed `0..n-1` in payload order. Every signal has:
                  - `id`: stable hash of (type, first evidence segment, normalized summary)
                  - `type`: `commitment | decision | question | concern | coverage`
-                 - `summary`: neutral, ≤ 20 words, third person, **no adjectives describing people**
+                 - `summary`: neutral, ≤ 20 words, third person, **no adjectives describing people**. A question's summary includes any
+                   stakes the asker states in the same segment ("…and said it's a dealbreaker").
                  - `evidence`: 1–3 × `{ segment: number, quote: string }`. The quote must be verbatim from that segment.
 
                  Fields by type:
