@@ -17,6 +17,9 @@ One extra meeting the extraction prompt was never tuned on. It is not seeded, no
 |---|---|---|
 | `extraction-v7` | 2026-11-28 | 6/6 pass, distractor not cited, 0 extras, 0 rejected |
 | `extraction-v8` | 2026-11-28 | **5/6, FAIL**: the multi-entity question came back `unanswered`, expected `deferred` (the reply was "I don't know yet… let's come back to that one in January"). Distractor not cited, 0 extras, 0 rejected |
+| `extraction-v9` | 2026-11-29 | **4/6, FAIL**: the multi-entity question again `unanswered`; the reissue-cards question was right but its quote was trimmed, so the strict quote match missed it |
+| `extraction-v10` | 2026-11-29 | **5/6, FAIL**: multi-entity `unanswered` (v10 was superseded by v11 and never committed) |
+| `extraction-v11` | 2026-11-29 | **4/6, FAIL**: multi-entity `unanswered`, and the tentative "add six seats for Toronto" commitment was not extracted at all (701 output tokens) |
 
 Each row is a single run, scored with the same scorer as `pnpm eval` and reported as is. The prompt was
 never changed in response to this meeting.

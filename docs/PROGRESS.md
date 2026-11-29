@@ -599,7 +599,7 @@ refresh error appeared. Any page error or console error fails the run.
   for Toronto" commitment (not extracted at all), and the multi-entity question is still `unanswered` against an
   expected `deferred`. v10 scored 5/6 on that set, so v11 may generalize worse there. One sample per version.
 
-## Prompt 5 (IN PROGRESS, stopped at the usage limit): proposals, drafts, panel (2026-11-29)
+## Prompt 5: proposed actions, email drafts, README, recording plan (2026-11-29)
 
 ### Done (committed)
 - Schema: `OutboxItem.idempotencyKey @unique`, `approvedAt`, `updatedAt`; new `EmailDraft` table. Applied with
@@ -620,11 +620,47 @@ refresh error appeared. Any page error or console error fails the run.
   approved state that comes from the DB. Server-rendered through the cached page reads.
 - Tests: 357/357 (`proposals.test.ts`, `drafts.test.ts`, `drafts-types.test.ts`). Eval 25/25.
 
-### Not done yet
-- Build plus `pnpm screenshots` and a visual review of the panel. The approve, reload and reset flow hasn't been
-  exercised in a browser.
-- CLAUDE.md updates (Proposed actions panel replaces the salesperson's "Proposed CRM updates" section; new
-  endpoints; scripts `drafts`, `demo:reset`).
-- README rewrite, RECORDING.md.
-- `pnpm eval:heldout` from cache, and the key-less fresh-clone check (db:reset → seed → every view and draft,
-  consent given).
+### Finished in the second session
+- UI review: the email textarea clipped its sign-off, so it now sizes to its content (`field-sizing: content`).
+- `pnpm screenshots` also captures each internal view's panel (`as--…--actions.png`, 5) and checks the approve flow
+  on Maya's view: edit the subject, Approve → toast "Sent (mock)", Approve CRM → "Sent to CRM (mock)", reload (both
+  approved, edit kept), demo reset (both proposed, original subject back). It ends with everything proposed.
+  21 screenshots, all reviewed. It also fails if an external viewer ever shows a proposals panel.
+- CLAUDE.md: the salesperson section list no longer has "Proposed CRM updates"; "Proposed actions" describes the
+  idempotency key, draft input and checks, and the panel; the API shapes add the proposals, approve and reset
+  endpoints; the scripts add `drafts` and `demo:reset`.
+- README rewritten (what and why, Mermaid diagram, design decisions, evaluation, run + Circleback tunnel,
+  limitations). New RECORDING.md: shot lists for Maya | Tom, Priya | Marcus, Sam | Riley. Its quotes and labels were
+  checked against the v11 fixtures. The held-out README table gains the v9–v11 rows.
+
+### Final checks (all run in this session)
+- `pnpm typecheck`, `pnpm lint`, `pnpm build` clean · `pnpm test` 357/357 · `pnpm eval` 25/25, 3/3.
+- `pnpm eval:heldout` (from cache, no key): **4/6, exit 1**. This is the honest v11 result, not fixed.
+- **Fresh clone without a key:** the `ANTHROPIC_API_KEY` line in `.env.local` was commented out (never printed;
+  not exported in the shell), then `pnpm db:reset` (your consent) → server restart → `pnpm seed` (3 stored,
+  3 duplicates) → `pnpm screenshots`: every view, compare, panel and both drafts load. Instant navigation 10/10,
+  the approve flow passes, and there are no errors in the server log. Extractions came from `fixtures/extractions`,
+  drafts from `fixtures/drafts` (0 EmailDraft rows). The key line was then restored.
+
+### Deviations and interpretations
+1. The proposals live in their own endpoint and panel, not in the view's `sections`: they need OutboxItem ids and
+   statuses, which the pure view DTO can't carry. The salesperson's "Proposed CRM updates" section is gone from
+   the view; its content is the CRM card.
+2. Draft cache key = hash(recipient's view + **sender id** + draft PROMPT_VERSION + model). The sender is needed
+   for the sign-off; its name comes from the view.
+3. Drafts render only the view's sections for the model, not its transcript (stricter than "the view"). Runtime
+   checks reject a draft with an internal label word, an evaluative term (the interview list, applied to every
+   draft), or a weekday, month, number or `$` that isn't in the view. "May" isn't checked: as a verb it is too
+   common.
+4. One proposal per ticket or task (approved individually); the salesperson's CRM update is one proposal with
+   three fields. Ticket and task keys use the commitment or decision id only. The paired question shows as context.
+5. Toasts: "Sent to CRM (mock)", "Sent to Tracker (mock)", "Sent to Tasks (mock)", "Sent (mock)" for email.
+6. The reset is a localhost-only route plus `pnpm demo:reset`, not a UI control: the route also has to expire Next's
+   page cache. If the app isn't running, the script resets the database directly.
+7. An email whose draft isn't cached (and no key) shows "No cached draft … run pnpm drafts" with nothing to approve,
+   and no OutboxItem is created for it until a draft exists.
+8. `extractionMode()` moved to `lib/server/extraction/mode.ts` (re-exported from `run.ts`), and `drafts.ts` loads
+   Prisma lazily, so the pure draft helpers import in tests without a database.
+9. The leak-word list moved unchanged from `perspectives-leak.test.ts` to `tests/leak-words.ts`, shared with the
+   draft tests.
+10. `prisma db push --accept-data-loss` (empty OutboxItem table) and `pnpm db:reset` ran with your recorded consent.

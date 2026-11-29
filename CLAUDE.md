@@ -150,8 +150,8 @@ Core ideas the demo must make obvious:
                                  appears; when both are in the same section the question isn't listed separately.
 
                                  **One appearance per view.** A signal is listed at most once per view, in the first section (config order)
-                                 that claims it. A question attached as context to its paired commitment is not an appearance. The
-                                 proposed-actions section (Proposed CRM updates) is exempt: it neither claims nor skips signals.
+                                 that claims it. A question attached as context to its paired commitment is not an appearance. Proposed
+                                 actions are not sections (they come from their own endpoint), so they neither claim nor skip signals.
 
                                  Sections per role (config in `lib/perspectives/sections.ts`, not ad-hoc branches). Items are sorted by first
                                  evidence timestamp; Rubric coverage stays in rubric order (a checklist). Empty sections render a muted
@@ -159,9 +159,7 @@ Core ideas the demo must make obvious:
                                  are deferred/unanswered. "External" means the attendee's side (email domain).
                                  - **salesperson**: Deal blockers (unresolved concerns, external commitments that aren't firm with their
                                    condition, external questions not answered) · Your follow-ups · What {customer} committed to
-                                   (external-owned commitments) · Decisions · Proposed CRM updates (next step = earliest-due own commitment,
-                                   undated last; blockers = the Deal-blocker clauses; one task per own commitment and per deferred question to
-                                   you, a pair being one task)
+                                   (external-owned commitments) · Decisions. (The CRM update is a proposed action, see below.)
                                  - **customer**: What we agreed (decisions) · What {vendor} owes you (internal-owned commitments) ·
                                    What you said you'd do · Your questions (asked by or of you) · Points you raised
                                  - **presenter**: What it takes to get approval (all conditional decisions → their conditions) · Concerns to
@@ -193,24 +191,39 @@ Core ideas the demo must make obvious:
                                    external viewer's projection drops entirely; `topic` only for concerns. Labels hidden = items the external
                                    viewer does see whose internal projection carries a label the external one drops (labels: `strength`,
                                    `condition`, `topic`), computed by projecting each signal both ways.
+                                 - `GET /api/meetings/:id/proposals/:attendeeId` → `{ viewerId, proposals: [{ id, key, kind, destination,
+                                   status: proposed|approved|unavailable, approvedAt, signalIds, content }] }`. Internal viewers only (external:
+                                   empty list). Persists each proposal as an `OutboxItem` (idempotent).
+                                 - `POST /api/outbox/:id/approve` (email drafts may send the edited `{ subject, body }`) → `{ id, meetingId,
+                                   kind, status: "approved", approvedAt, message }`. `POST /api/demo/reset` (localhost only) → every
+                                   OutboxItem back to `proposed`.
 
                                                ## Proposed actions (deterministic proposals, human approves; destinations are mocks)
-                                               - salesperson: CRM (mock) update. Next step = earliest-due own commitment; blockers list; one task per own
-                                                 commitment and per deferred question. Plus a follow-up email draft to the customer.
+                                               - salesperson: CRM (mock) update. Next step = earliest-due own commitment (undated last); blockers = the
+                                                 Deal-blocker clauses; one task per own commitment and per deferred question to you, a pair being one
+                                                 task. Plus a follow-up email draft to the customer.
                                                  - presenter: Tracker (mock) tickets for own commitments and approval conditions.
                                                  - executive: tasks for own commitments.
                                                  - interviewer: one task per own commitment, plus a follow-up email draft to the candidate.
                                                  - external viewers: none.
-                                                 **Email drafts take ONLY the recipient's external projection as LLM input** (typed `ExternalView`), so they
-                                                 cannot leak internal data. They're cached like extractions. Approving writes an `OutboxItem` with status
-                                                 `approved` and shows a toast like "Sent to CRM (mock)".
+                                                 Built in `lib/perspectives/proposals.ts` (pure). Every proposal is persisted as an `OutboxItem` with status
+                                                 `proposed` and `idempotencyKey` = meetingId:viewer:kind:sorted signal ids, so re-running never duplicates.
+                                                 **Email drafts take ONLY the recipient's external projection as LLM input** (typed `ExternalView`, enforced
+                                                 by `@ts-expect-error` tests), so they cannot leak internal data. Only the view's sections are rendered for
+                                                 the model, never the transcript. A draft is rejected if it contains an internal label word, an evaluative
+                                                 term, or a weekday, month, number or price that isn't in the recipient's view. Cached like extractions:
+                                                 hash(view + sender + draft PROMPT_VERSION + model), DB → `fixtures/drafts/` → LLM.
+                                                 UI: a "Proposed actions" panel at the bottom of internal views. CRM/Tracker/task cards show field diffs;
+                                                 the email card is editable and captioned "Built only from what {recipient} can see", linking to the
+                                                 recipient's /as view. Approving sets status `approved` and shows a toast ("Sent to CRM (mock)", "Sent
+                                                 (mock)"); the approved state survives reloads. `pnpm demo:reset` puts everything back to `proposed`.
 
                                                  ## Screens
                                                  - `/`: three meeting cards (name, kind, date, attendees). Each has one button per perspective plus "Compare".
                                                    These links are fully prefetched (`prefetch={true}` over cached page reads), so navigation is instant. No skeletons.
                                                  - `/meetings/[id]/as/[attendeeId]`: one perspective. Header: "Viewing as Tom Alvarez · Customer · External".
                                                    Sections on the left, transcript on the right. Every item has `mm:ss` timestamp chips; clicking one scrolls
-                                                     the transcript and highlights the exact quote.
+                                                     the transcript and highlights the exact quote. Internal views end with the "Proposed actions" panel.
                                                      - `/meetings/[id]/compare`: the recording view. Two perspectives side by side, shared transcript drawer
                                                        below (collapsed by default; a chip in either pane opens it, scrolls and highlights; at most 220px tall).
                                                        A toggleable director strip (key `d`, off by default) shows "Withheld from {external}: N items" listing only
@@ -296,7 +309,8 @@ Core ideas the demo must make obvious:
                                                                - Prompts live in `lib/server/prompts/*.ts` and export `PROMPT_VERSION`.
                                                                - Scripts: `pnpm db:up`, `db:push`, `db:reset`, `dev`, `seed` (signs and POSTs every fixture twice; the
                                                                  second POST must be deduped), `extract [--force] [--meeting id]`, `extract:export`, `eval`, `views:print`, `test`,
-                                                                 `screenshots` (needs the app running; every page at 1440×900 into `screenshots/`).
+                                                                 `screenshots` (needs the app running; every page at 1440×900 into `screenshots/`), `drafts [--force]`
+                                                                 (write/export the email drafts), `demo:reset` (every proposal back to proposed).
                                                                  - Run every acceptance check yourself before you say a prompt is done. Don't ask me to run what you can run.
                                                                  - Commit at the end of each prompt with a descriptive message.
                                                                  - At the end of each prompt, append a section to `docs/PROGRESS.md` (what now exists, key file paths, commands,

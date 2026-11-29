@@ -230,8 +230,8 @@ function EmailCard({
             onChange={(e) => setBody(e.target.value)}
             readOnly={approved}
             aria-label="Email body"
-            rows={Math.min(14, Math.max(6, body.split("\n").length + 1))}
-            className="block w-full resize-y rounded-md border border-slate-300 px-2.5 py-2 text-[13.5px] leading-[1.5] text-slate-900 read-only:bg-slate-50 focus:border-accent-600 focus:outline-none"
+            rows={Math.max(6, body.split("\n").length + 4)}
+            className="block min-h-40 w-full resize-none rounded-md border border-slate-300 px-2.5 py-2 text-[13.5px] leading-[1.5] text-slate-900 field-sizing-content read-only:bg-slate-50 focus:border-accent-600 focus:outline-none"
           />
           <div className="flex items-center gap-3">
             {caption}

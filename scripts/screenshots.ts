@@ -49,6 +49,14 @@ async function main() {
       await clickChipAndVerify(page, page.locator('[data-pane="sections"] [data-evidence-chip]').first());
       await shoot(page, `as--${m.id}--${a.id}.png`);
       count++;
+      if (a.side === "internal") {
+        await page.locator('[data-section="proposed-actions"]').scrollIntoViewIfNeeded();
+        await page.locator('[data-pane="sections"]').evaluate((el) => (el.scrollTop = el.scrollHeight));
+        await shoot(page, `as--${m.id}--${a.id}--actions.png`);
+        count++;
+      } else if ((await page.locator('[data-section="proposed-actions"]').count()) > 0) {
+        throw new Error(`${a.id} is external but sees proposed actions`);
+      }
     }
 
     await open(page, `/meetings/${m.id}/compare`);
@@ -66,6 +74,8 @@ async function main() {
     await shoot(page, `compare--${m.id}--director.png`);
     count += 2;
   }
+
+  count += await checkApproveFlow(page);
 
   await browser.close();
   if (problems.length > 0) {
@@ -102,6 +112,54 @@ async function checkInstantNavigation(page: Page): Promise<number> {
     if (serverRenders.length > 0) throw new Error(`${href} is not instant: the click requested ${serverRenders.join(", ")}`);
   }
   return hrefs.length;
+}
+
+/**
+ * The approve flow on Maya's view: edit the email subject, approve it (toast "Sent (mock)"), approve the CRM update
+ * (toast "Sent to CRM (mock)"), reload (both stay approved, edited subject kept), then demo reset (both proposed
+ * again, original subject back). Leaves every proposal in the "proposed" state.
+ */
+async function checkApproveFlow(page: Page): Promise<number> {
+  const route = "/meetings/mtg_sales_ledgerline/as/maya-chen";
+  const email = page.locator('[data-proposal="email_draft"]');
+  const crm = page.locator('[data-proposal="crm_update"]');
+  const status = async (card: Locator) => card.getAttribute("data-status");
+
+  await reset();
+  await open(page, route);
+  await email.scrollIntoViewIfNeeded();
+  const subject = email.getByLabel("Email subject");
+  const original = await subject.inputValue();
+  await subject.fill(`${original} (edited)`);
+  await email.locator("[data-approve]").click();
+  await page.locator('[data-toast="ok"]', { hasText: "Sent (mock)" }).waitFor({ timeout: 5000 });
+  await email.locator("[data-approved]").waitFor();
+  await page.locator('[data-pane="sections"]').evaluate((el) => (el.scrollTop = el.scrollHeight));
+  await shoot(page, "approve--email.png");
+  await crm.locator("[data-approve]").click();
+  await page.locator('[data-toast="ok"]', { hasText: "Sent to CRM (mock)" }).waitFor({ timeout: 5000 });
+
+  await page.reload({ waitUntil: "networkidle" });
+  if ((await status(email)) !== "approved" || (await status(crm)) !== "approved") {
+    throw new Error("approved proposals did not survive a reload");
+  }
+  if ((await email.getByLabel("Email subject").inputValue()) !== `${original} (edited)`) {
+    throw new Error("the approved email lost its edit after a reload");
+  }
+  await page.locator('[data-pane="sections"]').evaluate((el) => (el.scrollTop = el.scrollHeight));
+  await shoot(page, "approve--after-reload.png");
+
+  await reset();
+  await page.reload({ waitUntil: "networkidle" });
+  if ((await status(email)) !== "proposed" || (await status(crm)) !== "proposed") throw new Error("demo reset did not apply");
+  if ((await email.getByLabel("Email subject").inputValue()) !== original) throw new Error("reset kept the edited subject");
+  console.log("  approve flow: edit → approve → toast → reload keeps approved + edit → reset restores the draft");
+  return 2;
+}
+
+async function reset() {
+  const res = await fetch(`${BASE}/api/demo/reset`, { method: "POST" });
+  if (!res.ok) throw new Error(`demo reset: HTTP ${res.status}`);
 }
 
 /** Opens a page and checks SWR revalidated it from its API route (200, parsed, no refresh error shown). */
