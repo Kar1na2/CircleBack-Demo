@@ -114,7 +114,7 @@ exports[`mtg_interview_tidewater as riley-tanaka > view JSON (transcript checked
       "id": "next-steps",
       "items": [
         {
-          "action": "Check with recruiting on visa sponsorship",
+          "action": "Check visa sponsorship with recruiting",
           "beneficiary": "riley-tanaka",
           "due": null,
           "evidence": [
@@ -129,7 +129,7 @@ exports[`mtg_interview_tidewater as riley-tanaka > view JSON (transcript checked
           "type": "commitment",
         },
         {
-          "action": "Update Riley on next steps",
+          "action": "Share next steps",
           "beneficiary": "riley-tanaka",
           "due": "2026-11-25",
           "evidence": [
@@ -194,7 +194,7 @@ exports[`mtg_interview_tidewater as riley-tanaka > view JSON (transcript checked
       "id": "you-said-youd-send",
       "items": [
         {
-          "action": "Send link to open-source repo",
+          "action": "Send open-source repo link",
           "beneficiary": "sam-okafor",
           "due": null,
           "evidence": [
@@ -228,11 +228,6 @@ exports[`mtg_interview_tidewater as riley-tanaka > view JSON (transcript checked
               "quote": "Most people stay on one project for a full quarter.",
               "segment": 33,
               "timestamp": 331.6,
-            },
-            {
-              "quote": "We plan quarterly, and we try hard not to move people mid-quarter unless something is really on fire.",
-              "segment": 34,
-              "timestamp": 339.3,
             },
           ],
           "status": "Answered",
@@ -289,13 +284,8 @@ exports[`mtg_interview_tidewater as sam-okafor > view JSON (transcript checked s
                   "segment": 6,
                   "timestamp": 71,
                 },
-                {
-                  "quote": "That meant writing the spec, splitting the work between three engineers, and running the cutover itself, which took about six weeks from the first customers to the last.",
-                  "segment": 7,
-                  "timestamp": 77.9,
-                },
               ],
-              "id": "sig_8f370e25d960",
+              "id": "sig_ca5d90c23d09",
               "rubricKey": "ownership",
               "summary": "Riley described owning a billing migration from spec through rollout.",
               "type": "coverage",
@@ -315,15 +305,10 @@ exports[`mtg_interview_tidewater as sam-okafor > view JSON (transcript checked s
                   "segment": 11,
                   "timestamp": 130.3,
                 },
-                {
-                  "quote": "The fix was adding an idempotency key to every charge request.",
-                  "segment": 12,
-                  "timestamp": 136.7,
-                },
               ],
-              "id": "sig_acfd62baa16a",
+              "id": "sig_a8a68cad5f2f",
               "rubricKey": "debugging",
-              "summary": "Riley described tracing duplicate charges during the rollout to a non-idempotent retry and the fix.",
+              "summary": "Riley described tracing duplicate charges in production to a non-idempotent retry.",
               "type": "coverage",
             },
           ],
@@ -391,7 +376,7 @@ exports[`mtg_interview_tidewater as sam-okafor > view JSON (transcript checked s
           ],
           "id": "sig_54d715ad84b9",
           "status": "answered",
-          "summary": "Riley Tanaka asked what on-call looks like for the team.",
+          "summary": "Riley asked what on-call looks like for the team.",
           "type": "question",
         },
         {
@@ -413,7 +398,7 @@ exports[`mtg_interview_tidewater as sam-okafor > view JSON (transcript checked s
           ],
           "id": "sig_7618995218ac",
           "status": "deferred",
-          "summary": "Riley Tanaka asked whether the company sponsors visas for this role.",
+          "summary": "Riley asked whether Tidewater sponsors visas for the role.",
           "type": "question",
         },
       ],
@@ -439,14 +424,9 @@ exports[`mtg_interview_tidewater as sam-okafor > view JSON (transcript checked s
               "segment": 33,
               "timestamp": 331.6,
             },
-            {
-              "quote": "We plan quarterly, and we try hard not to move people mid-quarter unless something is really on fire.",
-              "segment": 34,
-              "timestamp": 339.3,
-            },
           ],
           "status": "resolved",
-          "summary": "Riley Tanaka raised context-switching between projects as a concern.",
+          "summary": "Riley raised worry about context-switching between projects on the team.",
           "topic": "other",
           "type": "concern",
         },
@@ -458,7 +438,7 @@ exports[`mtg_interview_tidewater as sam-okafor > view JSON (transcript checked s
       "id": "your-follow-ups",
       "items": [
         {
-          "action": "Check with recruiting on visa sponsorship",
+          "action": "Check visa sponsorship with recruiting",
           "beneficiary": "riley-tanaka",
           "condition": null,
           "due": null,
@@ -490,15 +470,15 @@ exports[`mtg_interview_tidewater as sam-okafor > view JSON (transcript checked s
             ],
             "id": "sig_7618995218ac",
             "status": "deferred",
-            "summary": "Riley Tanaka asked whether the company sponsors visas for this role.",
+            "summary": "Riley asked whether Tidewater sponsors visas for the role.",
             "type": "question",
           },
           "strength": "firm",
-          "summary": "Sam Okafor will check with recruiting about visa sponsorship and get back to Riley Tanaka.",
+          "summary": "Sam will ask recruiting about visa sponsorship and get back to Riley.",
           "type": "commitment",
         },
         {
-          "action": "Update Riley on next steps",
+          "action": "Share next steps",
           "beneficiary": "riley-tanaka",
           "condition": null,
           "due": "2026-11-25",
@@ -513,7 +493,7 @@ exports[`mtg_interview_tidewater as sam-okafor > view JSON (transcript checked s
           "owner": "sam-okafor",
           "pairedQuestion": null,
           "strength": "firm",
-          "summary": "Sam Okafor said Riley Tanaka will hear about next steps by Wednesday.",
+          "summary": "Sam said Riley will hear about next steps by Wednesday.",
           "type": "commitment",
         },
       ],
@@ -524,7 +504,7 @@ exports[`mtg_interview_tidewater as sam-okafor > view JSON (transcript checked s
       "id": "candidate-will-send",
       "items": [
         {
-          "action": "Send link to open-source repo",
+          "action": "Send open-source repo link",
           "beneficiary": "sam-okafor",
           "condition": null,
           "due": null,
@@ -539,7 +519,7 @@ exports[`mtg_interview_tidewater as sam-okafor > view JSON (transcript checked s
           "owner": "riley-tanaka",
           "pairedQuestion": null,
           "strength": "firm",
-          "summary": "Riley Tanaka will send Sam Okafor the link to the open-source repo mentioned.",
+          "summary": "Riley will send Sam the link to the open-source repo.",
           "type": "commitment",
         },
       ],
@@ -620,14 +600,14 @@ exports[`mtg_review_copperleaf as dana-ruiz > view JSON (transcript checked sepa
           ],
           "evidence": [
             {
-              "quote": "let's expand the beta to twenty percent of new signups",
+              "quote": "let's expand the beta to twenty percent of new signups.",
               "segment": 24,
               "timestamp": 269.4,
             },
           ],
           "id": "sig_c3b2554cd3d9",
           "status": "made",
-          "summary": "Expand the beta to twenty percent of new signups.",
+          "summary": "Dana Ruiz decided to expand the beta to twenty percent of new signups.",
           "type": "decision",
         },
       ],
@@ -668,11 +648,11 @@ exports[`mtg_review_copperleaf as dana-ruiz > view JSON (transcript checked sepa
             "type": "question",
           },
           "strength": "firm",
-          "summary": "Priya Nair will get Marcus Webb a rollback plan doc by Tuesday.",
+          "summary": "Priya Nair will deliver a rollback plan document to Marcus Webb by Tuesday.",
           "type": "commitment",
         },
         {
-          "action": "Check with design lead about designer",
+          "action": "Check with design lead on designer",
           "beneficiary": "priya-nair",
           "condition": null,
           "due": null,
@@ -704,11 +684,11 @@ exports[`mtg_review_copperleaf as dana-ruiz > view JSON (transcript checked sepa
             ],
             "id": "sig_44b8e8a794c9",
             "status": "deferred",
-            "summary": "Priya Nair asked whether the team could get a designer for the next two sprints.",
+            "summary": "Priya Nair asked whether a designer could be provided for the next two sprints, citing mockup work slowing other tasks.",
             "type": "question",
           },
           "strength": "firm",
-          "summary": "Marcus Webb will check with the design lead about a designer and get back to Priya Nair.",
+          "summary": "Marcus Webb will check with the design lead about a designer and report back to Priya Nair.",
           "type": "commitment",
         },
       ],
@@ -734,7 +714,7 @@ exports[`mtg_review_copperleaf as dana-ruiz > view JSON (transcript checked sepa
           "owner": "dana-ruiz",
           "pairedQuestion": null,
           "strength": "firm",
-          "summary": "Dana Ruiz will inform sales leadership that the onboarding change is coming.",
+          "summary": "Dana Ruiz will inform sales leadership that the onboarding changes are coming.",
           "type": "commitment",
         },
       ],
@@ -756,7 +736,7 @@ exports[`mtg_review_copperleaf as dana-ruiz > view JSON (transcript checked sepa
           "raisedBy": "marcus-webb",
           "resolutionEvidence": [],
           "status": "open",
-          "summary": "Marcus Webb is concerned that migrating existing workspaces could break their settings and create support load.",
+          "summary": "Marcus Webb raised that migrating existing workspaces could break their settings and create heavy support load.",
           "topic": "risk",
           "type": "concern",
         },
@@ -867,7 +847,7 @@ exports[`mtg_review_copperleaf as marcus-webb > view JSON (transcript checked se
             "type": "question",
           },
           "strength": "firm",
-          "summary": "Priya Nair will get Marcus Webb a rollback plan doc by Tuesday.",
+          "summary": "Priya Nair will deliver a rollback plan document to Marcus Webb by Tuesday.",
           "type": "commitment",
         },
         {
@@ -886,7 +866,7 @@ exports[`mtg_review_copperleaf as marcus-webb > view JSON (transcript checked se
           "owner": "dana-ruiz",
           "pairedQuestion": null,
           "strength": "firm",
-          "summary": "Dana Ruiz will inform sales leadership that the onboarding change is coming.",
+          "summary": "Dana Ruiz will inform sales leadership that the onboarding changes are coming.",
           "type": "commitment",
         },
       ],
@@ -897,7 +877,7 @@ exports[`mtg_review_copperleaf as marcus-webb > view JSON (transcript checked se
       "id": "your-follow-ups",
       "items": [
         {
-          "action": "Check with design lead about designer",
+          "action": "Check with design lead on designer",
           "beneficiary": "priya-nair",
           "condition": null,
           "due": null,
@@ -929,11 +909,11 @@ exports[`mtg_review_copperleaf as marcus-webb > view JSON (transcript checked se
             ],
             "id": "sig_44b8e8a794c9",
             "status": "deferred",
-            "summary": "Priya Nair asked whether the team could get a designer for the next two sprints.",
+            "summary": "Priya Nair asked whether a designer could be provided for the next two sprints, citing mockup work slowing other tasks.",
             "type": "question",
           },
           "strength": "firm",
-          "summary": "Marcus Webb will check with the design lead about a designer and get back to Priya Nair.",
+          "summary": "Marcus Webb will check with the design lead about a designer and report back to Priya Nair.",
           "type": "commitment",
         },
       ],
@@ -955,7 +935,7 @@ exports[`mtg_review_copperleaf as marcus-webb > view JSON (transcript checked se
           "raisedBy": "marcus-webb",
           "resolutionEvidence": [],
           "status": "open",
-          "summary": "Marcus Webb is concerned that migrating existing workspaces could break their settings and create support load.",
+          "summary": "Marcus Webb raised that migrating existing workspaces could break their settings and create heavy support load.",
           "topic": "risk",
           "type": "concern",
         },
@@ -1042,7 +1022,7 @@ exports[`mtg_review_copperleaf as priya-nair > view JSON (transcript checked sep
           "raisedBy": "marcus-webb",
           "resolutionEvidence": [],
           "status": "open",
-          "summary": "Marcus Webb is concerned that migrating existing workspaces could break their settings and create support load.",
+          "summary": "Marcus Webb raised that migrating existing workspaces could break their settings and create heavy support load.",
           "topic": "risk",
           "type": "concern",
         },
@@ -1084,7 +1064,7 @@ exports[`mtg_review_copperleaf as priya-nair > view JSON (transcript checked sep
             "type": "question",
           },
           "strength": "firm",
-          "summary": "Priya Nair will get Marcus Webb a rollback plan doc by Tuesday.",
+          "summary": "Priya Nair will deliver a rollback plan document to Marcus Webb by Tuesday.",
           "type": "commitment",
         },
       ],
@@ -1095,7 +1075,7 @@ exports[`mtg_review_copperleaf as priya-nair > view JSON (transcript checked sep
       "id": "waiting-on-others",
       "items": [
         {
-          "action": "Check with design lead about designer",
+          "action": "Check with design lead on designer",
           "beneficiary": "priya-nair",
           "condition": null,
           "due": null,
@@ -1127,11 +1107,11 @@ exports[`mtg_review_copperleaf as priya-nair > view JSON (transcript checked sep
             ],
             "id": "sig_44b8e8a794c9",
             "status": "deferred",
-            "summary": "Priya Nair asked whether the team could get a designer for the next two sprints.",
+            "summary": "Priya Nair asked whether a designer could be provided for the next two sprints, citing mockup work slowing other tasks.",
             "type": "question",
           },
           "strength": "firm",
-          "summary": "Marcus Webb will check with the design lead about a designer and get back to Priya Nair.",
+          "summary": "Marcus Webb will check with the design lead about a designer and report back to Priya Nair.",
           "type": "commitment",
         },
       ],
@@ -1148,14 +1128,14 @@ exports[`mtg_review_copperleaf as priya-nair > view JSON (transcript checked sep
           ],
           "evidence": [
             {
-              "quote": "let's expand the beta to twenty percent of new signups",
+              "quote": "let's expand the beta to twenty percent of new signups.",
               "segment": 24,
               "timestamp": 269.4,
             },
           ],
           "id": "sig_c3b2554cd3d9",
           "status": "made",
-          "summary": "Expand the beta to twenty percent of new signups.",
+          "summary": "Dana Ruiz decided to expand the beta to twenty percent of new signups.",
           "type": "decision",
         },
       ],
@@ -1217,12 +1197,12 @@ exports[`mtg_sales_ledgerline as maya-chen > view JSON (transcript checked separ
             },
           ],
           "status": "partially_addressed",
-          "summary": "Tom Alvarez said the eighteen dollar seat price is above this year's budget.",
+          "summary": "Tom Alvarez said the eighteen dollar per seat price is above the budget for this year.",
           "topic": "price",
           "type": "concern",
         },
         {
-          "action": "Run annual pricing by CFO",
+          "action": "Run annual plan pricing by CFO",
           "beneficiary": null,
           "condition": "CFO approval",
           "due": null,
@@ -1237,7 +1217,7 @@ exports[`mtg_sales_ledgerline as maya-chen > view JSON (transcript checked separ
           "owner": "tom-alvarez",
           "pairedQuestion": null,
           "strength": "tentative",
-          "summary": "Tom Alvarez would take the annual plan pricing to his CFO before giving an answer.",
+          "summary": "Tom Alvarez would take the annual plan pricing to the CFO before giving an answer.",
           "type": "commitment",
         },
         {
@@ -1252,20 +1232,20 @@ exports[`mtg_sales_ledgerline as maya-chen > view JSON (transcript checked separ
           "directedTo": "maya-chen",
           "evidence": [
             {
-              "quote": "Does it integrate with NetSuite?",
+              "quote": "Does it integrate with NetSuite? That's a dealbreaker for us.",
               "segment": 21,
               "timestamp": 279.8,
             },
           ],
           "id": "sig_6c19ff22fa78",
           "status": "deferred",
-          "summary": "Tom Alvarez asked whether it integrates with NetSuite and said it's a dealbreaker.",
+          "summary": "Tom Alvarez asked whether the product integrates with NetSuite and said it is a dealbreaker.",
           "type": "question",
         },
         {
           "evidence": [
             {
-              "quote": "We're also talking to Brightspend",
+              "quote": "We're also talking to Brightspend, so timing matters on our side.",
               "segment": 28,
               "timestamp": 336.3,
             },
@@ -1274,7 +1254,7 @@ exports[`mtg_sales_ledgerline as maya-chen > view JSON (transcript checked separ
           "raisedBy": "tom-alvarez",
           "resolutionEvidence": [],
           "status": "open",
-          "summary": "Tom Alvarez said Harbor & Pine is also talking to Brightspend and timing matters.",
+          "summary": "Tom Alvarez said Harbor & Pine is also talking to Brightspend and that timing matters.",
           "topic": "competition",
           "type": "concern",
         },
@@ -1311,18 +1291,18 @@ exports[`mtg_sales_ledgerline as maya-chen > view JSON (transcript checked separ
             "directedTo": "maya-chen",
             "evidence": [
               {
-                "quote": "Does it integrate with NetSuite?",
+                "quote": "Does it integrate with NetSuite? That's a dealbreaker for us.",
                 "segment": 21,
                 "timestamp": 279.8,
               },
             ],
             "id": "sig_6c19ff22fa78",
             "status": "deferred",
-            "summary": "Tom Alvarez asked whether it integrates with NetSuite and said it's a dealbreaker.",
+            "summary": "Tom Alvarez asked whether the product integrates with NetSuite and said it is a dealbreaker.",
             "type": "question",
           },
           "strength": "firm",
-          "summary": "Maya Chen will check with the solutions team on NetSuite integration and report back to Tom Alvarez.",
+          "summary": "Maya Chen will check with the solutions team on NetSuite integration and get back to Tom Alvarez.",
           "type": "commitment",
         },
         {
@@ -1332,7 +1312,7 @@ exports[`mtg_sales_ledgerline as maya-chen > view JSON (transcript checked separ
           "due": "2026-11-19",
           "evidence": [
             {
-              "quote": "I'll send over our security questionnaire by Thursday",
+              "quote": "I'll send over our security questionnaire by Thursday.",
               "segment": 30,
               "timestamp": 355.6,
             },
@@ -1358,7 +1338,7 @@ exports[`mtg_sales_ledgerline as maya-chen > view JSON (transcript checked separ
           "due": "2026-11-20",
           "evidence": [
             {
-              "quote": "I'll get you our final seat count by Friday",
+              "quote": "I'll get you our final seat count by Friday.",
               "segment": 32,
               "timestamp": 372.8,
             },
@@ -1367,7 +1347,7 @@ exports[`mtg_sales_ledgerline as maya-chen > view JSON (transcript checked separ
           "owner": "tom-alvarez",
           "pairedQuestion": null,
           "strength": "firm",
-          "summary": "Tom Alvarez will send Maya Chen the final seat count by Friday.",
+          "summary": "Tom Alvarez will get Maya Chen the final seat count by Friday.",
           "type": "commitment",
         },
       ],
@@ -1385,7 +1365,7 @@ exports[`mtg_sales_ledgerline as maya-chen > view JSON (transcript checked separ
           ],
           "evidence": [
             {
-              "quote": "we're agreed on a pilot with your finance team, twelve seats, starting in January",
+              "quote": "So we're agreed on a pilot with your finance team, twelve seats, starting in January.",
               "segment": 35,
               "timestamp": 398.7,
             },
@@ -1397,7 +1377,7 @@ exports[`mtg_sales_ledgerline as maya-chen > view JSON (transcript checked separ
           ],
           "id": "sig_248d8de63e8f",
           "status": "made",
-          "summary": "Maya Chen and Tom Alvarez agreed to a twelve-seat pilot with Harbor & Pine's finance team starting in January.",
+          "summary": "Maya Chen and Tom Alvarez agreed on a January pilot with the finance team at twelve seats.",
           "type": "decision",
         },
       ],
@@ -1418,7 +1398,7 @@ exports[`mtg_sales_ledgerline as maya-chen > view JSON (transcript checked separ
                 },
               ],
               "signalId": "sig_0d5b86064b3b",
-              "text": "Tom Alvarez said the eighteen dollar seat price is above this year's budget.",
+              "text": "Tom Alvarez said the eighteen dollar per seat price is above the budget for this year.",
             },
             {
               "evidence": [
@@ -1429,29 +1409,29 @@ exports[`mtg_sales_ledgerline as maya-chen > view JSON (transcript checked separ
                 },
               ],
               "signalId": "sig_a7012835e450",
-              "text": "Tom Alvarez would take the annual plan pricing to his CFO before giving an answer.",
+              "text": "Tom Alvarez would take the annual plan pricing to the CFO before giving an answer.",
             },
             {
               "evidence": [
                 {
-                  "quote": "Does it integrate with NetSuite?",
+                  "quote": "Does it integrate with NetSuite? That's a dealbreaker for us.",
                   "segment": 21,
                   "timestamp": 279.8,
                 },
               ],
               "signalId": "sig_6c19ff22fa78",
-              "text": "Tom Alvarez asked whether it integrates with NetSuite and said it's a dealbreaker.",
+              "text": "Tom Alvarez asked whether the product integrates with NetSuite and said it is a dealbreaker.",
             },
             {
               "evidence": [
                 {
-                  "quote": "We're also talking to Brightspend",
+                  "quote": "We're also talking to Brightspend, so timing matters on our side.",
                   "segment": 28,
                   "timestamp": 336.3,
                 },
               ],
               "signalId": "sig_580116c509f5",
-              "text": "Tom Alvarez said Harbor & Pine is also talking to Brightspend and timing matters.",
+              "text": "Tom Alvarez said Harbor & Pine is also talking to Brightspend and that timing matters.",
             },
           ],
           "destination": "CRM (mock)",
@@ -1459,7 +1439,7 @@ exports[`mtg_sales_ledgerline as maya-chen > view JSON (transcript checked separ
             "due": "2026-11-19",
             "evidence": [
               {
-                "quote": "I'll send over our security questionnaire by Thursday",
+                "quote": "I'll send over our security questionnaire by Thursday.",
                 "segment": 30,
                 "timestamp": 355.6,
               },
@@ -1487,7 +1467,7 @@ exports[`mtg_sales_ledgerline as maya-chen > view JSON (transcript checked separ
               "due": "2026-11-19",
               "evidence": [
                 {
-                  "quote": "I'll send over our security questionnaire by Thursday",
+                  "quote": "I'll send over our security questionnaire by Thursday.",
                   "segment": 30,
                   "timestamp": 355.6,
                 },
@@ -1538,7 +1518,7 @@ exports[`mtg_sales_ledgerline as tom-alvarez > view JSON (transcript checked sep
         {
           "evidence": [
             {
-              "quote": "we're agreed on a pilot with your finance team, twelve seats, starting in January",
+              "quote": "So we're agreed on a pilot with your finance team, twelve seats, starting in January.",
               "segment": 35,
               "timestamp": 398.7,
             },
@@ -1550,7 +1530,7 @@ exports[`mtg_sales_ledgerline as tom-alvarez > view JSON (transcript checked sep
           ],
           "id": "sig_248d8de63e8f",
           "status": "Agreed",
-          "summary": "Maya Chen and Tom Alvarez agreed to a twelve-seat pilot with Harbor & Pine's finance team starting in January.",
+          "summary": "Maya Chen and Tom Alvarez agreed on a January pilot with the finance team at twelve seats.",
           "type": "decision",
         },
       ],
@@ -1580,7 +1560,7 @@ exports[`mtg_sales_ledgerline as tom-alvarez > view JSON (transcript checked sep
           "due": "2026-11-19",
           "evidence": [
             {
-              "quote": "I'll send over our security questionnaire by Thursday",
+              "quote": "I'll send over our security questionnaire by Thursday.",
               "segment": 30,
               "timestamp": 355.6,
             },
@@ -1596,7 +1576,7 @@ exports[`mtg_sales_ledgerline as tom-alvarez > view JSON (transcript checked sep
       "id": "you-said-youd-do",
       "items": [
         {
-          "action": "Run annual pricing by CFO",
+          "action": "Run annual plan pricing by CFO",
           "beneficiary": null,
           "due": null,
           "evidence": [
@@ -1616,7 +1596,7 @@ exports[`mtg_sales_ledgerline as tom-alvarez > view JSON (transcript checked sep
           "due": "2026-11-20",
           "evidence": [
             {
-              "quote": "I'll get you our final seat count by Friday",
+              "quote": "I'll get you our final seat count by Friday.",
               "segment": 32,
               "timestamp": 372.8,
             },
@@ -1641,7 +1621,7 @@ exports[`mtg_sales_ledgerline as tom-alvarez > view JSON (transcript checked sep
           ],
           "evidence": [
             {
-              "quote": "Does it integrate with NetSuite?",
+              "quote": "Does it integrate with NetSuite? That's a dealbreaker for us.",
               "segment": 21,
               "timestamp": 279.8,
             },
@@ -1653,7 +1633,7 @@ exports[`mtg_sales_ledgerline as tom-alvarez > view JSON (transcript checked sep
         {
           "answerEvidence": [
             {
-              "quote": "SAML SSO with Okta is included on every plan",
+              "quote": "Yes, SAML SSO with Okta is included on every plan.",
               "segment": 26,
               "timestamp": 322.3,
             },

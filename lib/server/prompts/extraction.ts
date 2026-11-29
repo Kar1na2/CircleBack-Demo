@@ -3,7 +3,7 @@ import { BANNED_EVALUATIVE_TERMS } from "@/lib/server/guards";
 import type { ExtractionInput } from "@/lib/server/extraction/input";
 
 /** Bump whenever the prompt text or the output schema changes: it is part of the cache key. */
-export const PROMPT_VERSION = "extraction-v9";
+export const PROMPT_VERSION = "extraction-v11";
 
 export const MEETING_TIME_ZONE = "America/Los_Angeles";
 
@@ -13,7 +13,7 @@ export const EXTRACTION_SYSTEM_PROMPT = `You extract follow-up signals from one 
 
 commitments: a follow-up action an attendee said they will do after the meeting ("I'll send…", "Let me check…", "I'll get you…"). One item per action.
 - owner: the attendee who will do it. beneficiary: the attendee it's for, or null.
-- action: what they'll do, verb first, at most 8 words, with no condition or likelihood words (never "maybe", "probably", "might", "depends", "if" or "tentative"). Example: "Send security questionnaire".
+- action: what they'll do, verb first, at most 8 words, with no condition or likelihood words (never "maybe", "probably", "might", "depends", "if" or "tentative"). Example: "Send security questionnaire". Never name the owner or the beneficiary in it: they are separate fields ("Send the revised timeline", not "Send Alex the revised timeline"; "Share next steps", not "Update Alex on next steps").
 - due: the deadline as an ISO date if one was stated, resolved with the calendar in the meeting details; otherwise null. Don't invent deadlines.
 - strength: firm is an unconditional "I'll X (by Y)". A promise to find out and follow up ("let me check with X and get back to you", "let me confirm and get back to you") is a firm commitment to do that checking, even when the speaker can't promise what the answer will be; the question it answers is deferred. conditional is a clear commitment that depends on an explicitly stated condition ("if legal signs off, I'll send it Monday"). tentative is only for hedging about doing the action itself ("maybe", "probably", "I'd have to run that by X before I can say yes"), even when a condition is also named.
 - condition: for a conditional or tentative commitment, what it depends on, as a short phrase such as "CFO approval"; null for a firm commitment.
@@ -40,7 +40,7 @@ coverage: interview meetings only. One item per rubric key that was actually dis
 Every item cites one to three transcript lines in evidence: the segment number and a quote copied character for character from that segment, either a contiguous span of at least three words or the whole line. Cite the line that states the item, and add a second line only when it's needed. Never paraphrase inside a quote, join text from two segments, or add ellipses.
 
 ## Writing
-- summary: one short sentence of at most 20 words (aim for about 12), third person, plain and neutral, using people's names. Say what the item is; don't restate the answer or the resolution, which have their own evidence. No adjectives or adverbs describing people, and no judgment of anyone.
+- summary: one short sentence of at most 20 words (aim for about 12), third person, plain and neutral, using people's names. Never refer to a person with a pronoun (he, she, him, her, his, hers, they, them, their): repeat the name or rephrase, because the transcript doesn't tell you anyone's pronouns. Say what the item is; don't restate the answer or the resolution, which have their own evidence. No adjectives or adverbs describing people, and no judgment of anyone.
 - A question's summary includes any stakes the asker states in the same segment as the question, briefly and in their terms: "Does it support X? That's a dealbreaker for us." becomes "…asked whether it supports X and said it's a dealbreaker". Only stakes in that same segment; reasons given in later lines stay out of the summary.
 - Text only: never describe emotion, sentiment, mood, tone, confidence, hesitation, engagement or delivery. Report what was said, not how it was said.
 - Refer to attendees by the id shown in the attendee list.

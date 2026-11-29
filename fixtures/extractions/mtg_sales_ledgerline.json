@@ -1,13 +1,13 @@
 {
   "meetingId": "mtg_sales_ledgerline",
-  "inputHash": "1c974ef62cad0396af6b4b69c9bb41582f8701c0f07f7c820701b3e0b3cf23c1",
-  "promptVersion": "extraction-v9",
+  "inputHash": "b2476c0b51162d0bf05b6d66276a704a40230b68d030b4616267ce4454c6a340",
+  "promptVersion": "extraction-v11",
   "model": "claude-sonnet-5-5",
   "servedModel": "claude-sonnet-5-5",
-  "createdAt": "2026-11-29T08:08:27.782Z",
+  "createdAt": "2026-11-29T10:34:12.496Z",
   "usage": {
-    "inputTokens": 6866,
-    "outputTokens": 2391
+    "inputTokens": 6998,
+    "outputTokens": 2371
   },
   "raw": {
     "commitments": [
@@ -15,7 +15,7 @@
         "owner": "maya-chen",
         "beneficiary": "tom-alvarez",
         "action": "Confirm NetSuite integration with solutions team",
-        "summary": "Maya Chen will check with the solutions team on NetSuite integration and report back to Tom Alvarez.",
+        "summary": "Maya Chen will check with the solutions team on NetSuite integration and get back to Tom Alvarez.",
         "due": null,
         "strength": "firm",
         "condition": null,
@@ -37,7 +37,7 @@
         "evidence": [
           {
             "segment": 30,
-            "quote": "I'll send over our security questionnaire by Thursday"
+            "quote": "I'll send over our security questionnaire by Thursday."
           }
         ]
       },
@@ -45,22 +45,22 @@
         "owner": "tom-alvarez",
         "beneficiary": "maya-chen",
         "action": "Send final seat count",
-        "summary": "Tom Alvarez will send Maya Chen the final seat count by Friday.",
+        "summary": "Tom Alvarez will get Maya Chen the final seat count by Friday.",
         "due": "2026-11-20",
         "strength": "firm",
         "condition": null,
         "evidence": [
           {
             "segment": 32,
-            "quote": "I'll get you our final seat count by Friday"
+            "quote": "I'll get you our final seat count by Friday."
           }
         ]
       },
       {
         "owner": "tom-alvarez",
         "beneficiary": null,
-        "action": "Run annual pricing by CFO",
-        "summary": "Tom Alvarez would take the annual plan pricing to his CFO before giving an answer.",
+        "action": "Run annual plan pricing by CFO",
+        "summary": "Tom Alvarez would take the annual plan pricing to the CFO before giving an answer.",
         "due": null,
         "strength": "tentative",
         "condition": "CFO approval",
@@ -80,11 +80,11 @@
         ],
         "status": "made",
         "condition": null,
-        "summary": "Maya Chen and Tom Alvarez agreed to a twelve-seat pilot with Harbor & Pine's finance team starting in January.",
+        "summary": "Maya Chen and Tom Alvarez agreed on a January pilot with the finance team at twelve seats.",
         "evidence": [
           {
             "segment": 35,
-            "quote": "we're agreed on a pilot with your finance team, twelve seats, starting in January"
+            "quote": "So we're agreed on a pilot with your finance team, twelve seats, starting in January."
           },
           {
             "segment": 36,
@@ -98,11 +98,11 @@
         "askedBy": "tom-alvarez",
         "directedTo": "maya-chen",
         "status": "deferred",
-        "summary": "Tom Alvarez asked whether it integrates with NetSuite and said it's a dealbreaker.",
+        "summary": "Tom Alvarez asked whether the product integrates with NetSuite and said it is a dealbreaker.",
         "evidence": [
           {
             "segment": 21,
-            "quote": "Does it integrate with NetSuite?"
+            "quote": "Does it integrate with NetSuite? That's a dealbreaker for us."
           }
         ],
         "answerEvidence": [
@@ -116,7 +116,7 @@
         "askedBy": "tom-alvarez",
         "directedTo": "maya-chen",
         "status": "answered",
-        "summary": "Tom Alvarez asked whether Ledgerline supports SSO with Okta.",
+        "summary": "Tom Alvarez asked whether the product supports SSO with Okta.",
         "evidence": [
           {
             "segment": 25,
@@ -126,7 +126,7 @@
         "answerEvidence": [
           {
             "segment": 26,
-            "quote": "SAML SSO with Okta is included on every plan"
+            "quote": "Yes, SAML SSO with Okta is included on every plan."
           }
         ]
       }
@@ -136,7 +136,7 @@
         "raisedBy": "tom-alvarez",
         "topic": "price",
         "status": "partially_addressed",
-        "summary": "Tom Alvarez said the eighteen dollar seat price is above this year's budget.",
+        "summary": "Tom Alvarez said the eighteen dollar per seat price is above the budget for this year.",
         "evidence": [
           {
             "segment": 16,
@@ -154,11 +154,11 @@
         "raisedBy": "tom-alvarez",
         "topic": "competition",
         "status": "open",
-        "summary": "Tom Alvarez said Harbor & Pine is also talking to Brightspend and timing matters.",
+        "summary": "Tom Alvarez said Harbor & Pine is also talking to Brightspend and that timing matters.",
         "evidence": [
           {
             "segment": 28,
-            "quote": "We're also talking to Brightspend"
+            "quote": "We're also talking to Brightspend, so timing matters on our side."
           }
         ],
         "resolutionEvidence": []
@@ -169,7 +169,7 @@
   "signals": [
     {
       "type": "commitment",
-      "summary": "Maya Chen will check with the solutions team on NetSuite integration and report back to Tom Alvarez.",
+      "summary": "Maya Chen will check with the solutions team on NetSuite integration and get back to Tom Alvarez.",
       "evidence": [
         {
           "segment": 22,
@@ -190,7 +190,7 @@
       "evidence": [
         {
           "segment": 30,
-          "quote": "I'll send over our security questionnaire by Thursday"
+          "quote": "I'll send over our security questionnaire by Thursday."
         }
       ],
       "owner": "maya-chen",
@@ -203,11 +203,11 @@
     },
     {
       "type": "commitment",
-      "summary": "Tom Alvarez will send Maya Chen the final seat count by Friday.",
+      "summary": "Tom Alvarez will get Maya Chen the final seat count by Friday.",
       "evidence": [
         {
           "segment": 32,
-          "quote": "I'll get you our final seat count by Friday"
+          "quote": "I'll get you our final seat count by Friday."
         }
       ],
       "owner": "tom-alvarez",
@@ -220,7 +220,7 @@
     },
     {
       "type": "commitment",
-      "summary": "Tom Alvarez would take the annual plan pricing to his CFO before giving an answer.",
+      "summary": "Tom Alvarez would take the annual plan pricing to the CFO before giving an answer.",
       "evidence": [
         {
           "segment": 18,
@@ -229,7 +229,7 @@
       ],
       "owner": "tom-alvarez",
       "beneficiary": null,
-      "action": "Run annual pricing by CFO",
+      "action": "Run annual plan pricing by CFO",
       "due": null,
       "strength": "tentative",
       "condition": "CFO approval",
@@ -237,11 +237,11 @@
     },
     {
       "type": "decision",
-      "summary": "Maya Chen and Tom Alvarez agreed to a twelve-seat pilot with Harbor & Pine's finance team starting in January.",
+      "summary": "Maya Chen and Tom Alvarez agreed on a January pilot with the finance team at twelve seats.",
       "evidence": [
         {
           "segment": 35,
-          "quote": "we're agreed on a pilot with your finance team, twelve seats, starting in January"
+          "quote": "So we're agreed on a pilot with your finance team, twelve seats, starting in January."
         },
         {
           "segment": 36,
@@ -258,11 +258,11 @@
     },
     {
       "type": "question",
-      "summary": "Tom Alvarez asked whether it integrates with NetSuite and said it's a dealbreaker.",
+      "summary": "Tom Alvarez asked whether the product integrates with NetSuite and said it is a dealbreaker.",
       "evidence": [
         {
           "segment": 21,
-          "quote": "Does it integrate with NetSuite?"
+          "quote": "Does it integrate with NetSuite? That's a dealbreaker for us."
         }
       ],
       "askedBy": "tom-alvarez",
@@ -278,7 +278,7 @@
     },
     {
       "type": "question",
-      "summary": "Tom Alvarez asked whether Ledgerline supports SSO with Okta.",
+      "summary": "Tom Alvarez asked whether the product supports SSO with Okta.",
       "evidence": [
         {
           "segment": 25,
@@ -291,14 +291,14 @@
       "answerEvidence": [
         {
           "segment": 26,
-          "quote": "SAML SSO with Okta is included on every plan"
+          "quote": "Yes, SAML SSO with Okta is included on every plan."
         }
       ],
       "id": "sig_74d3dc96ce40"
     },
     {
       "type": "concern",
-      "summary": "Tom Alvarez said the eighteen dollar seat price is above this year's budget.",
+      "summary": "Tom Alvarez said the eighteen dollar per seat price is above the budget for this year.",
       "evidence": [
         {
           "segment": 16,
@@ -318,11 +318,11 @@
     },
     {
       "type": "concern",
-      "summary": "Tom Alvarez said Harbor & Pine is also talking to Brightspend and timing matters.",
+      "summary": "Tom Alvarez said Harbor & Pine is also talking to Brightspend and that timing matters.",
       "evidence": [
         {
           "segment": 28,
-          "quote": "We're also talking to Brightspend"
+          "quote": "We're also talking to Brightspend, so timing matters on our side."
         }
       ],
       "raisedBy": "tom-alvarez",

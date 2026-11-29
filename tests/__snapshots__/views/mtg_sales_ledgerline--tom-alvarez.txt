@@ -1,15 +1,15 @@
 ■ Ledgerline pilot — Harbor & Pine · Tue, Nov 17, 2026 10:00 PT
   Viewing as Tom Alvarez · Customer · External
   What we agreed
-    06:38  decision    Maya Chen and Tom Alvarez agreed to a twelve-seat pilot with Harbor & Pine's finance team starting in January. · Agreed
+    06:38  decision    Maya Chen and Tom Alvarez agreed on a January pilot with the finance team at twelve seats. · Agreed
   What Ledgerline owes you
     04:45  commitment  Maya: Confirm NetSuite integration with solutions team · for You
     05:55  commitment  Maya: Send security questionnaire · due Thu, Nov 19 · for You
   What you said you'd do
-    04:10  commitment  You: Run annual pricing by CFO
+    04:10  commitment  You: Run annual plan pricing by CFO
     06:12  commitment  You: Send final seat count · due Fri, Nov 20 · for Maya
   Your questions
-    04:39  question    "Does it integrate with NetSuite?" · Still open · reply 04:45 "let me confirm with our solutions team and get back to you"
-    05:18  question    "Do you support SSO with Okta?" · Answered · reply 05:22 "SAML SSO with Okta is included on every plan"
+    04:39  question    "Does it integrate with NetSuite? That's a dealbreaker for us." · Still open · reply 04:45 "let me confirm with our solutions team and get back to you"
+    05:18  question    "Do you support SSO with Okta?" · Answered · reply 05:22 "Yes, SAML SSO with Okta is included on every plan."
   Points you raised
     03:55  concern     "Eighteen dollars a seat is more than we budgeted for this year." · Still open · reply 04:01 "If you commit to an annual plan, I can bring that down to fifteen."

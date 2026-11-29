@@ -2,17 +2,17 @@
   Viewing as Sam Okafor · Interviewer · Internal
   [Evidence only — no scores, ratings, recommendations, or emotion inference.]
   Rubric coverage
-    01:11  rubric      Owned work end to end: 01:11 "I owned the billing migration from the first spec to the rollout." · 01:17 "That meant writing the spec, splitting the work between three engineers, and running the cutover itself, which took about six weeks from the first customers to the last."
-    02:10  rubric      Debugging production issues: 02:10 "We traced the duplicate charges to a retry that wasn't idempotent." · 02:16 "The fix was adding an idempotency key to every charge request."
+    01:11  rubric      Owned work end to end: 01:11 "I owned the billing migration from the first spec to the rollout."
+    02:10  rubric      Debugging production issues: 02:10 "We traced the duplicate charges to a retry that wasn't idempotent."
     --:--  rubric      Product judgment and tradeoffs: Not discussed — probe in next round
     03:31  rubric      Working with design and support: 03:31 "I sat with our support lead every Friday to go through tickets." · 03:38 "I also paired with our designer on the new invoice emails."
   Candidate's questions
-    04:30  question    Riley → You: Riley Tanaka asked what on-call looks like for the team. · answered · reply 04:34
-    04:55  question    Riley → You: Riley Tanaka asked whether the company sponsors visas for this role. · deferred · reply 05:00
+    04:30  question    Riley → You: Riley asked what on-call looks like for the team. · answered · reply 04:34
+    04:55  question    Riley → You: Riley asked whether Tidewater sponsors visas for the role. · deferred · reply 05:00
   Points the candidate raised
-    05:11  concern     [other] Riley Tanaka raised context-switching between projects as a concern. · resolved · reply 05:31
+    05:11  concern     [other] Riley raised worry about context-switching between projects on the team. · resolved · reply 05:31
   Your follow-ups
-    05:00  commitment  You: Check with recruiting on visa sponsorship · firm · for Riley · ← Riley asked: "Do you sponsor visas for this role?" 04:55 (deferred)
-    06:05  commitment  You: Update Riley on next steps · due Wed, Nov 25 · firm · for Riley
+    05:00  commitment  You: Check visa sponsorship with recruiting · firm · for Riley · ← Riley asked: "Do you sponsor visas for this role?" 04:55 (deferred)
+    06:05  commitment  You: Share next steps · due Wed, Nov 25 · firm · for Riley
   Candidate will send
-    06:13  commitment  Riley: Send link to open-source repo · firm · for You
+    06:13  commitment  Riley: Send open-source repo link · firm · for You

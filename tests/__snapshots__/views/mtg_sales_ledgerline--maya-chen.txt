@@ -1,23 +1,23 @@
 ■ Ledgerline pilot — Harbor & Pine · Tue, Nov 17, 2026 10:00 PT
   Viewing as Maya Chen · Salesperson · Internal
   Deal blockers
-    03:55  concern     [price] Tom Alvarez said the eighteen dollar seat price is above this year's budget. · partially addressed · reply 04:01
-    04:10  commitment  Tom: Run annual pricing by CFO · tentative · condition: CFO approval
-    04:39  question    Tom → You: Tom Alvarez asked whether it integrates with NetSuite and said it's a dealbreaker. · deferred · reply 04:45
-    05:36  concern     [competition] Tom Alvarez said Harbor & Pine is also talking to Brightspend and timing matters. · open
+    03:55  concern     [price] Tom Alvarez said the eighteen dollar per seat price is above the budget for this year. · partially addressed · reply 04:01
+    04:10  commitment  Tom: Run annual plan pricing by CFO · tentative · condition: CFO approval
+    04:39  question    Tom → You: Tom Alvarez asked whether the product integrates with NetSuite and said it is a dealbreaker. · deferred · reply 04:45
+    05:36  concern     [competition] Tom Alvarez said Harbor & Pine is also talking to Brightspend and that timing matters. · open
   Your follow-ups
-    04:45  commitment  You: Confirm NetSuite integration with solutions team · firm · for Tom · ← Tom asked: "Does it integrate with NetSuite?" 04:39 (deferred)
+    04:45  commitment  You: Confirm NetSuite integration with solutions team · firm · for Tom · ← Tom asked: "Does it integrate with NetSuite? That's a dealbreaker for us." 04:39 (deferred)
     05:55  commitment  You: Send security questionnaire · due Thu, Nov 19 · firm · for Tom
   What Tom committed to
     06:12  commitment  Tom: Send final seat count · due Fri, Nov 20 · firm · for You
   Decisions
-    06:38  decision    Maya Chen and Tom Alvarez agreed to a twelve-seat pilot with Harbor & Pine's finance team starting in January. · made · by You, Tom
+    06:38  decision    Maya Chen and Tom Alvarez agreed on a January pilot with the finance team at twelve seats. · made · by You, Tom
   Proposed CRM updates
     CRM (mock) update
       05:55  next step   Send security questionnaire · due Thu, Nov 19
-      03:55  blocker     Tom Alvarez said the eighteen dollar seat price is above this year's budget.
-      04:10  blocker     Tom Alvarez would take the annual plan pricing to his CFO before giving an answer.
-      04:39  blocker     Tom Alvarez asked whether it integrates with NetSuite and said it's a dealbreaker.
-      05:36  blocker     Tom Alvarez said Harbor & Pine is also talking to Brightspend and timing matters.
+      03:55  blocker     Tom Alvarez said the eighteen dollar per seat price is above the budget for this year.
+      04:10  blocker     Tom Alvarez would take the annual plan pricing to the CFO before giving an answer.
+      04:39  blocker     Tom Alvarez asked whether the product integrates with NetSuite and said it is a dealbreaker.
+      05:36  blocker     Tom Alvarez said Harbor & Pine is also talking to Brightspend and that timing matters.
       04:45  task        Confirm NetSuite integration with solutions team
       05:55  task        Send security questionnaire · due Thu, Nov 19

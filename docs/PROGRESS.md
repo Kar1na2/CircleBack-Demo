@@ -557,3 +557,44 @@ refresh error appeared. Any page error or console error fails the run.
    immediately.
 3. If no cached extraction exists, a page shows the 503 panel ("run pnpm extract") instead of calling the LLM. The
    API routes keep the full chain (DB → fixture → LLM with a key).
+
+### Prompt v10 (action never names owner or beneficiary): reviewed, superseded by v11 (your choice), never committed as its own cache
+- `lib/server/prompts/extraction.ts` → `extraction-v10`. The action rule gains: never name the owner or beneficiary,
+  since they are separate fields. The prompt's examples use a name that appears in no fixture ("Alex"): "Send the
+  revised timeline", not "Send Alex the revised timeline"; "Share next steps", not "Update Alex on next steps".
+  CLAUDE.md's `action` bullet states the rule, with your Riley example.
+- `pnpm extract --force`: 3 live calls, 0 rejected (6933/2316, 6649/1028, 6825/2239 tokens in/out). `pnpm eval`
+  25/25, 3/3. Exported. View snapshots updated (14). `pnpm test` 332/332. `pnpm screenshots` 14/14 plus 10/10 instant
+  links, reviewed.
+- Action changes (5 of 10 commitments): "Update Riley on next steps" → "Share next steps"; "Check with recruiting on visa
+  sponsorship" → "Check visa sponsorship with recruiting"; "Send link to open-source repo" → "Send open-source repo
+  link"; "Check with design lead about designer" → "… on designer"; "Run annual pricing by CFO" → "Run annual plan
+  pricing by CFO".
+- Changes beyond action text (shown to you before committing): Tom's CFO commitment beneficiary null → maya-chen;
+  Riley's concern lost its second resolution quote (seg 34); 7 quote spans widened to whole sentences; about 20
+  summaries reworded (interview summaries now use first names only; Tom's competition concern says "his team"; the
+  designer question summary adds "noting she is doing the mockups herself", taken from the next segment).
+- **Held-out, one live v10 run (as is): 5/6, FAIL** (6964 in / 1481 out tokens, 0 rejected). The cards question
+  passes again (full quote span). The multi-entity question is still `unanswered` against an expected `deferred`
+  (the open spec question from v8). Its summary says "her plan".
+
+### Prompt v11 (v10 + names, never pronouns): chosen by you, committed (2026-11-29)
+- `extraction-v11` = v10's action rule plus, under Writing: never refer to a person with a pronoun, because the
+  transcript doesn't say anyone's pronouns. CLAUDE.md's `summary` bullet says the same. New test
+  (`tests/extraction-fixtures.test.ts`): no committed summary, action or condition contains a gendered pronoun.
+- Live calls: 3 (`--force`) + 2 re-rolls + 1 held-out. **Disclosed re-rolls:** the first interview run scored 24/25
+  (Riley's context-switching concern got `topic: scope`, expected `other`; v11 doesn't touch topics). The first review
+  run still had "noting she is doing mockups herself" in the designer-question summary. Each was re-rolled once.
+  The kept runs score 25/25 and have no gendered pronouns. Both first runs are saved outside the repo; they were
+  not committed.
+- v9 → v11, beyond summaries: 4 action rewordings ("Update Riley on next steps" → "Share next steps", …); 8 quote
+  spans widened to whole sentences (the NetSuite quote now includes "That's a dealbreaker for us."); Riley's concern
+  keeps one resolution quote instead of two; interview coverage cites one line per topic again, so 2 coverage ids
+  changed (ids follow the evidence segments by design). Tom's CFO commitment keeps `beneficiary: null` (v10 had
+  set it to Maya).
+- Known and not rendered anywhere: the designer-question summary still includes stakes from the next line
+  ("citing mockup work slowing other tasks"), against the same-segment rule. The question only ever renders as
+  quoted context on Marcus's commitment.
+- **Held-out, one live v11 run (as is): 4/6, FAIL** (7029 in / 701 out tokens). Missing: the tentative "add six seats
+  for Toronto" commitment (not extracted at all), and the multi-entity question is still `unanswered` against an
+  expected `deferred`. v10 scored 5/6 on that set, so v11 may generalize worse there. One sample per version.

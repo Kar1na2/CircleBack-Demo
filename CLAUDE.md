@@ -88,13 +88,15 @@ Core ideas the demo must make obvious:
                    raisedBy / decidedBy[0] / rubricKey). Never the wording: rewording a summary or action keeps the id. If two
                    kept signals share that key (one person, two commitments in one line), the later one hashes with `#2`, `#3`.
                  - `type`: `commitment | decision | question | concern | coverage`
-                 - `summary`: neutral, ≤ 20 words, third person, **no adjectives describing people**. A question's summary includes any
+                 - `summary`: neutral, ≤ 20 words, third person, **no adjectives describing people**, names instead of pronouns
+                   (the transcript doesn't say anyone's pronouns). A question's summary includes any
                    stakes the asker states in the same segment ("…and said it's a dealbreaker").
                  - `evidence`: 1–3 × `{ segment: number, quote: string }`. The quote must be verbatim from that segment.
 
                  Fields by type:
                  - **commitment**: `owner` (attendee), `beneficiary` (attendee|null), `action` (≤ 8 words, verb-first,
-                   no conditions or likelihood words, e.g. "Send security questionnaire"), `due` (ISO date|null, resolved
+                   no conditions or likelihood words, never naming the owner or beneficiary since they're separate fields,
+                   e.g. "Send security questionnaire"; "Share next steps", not "Update Riley on next steps"), `due` (ISO date|null, resolved
                      against the meeting date), `strength` `firm|conditional|tentative`, `condition` string|null.
                      Strength: **firm** = an unconditional "I'll X (by Y)", including "let me check/confirm … and get back
                      to you", which is a firm commitment to follow up (the question it answers is **deferred**).

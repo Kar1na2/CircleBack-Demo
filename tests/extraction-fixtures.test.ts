@@ -42,3 +42,17 @@ describe.each(MEETING_IDS)("committed extraction %s", (id) => {
     expect(report.forbiddenCoverage).toEqual([]);
   });
 });
+
+/** v11: the transcript never states anyone's pronouns, so stored text uses names, never gendered pronouns. */
+describe.each(MEETING_IDS)("committed extraction %s: no gendered pronouns", (id) => {
+  const record = extractionRecordSchema.parse(readFixture("extractions", `${id}.json`));
+  it("summaries, actions and conditions name people instead of guessing pronouns", () => {
+    const texts = record.signals.flatMap((s) => [
+      s.summary,
+      ...("action" in s ? [s.action] : []),
+      ...("condition" in s && s.condition ? [s.condition] : []),
+    ]);
+    const offenders = texts.filter((t) => /\b(he|she|him|her|his|hers|himself|herself)\b/i.test(t));
+    expect(offenders).toEqual([]);
+  });
+});
