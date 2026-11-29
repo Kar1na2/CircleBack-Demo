@@ -48,7 +48,7 @@ describe("proposals by role", () => {
     if (rollback.kind !== "tracker_ticket" || approval.kind !== "tracker_ticket") throw new Error("tickets expected");
     expect(rollback.content).toMatchObject({ title: "Send rollback plan doc", due: "2026-11-24", beneficiary: "marcus-webb", unblocks: null });
     expect(rollback.content.context).toMatchObject({ askedBy: "marcus-webb", status: "unanswered" });
-    expect(approval.content.title).toBe("Activation numbers from the full beta");
+    expect(approval.content.title).toBe("Share with Dana: Activation numbers from the full beta");
     expect(approval.content.unblocks?.decidedBy).toEqual(["dana-ruiz"]);
     // The approval ticket comes first in time (Dana at 04:03 is after the rollback promise at 03:40).
     expect(rollback.content.evidence[0].timestamp).toBeLessThan(approval.content.evidence[0].timestamp);

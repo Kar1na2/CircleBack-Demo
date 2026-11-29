@@ -64,8 +64,9 @@ flowchart LR
   before they are sent.
 - **Drafts are built only from the recipient's view.** `lib/server/drafts.ts` takes an `ExternalView` as its only
   content input. An internal view or raw signals don't compile (`tests/drafts-types.test.ts`), and the model is
-  shown the view's sections, not the transcript. A draft is rejected if it contains an internal label word, an
-  evaluative term, or a date, number or price that isn't in that view. The email card says "Built only from what
+  shown the view's sections, not the transcript. A draft is rejected if it's addressed the wrong way round, or
+  contains an internal label word, an evaluative term, a relative time word ("today", "yesterday", …), or a date,
+  number or price that isn't in that view. The email card says "Built only from what
   Tom can see" and links to Tom's view.
 - **Stable ids.** A signal's id hashes its type, its evidence segments and its primary person, never its wording.
   Re-running the extraction rewords summaries without changing ids. Proposals use those ids as idempotency keys,
@@ -79,22 +80,52 @@ flowchart LR
 
 ## Evaluation
 
-- **`pnpm eval`: 25/25 expected items, 3/3 meetings** (`fixtures/expected/`), with the strict match: the main quote
-  must contain the expected words, not just the right line. Distractors ("down the road, if you ever expand…")
-  are never cited, and the interview's product-judgment topic is never covered. The prompt (`extraction-v11`) was
-  tuned against these same items over 11 versions, so this measures fit to the spec, not generalization. In the
-  last version, the interview and review meetings were each re-run once (see `docs/PROGRESS.md`).
-- **Held-out check, honestly: a sanity check, not a measurement.** One extra meeting, written by a separate agent
-  from a checklist of signal types, that could not see the prompt or the expected files
-  (`fixtures/heldout/`). Single runs per prompt version: v7 6/6, v8 5/6, v9 4/6, v10 5/6, **v11 4/6**. It misses an
-  open spec question (is a postponed question with no promise to find out "deferred" or "unanswered"?) and, in the
-  last run, one tentative commitment. The prompt was never tuned on it. `pnpm eval:heldout` re-scores it from cache.
-- **Leak tests written blind.** The external-view leak, guard and pairing tests (`tests/perspectives-leak|guards|pairing.test.ts`)
-  were written by a subagent from the spec alone, without access to the projection code. They passed on the first run.
-- **A spec fix found by testing.** The first strength rule called "let me check and get back to you" *tentative*.
-  It is a firm commitment to follow up, and the question it answers is *deferred*. The spec, prompt and expected
-  files were corrected (prompt v8), not the other way round.
-- `pnpm test` runs 357 tests with no network and no database.
+What was measured, and how it came out. Model `claude-sonnet-5-5`, extraction prompt `extraction-v11`.
+
+**The gate.** `pnpm eval` scores the committed extraction cache (`fixtures/extractions/`) against
+`fixtures/expected/`: **25/25 expected items, 3/3 meetings.** It is the only gate. An item passes only if a signal of
+the right type cites a quote containing the expected words, with the expected status and people. Distractor lines
+must never be cited, and the interview's product-judgment topic must never be covered. The prompt was tuned against
+these same three meetings over 11 versions.
+
+**The committed cache came after 2 disclosed re-runs.** Under v11, the interview's first run scored 24/25 (Riley's
+context-switching concern got topic `scope` instead of `other`). The review's first run still had a gendered
+pronoun in one summary, which the no-pronoun test rejects. Each of those meetings was re-run once, and the second
+runs are the ones committed. The first runs were not kept in the repo.
+
+**Variance** (`pnpm eval:variance --runs 3`): 3 fresh live extractions per meeting, scored the same way, with nothing
+cached and no prompt change made afterwards.
+
+| Meeting | Item-runs passed | Runs passing every check |
+|---|---|---|
+| Sales (Ledgerline) | 24/24 | 3/3 |
+| Review (Copperleaf) | 24/24 | 3/3 |
+| Interview (Tidewater) | 27/27 | 3/3 |
+| Held-out (Quillworks) | 13/18 | 0/3 |
+| **Total** | **88/93** | **9/12** |
+
+Three runs is a small sample: the `scope` mislabel from the first committed-cache attempt didn't recur here. The
+demo meetings are the tuning set, so their numbers show stability, not generalization.
+
+**Held-out: 4/6** (`pnpm eval:heldout`, a report that exits 0). One extra meeting, written by a separate agent from a
+checklist of signal types, that could see neither the prompt nor the expected files. The prompt was never changed
+because of it. It is one meeting, so it is a sanity check, not a measurement. Two failure modes:
+1. **A missed tentative commitment.** "I'll probably add six seats for the Toronto team" (with a stated condition) is
+   not extracted at all: 0/3 in the variance runs and missing from the committed run.
+2. **Deferred vs unanswered.** "Will multi-entity support be included in our plan next year?" gets the reply "I don't
+   know yet … let's come back to that one in January". Expected `deferred`; the model says `unanswered` (2 of 3
+   variance runs, and the committed run). The spec doesn't say what a postponement with nobody promising to find out
+   is, so this is partly an open spec question.
+
+Earlier prompt versions on the held-out meeting, one run each: v7 6/6, v8 5/6, v9 4/6, v10 5/6.
+
+**Other checks.**
+- The external-view leak, guard and pairing tests (`tests/perspectives-leak|guards|pairing.test.ts`) were written
+  by a subagent from the spec alone, without access to the projection code. They passed on their first run.
+- A spec fix found by testing: the first strength rule called "let me check and get back to you" *tentative*. It is a
+  firm commitment to follow up, and the question it answers is *deferred*. The spec, prompt and expected files were
+  corrected (prompt v8).
+- `pnpm test`: 361 tests, no network, no database.
 
 ## Run it
 
@@ -116,7 +147,9 @@ Open http://localhost:3000, pick a meeting, then "View as …" or "Compare" (pre
 |---|---|
 | `pnpm extract [--force] [--meeting id]` | load (or, with a key and `--force`, re-run) the extraction |
 | `pnpm extract:export` / `pnpm drafts [--force]` | write extractions / email drafts to `fixtures/` |
-| `pnpm eval` / `pnpm eval:heldout` | score the cached extractions |
+| `pnpm eval` | **the gate**: score the committed extractions (exit 1 on any failure) |
+| `pnpm eval:heldout` | report on the held-out meeting from cache (exit 0) |
+| `pnpm eval:variance --runs N` | N fresh live extractions per meeting (4 meetings), pass rate per item; caches nothing |
 | `pnpm views:print` | every perspective as text |
 | `pnpm screenshots` | with the app running: every page at 1440×900, plus instant-navigation and approve-flow checks |
 | `pnpm demo:reset` | every proposed action back to "proposed" (for retaking a recording) |

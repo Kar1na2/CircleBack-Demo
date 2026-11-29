@@ -202,7 +202,8 @@ Core ideas the demo must make obvious:
                                                - salesperson: CRM (mock) update. Next step = earliest-due own commitment (undated last); blockers = the
                                                  Deal-blocker clauses; one task per own commitment and per deferred question to you, a pair being one
                                                  task. Plus a follow-up email draft to the customer.
-                                                 - presenter: Tracker (mock) tickets for own commitments and approval conditions.
+                                                 - presenter: Tracker (mock) tickets for own commitments and approval conditions. An approval-condition
+                                                   ticket is titled "Share with {decider first name}: {condition}".
                                                  - executive: tasks for own commitments.
                                                  - interviewer: one task per own commitment, plus a follow-up email draft to the candidate.
                                                  - external viewers: none.
@@ -210,10 +211,13 @@ Core ideas the demo must make obvious:
                                                  `proposed` and `idempotencyKey` = meetingId:viewer:kind:sorted signal ids, so re-running never duplicates.
                                                  **Email drafts take ONLY the recipient's external projection as LLM input** (typed `ExternalView`, enforced
                                                  by `@ts-expect-error` tests), so they cannot leak internal data. Only the view's sections are rendered for
-                                                 the model, never the transcript. A draft is rejected if it contains an internal label word, an evaluative
-                                                 term, or a weekday, month, number or price that isn't in the recipient's view. Cached like extractions:
+                                                 the model, never the transcript. Drafts name the meeting by weekday or date, never relative time ("today",
+                                                 "yesterday", "earlier", …), and write one plain sentence per topic. A draft is rejected if its greeting
+                                                 doesn't name the recipient or its sign-off isn't the sender, or if it contains an internal label word, an
+                                                 evaluative term, a relative time word, or a weekday, month, number or price that isn't in the recipient's view. Cached like extractions:
                                                  hash(view + sender + draft PROMPT_VERSION + model), DB → `fixtures/drafts/` → LLM.
-                                                 UI: a "Proposed actions" panel at the bottom of internal views. CRM/Tracker/task cards show field diffs;
+                                                 UI: a "Proposed actions" panel at the bottom of internal views, reached from a "Proposed actions (N)" link in
+                                                 the viewer header (and in each internal compare pane). CRM/Tracker/task cards show field diffs;
                                                  the email card is editable and captioned "Built only from what {recipient} can see", linking to the
                                                  recipient's /as view. Approving sets status `approved` and shows a toast ("Sent to CRM (mock)", "Sent
                                                  (mock)"); the approved state survives reloads. `pnpm demo:reset` puts everything back to `proposed`.
@@ -308,7 +312,9 @@ Core ideas the demo must make obvious:
                                                                ## Conventions
                                                                - Prompts live in `lib/server/prompts/*.ts` and export `PROMPT_VERSION`.
                                                                - Scripts: `pnpm db:up`, `db:push`, `db:reset`, `dev`, `seed` (signs and POSTs every fixture twice; the
-                                                                 second POST must be deduped), `extract [--force] [--meeting id]`, `extract:export`, `eval`, `views:print`, `test`,
+                                                                 second POST must be deduped), `extract [--force] [--meeting id]`, `extract:export`, `eval` (the only gate: committed cache),
+                                                                 `eval:heldout` (report, exits 0), `eval:variance --runs N` (N fresh live extractions per meeting,
+                                                                 pass rate per item, caches nothing; never tune the prompt on it), `views:print`, `test`,
                                                                  `screenshots` (needs the app running; every page at 1440×900 into `screenshots/`), `drafts [--force]`
                                                                  (write/export the email drafts), `demo:reset` (every proposal back to proposed).
                                                                  - Run every acceptance check yourself before you say a prompt is done. Don't ask me to run what you can run.

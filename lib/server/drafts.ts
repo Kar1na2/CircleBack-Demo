@@ -9,7 +9,7 @@ import type { ExternalItem, ExternalView } from "@/lib/perspectives/types";
 import { configuredModel, hasApiKey } from "@/lib/server/extraction/anthropic";
 import { canonicalJson } from "@/lib/server/extraction/input";
 import { extractionMode } from "@/lib/server/extraction/mode";
-import { findBannedTerms, findInternalLabelWords } from "@/lib/server/guards";
+import { findBannedTerms, findInternalLabelWords, findRelativeTimeWords } from "@/lib/server/guards";
 import {
   DRAFT_SYSTEM_PROMPT,
   PROMPT_VERSION as DRAFT_PROMPT_VERSION,
@@ -132,12 +132,29 @@ export function findUnsupportedClaims(text: string, facts: string): string[] {
   return [...new Set(checked.filter((t) => !hay.includes(t)))];
 }
 
+/**
+ * Who is writing to whom: the greeting (first line) names the recipient and not the sender, and the sign-off
+ * (last line) names the sender. Catches a draft written in the wrong direction.
+ */
+export function findAddressingProblems(body: string, facts: Pick<DraftFacts, "from" | "to">): string[] {
+  const lines = body.split("\n").map((l) => l.trim()).filter(Boolean);
+  const has = (line: string | undefined, name: string) => new RegExp(`\\b${name.split(/\s+/)[0]}\\b`, "i").test(line ?? "");
+  const problems: string[] = [];
+  if (!has(lines[0], facts.to)) problems.push(`the greeting doesn't name the recipient (${facts.to})`);
+  if (has(lines[0], facts.from)) problems.push(`the greeting names the sender (${facts.from})`);
+  if (!has(lines[lines.length - 1], facts.from)) problems.push(`the sign-off isn't the sender (${facts.from})`);
+  return problems;
+}
+
 /** Everything wrong with a draft, empty when it may be shown. */
-export function draftProblems(draft: { subject: string; body: string }, factsText: string): string[] {
+export function draftProblems(draft: { subject: string; body: string }, facts: DraftFacts): string[] {
+  const factsText = renderDraftFacts(facts);
   const text = `${draft.subject}\n${draft.body}`;
   return [
+    ...findAddressingProblems(draft.body, facts),
     ...findInternalLabelWords(text).map((w) => `internal label word "${w}"`),
     ...findBannedTerms(text).map((w) => `evaluative term "${w}"`),
+    ...findRelativeTimeWords(text).map((w) => `relative time word "${w}"`),
     ...findUnsupportedClaims(text, factsText).map((t) => `"${t}" is not in the recipient's view`),
   ];
 }
@@ -212,7 +229,7 @@ export async function getEmailDraft(
 
   const facts = draftFactsFor(view, senderId);
   const { subject, body, servedModel, usage } = await callDraftModel(facts, model);
-  const problems = draftProblems({ subject, body }, renderDraftFacts(facts));
+  const problems = draftProblems({ subject, body }, facts);
   if (problems.length > 0) {
     throw new DraftError(`draft for ${view.viewer.id} failed its checks: ${problems.join("; ")}`);
   }

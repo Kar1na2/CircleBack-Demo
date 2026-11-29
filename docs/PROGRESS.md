@@ -664,3 +664,43 @@ refresh error appeared. Any page error or console error fails the run.
 9. The leak-word list moved unchanged from `perspectives-leak.test.ts` to `tests/leak-words.ts`, shared with the
    draft tests.
 10. `prisma db push --accept-data-loss` (empty OutboxItem table) and `pnpm db:reset` ran with your recorded consent.
+
+## Final fixes (2026-11-29)
+
+### What changed
+1. **Drafts.** `draft-v2` added: no relative time words (the meeting is named by weekday or date) and one plain sentence
+   per topic. The guard `findRelativeTimeWords` (`lib/server/guards.ts`) rejects today, tonight, yesterday,
+   tomorrow, this morning/afternoon/evening, earlier and later today. **The v2 sales draft came back addressed the wrong
+   way round** ("Hi Maya, … Tom") and passed every check. The Riley v2 draft was fine. So there is now `draft-v3`:
+   the prompt says "write as {sender} to {recipient}" and that the headings' "you" is the recipient, plus a direction
+   guard (`findAddressingProblems`: the greeting names the recipient and not the sender, and the sign-off is the
+   sender). Both drafts were regenerated under v3. Live draft calls: 4 (2 × v2, 2 × v3), against your budget of 2.
+2. "Proposed actions (N)" link (`ProposedActionsLink`) in the page header of internal views and in each internal
+   compare pane. N = all of the viewer's proposals. It scrolls the pane to the panel (`id="proposed-actions-<viewer>"`).
+3. The toast sits bottom-right, clear of the cards.
+4. An approval-condition ticket is titled "Share with {decider first names}: {condition}" ("Share with Dana:
+   Activation numbers from the full beta").
+5. `pnpm eval:variance --runs N [--out file]` (`scripts/eval-variance.ts`): fresh live extractions per meeting,
+   inputs built from the fixture files, nothing written (the DB extraction rows and the fixture md5s were checked
+   unchanged afterwards). Run once with N=3 (12 calls, 82,893 in / 18,630 out tokens). Raw: sales 24/24, review
+   24/24, interview 27/27 (each 3/3 full passes); held-out 13/18, 0/3 full passes. Toronto tentative commitment
+   missed 3/3; multi-entity `unanswered` 2/3. Total 88/93. The prompt was not changed.
+6. `pnpm eval:heldout` is a report: it exits 0 whatever the score, and 1 only when it can't run. `pnpm eval` is the
+   only gate.
+7. README "Evaluation" rewritten plainly (gate, the 2 disclosed re-runs, the variance table, held-out 4/6 with both
+   failure modes). CLAUDE.md: scripts, draft rules, ticket template, header link.
+8. Pre-publication scan (see below).
+
+### Pre-publication scan
+- `gitleaks` v8.30.1 (Docker, repo mounted read-only, `--network none`) over the full history: **13 commits, no leaks**.
+- `.env.local` was never committed and is gitignored. `.env.example` is the only env file ever added.
+- `git grep` of tracked files and `git log -p` for absolute home paths, `/mnt/c`, `/tmp/claude…`, the username and
+  the hostname: **none** (one hostname hit was 3 characters inside a hex `inputHash`). Nothing needed fixing.
+- Not a path leak, reported only: every commit's author/committer email is a personal university address.
+  CLAUDE.md says the dev environment is Windows + WSL2 (no paths).
+
+### Results
+`pnpm typecheck`, `pnpm lint`, `pnpm build` clean · `pnpm test` 361/361 · `pnpm eval` 25/25 · `pnpm eval:heldout`
+4/6 (exit 0) · `pnpm screenshots`: 24 screenshots, all reviewed. Checks: instant navigation 10/10, the approve flow,
+and the header link on every internal view and compare pane (N matches the panel's cards, and the panel scrolls into
+view). Live calls this round: 4 drafts + 12 variance.

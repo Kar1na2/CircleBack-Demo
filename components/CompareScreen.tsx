@@ -9,7 +9,7 @@ import { Banner } from "./Banner";
 import { DirectorStrip } from "./DirectorStrip";
 import { EvidenceFocusProvider } from "./EvidenceFocus";
 import { peopleFor } from "./people";
-import { ProposedActionsPanel } from "./ProposedActionsPanel";
+import { ProposedActionsLink, ProposedActionsPanel } from "./ProposedActionsPanel";
 import { ToastProvider } from "./Toast";
 import { RefreshNotice } from "./RefreshNotice";
 import { SectionList } from "./SectionList";
@@ -100,7 +100,11 @@ function Pane({ view, side, meetingId }: { view: PerspectiveView; side: "left" |
   const banner = isExternalView(view) ? undefined : view.banner;
   return (
     <div className="flex min-w-0 flex-1 flex-col" data-pane={side}>
-      <ViewerHeader view={view} variant="pane" />
+      <ViewerHeader
+        view={view}
+        variant="pane"
+        actions={isExternalView(view) ? undefined : <ProposedActionsLink meetingId={meetingId} viewerId={view.viewer.id} />}
+      />
       <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3">
         <div className="space-y-3">
           {banner && <Banner>{banner}</Banner>}

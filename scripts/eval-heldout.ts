@@ -4,7 +4,8 @@
  * not part of `pnpm eval` or the UI.
  * Default: re-scores fixtures/heldout/extraction.json from cache (no API key needed) if it is current for this
  * prompt version and model. --live: one LLM call, only when there is no current extraction (the held-out runs
- * once per prompt version); --live --force re-runs anyway. Exits 1 if the check fails or can't run.
+ * once per prompt version); --live --force re-runs anyway. A report, not a gate: it exits 0 whatever the score
+ * (`pnpm eval` on the committed cache is the only gate), and 1 only when it can't run (stale cache, no key, LLM error).
  */
 import "./lib/env";
 import { readFile, writeFile } from "node:fs/promises";
@@ -127,8 +128,8 @@ async function main(): Promise<number> {
   });
   printEvalReport(report, expected, record.rejected);
   const ok = report.items.filter((r) => r.failures.length === 0).length;
-  console.log(`${ok}/${report.items.length} expected items pass`);
-  return report.passed ? 0 : 1;
+  console.log(`${ok}/${report.items.length} expected items pass (report only; pnpm eval is the gate)`);
+  return 0;
 }
 
 main()

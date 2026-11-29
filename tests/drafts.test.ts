@@ -8,8 +8,10 @@ import {
   draftInputHash,
   draftProblems,
   draftRecordSchema,
+  findAddressingProblems,
   findUnsupportedClaims,
 } from "@/lib/server/drafts";
+import { findRelativeTimeWords } from "@/lib/server/guards";
 import { DEFAULT_MODEL } from "@/lib/server/extraction/anthropic";
 import { renderDraftFacts } from "@/lib/server/prompts/draft";
 import { fixtureView, readFixture } from "./helpers";
@@ -41,7 +43,8 @@ it("there is a committed draft for each email proposal (Maya → Tom, Sam → Ri
 describe.each(files)("committed draft %s", (file) => {
   const record = draftRecordSchema.parse(readFixture("drafts", file));
   const view = externalView(record.meetingId, record.recipientId);
-  const facts = renderDraftFacts(draftFactsFor(view, record.senderId));
+  const draftFacts = draftFactsFor(view, record.senderId);
+  const facts = renderDraftFacts(draftFacts);
   const text = `${record.subject}\n${record.body}`;
 
   it("is current: its hash is the recipient's external view + sender + draft prompt version + default model", () => {
@@ -54,8 +57,13 @@ describe.each(files)("committed draft %s", (file) => {
     expect(leakWordsIn(text)).toEqual([]);
   });
 
-  it("passes the runtime checks: no label words, no evaluative terms, no date or number outside the view", () => {
-    expect(draftProblems(record, facts)).toEqual([]);
+  it("passes the runtime checks: right direction, no label words, no evaluative or relative-time words, no date or number outside the view", () => {
+    expect(draftProblems(record, draftFacts)).toEqual([]);
+  });
+
+  it("names the meeting by weekday or date, never 'today' or 'yesterday'", () => {
+    expect(findRelativeTimeWords(text)).toEqual([]);
+    expect(text).toMatch(/\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|November \d+)\b/);
   });
 
   it("the model's input itself holds none of the leak-list words", () => {
@@ -76,6 +84,25 @@ describe("draft input", () => {
     const view = externalView("mtg_sales_ledgerline", "tom-alvarez");
     expect(() => draftFactsFor(view, "tom-alvarez")).toThrow(/not another attendee/);
     expect(() => draftFactsFor(view, "dana-ruiz")).toThrow(/not another attendee/);
+  });
+
+  it("rejects a draft written in the wrong direction (the v2 sales draft greeted Maya and signed as Tom)", () => {
+    const facts = { from: "Maya Chen", to: "Tom Alvarez" };
+    expect(findAddressingProblems("Hi Tom,\n\nThe pilot is agreed.\n\nMaya", facts)).toEqual([]);
+    expect(findAddressingProblems("Hi Maya,\n\nThe pilot is agreed.\n\nTom", facts)).toEqual([
+      "the greeting doesn't name the recipient (Tom Alvarez)",
+      "the greeting names the sender (Maya Chen)",
+      "the sign-off isn't the sender (Maya Chen)",
+    ]);
+  });
+
+  it("flags relative time words, so a draft can be read on any day", () => {
+    expect(findRelativeTimeWords("Thanks for meeting today. As I said earlier, this morning works.")).toEqual([
+      "today",
+      "this morning",
+      "earlier",
+    ]);
+    expect(findRelativeTimeWords("Thanks for meeting on Tuesday, November 17.")).toEqual([]);
   });
 
   it("flags weekdays, months, digits and currency the facts don't contain", () => {

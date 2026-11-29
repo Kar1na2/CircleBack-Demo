@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 
-/** One short confirmation at a time ("Sent to CRM (mock)"), bottom center, above the footer. */
+/** One short confirmation at a time ("Sent to CRM (mock)"), bottom right above the footer, clear of the cards. */
 const ToastContext = createContext<(message: string, tone?: "ok" | "error") => void>(() => {});
 
 export function ToastProvider({ children }: { children: ReactNode }) {
@@ -23,7 +23,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           key={toast.n}
           role="status"
           data-toast={toast.tone}
-          className={`pointer-events-none fixed bottom-12 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-lg px-4 py-2 text-[13.5px] font-medium shadow-lg ${
+          className={`pointer-events-none fixed right-6 bottom-12 z-50 flex items-center gap-2 rounded-lg px-4 py-2 text-[13.5px] font-medium shadow-lg ${
             toast.tone === "ok" ? "bg-slate-900 text-white" : "bg-red-700 text-white"
           }`}
         >

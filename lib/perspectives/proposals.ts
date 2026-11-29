@@ -2,7 +2,7 @@ import { z } from "zod";
 import { questionStatusSchema, type CommitmentSignal, type DecisionSignal, type Signal } from "@/lib/signals/schema";
 import { proposeCrmUpdate } from "./crm";
 import { conditionalDecision, ownCommitment, type SectionContext } from "./membership";
-import { isExternalAttendee, resolveViewer } from "./meeting";
+import { findAttendee, firstName, isExternalAttendee, resolveViewer } from "./meeting";
 import { pairQuestionsWithCommitments } from "./pairing";
 import { crmUpdateItemSchema, evidenceRefSchema, isExternalView, type InternalViewer, type MeetingData } from "./types";
 import { buildView } from "./view";
@@ -14,6 +14,7 @@ import { evidenceRefs } from "./visibility";
  *
  * - salesperson: CRM (mock) update (next step, blockers, tasks) + an email draft to each customer
  * - presenter:   Tracker (mock) tickets, one per own commitment and one per approval condition
+ *                ("Share with {decider first name}: {condition}")
  * - executive:   Tasks (mock), one per own commitment
  * - interviewer: Tasks (mock), one per own commitment + an email draft to each candidate
  * - external viewers: none
@@ -154,6 +155,11 @@ export function proposeActions(meeting: MeetingData, viewer: InternalViewer): Pr
       ? { askedBy: q.askedBy, quote: q.evidence[0].quote, status: q.status, evidence: evidenceRefs(q.evidence, meeting) }
       : null;
   };
+  /** "Dana", "Dana and Marcus": the first names of whoever made the conditional decision. */
+  const deciders = (d: DecisionSignal) => {
+    const names = d.decidedBy.map((id) => firstName(findAttendee(meeting, id)));
+    return names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0];
+  };
   const commitmentCard = (c: CommitmentSignal) => ({
     title: c.action,
     due: c.due,
@@ -198,7 +204,7 @@ export function proposeActions(meeting: MeetingData, viewer: InternalViewer): Pr
           at: firstAt(d),
           id: d.id,
           content: {
-            title: d.condition ?? d.summary,
+            title: d.condition ? `Share with ${deciders(d)}: ${d.condition}` : d.summary,
             due: null,
             beneficiary: null,
             unblocks: { summary: d.summary, decidedBy: d.decidedBy },

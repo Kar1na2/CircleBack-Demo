@@ -50,8 +50,7 @@ async function main() {
       await shoot(page, `as--${m.id}--${a.id}.png`);
       count++;
       if (a.side === "internal") {
-        await page.locator('[data-section="proposed-actions"]').scrollIntoViewIfNeeded();
-        await page.locator('[data-pane="sections"]').evaluate((el) => (el.scrollTop = el.scrollHeight));
+        await jumpToActions(page, "main", '[data-pane="sections"]');
         await shoot(page, `as--${m.id}--${a.id}--actions.png`);
         count++;
       } else if ((await page.locator('[data-section="proposed-actions"]').count()) > 0) {
@@ -72,7 +71,9 @@ async function main() {
     await page.keyboard.press("d");
     await page.locator("[data-director-strip]").waitFor();
     await shoot(page, `compare--${m.id}--director.png`);
-    count += 2;
+    await jumpToActions(page, '[data-pane="left"]', '[data-pane="left"] > .overflow-y-auto');
+    await shoot(page, `compare--${m.id}--actions.png`);
+    count += 3;
   }
 
   count += await checkApproveFlow(page);
@@ -112,6 +113,31 @@ async function checkInstantNavigation(page: Page): Promise<number> {
     if (serverRenders.length > 0) throw new Error(`${href} is not instant: the click requested ${serverRenders.join(", ")}`);
   }
   return hrefs.length;
+}
+
+/**
+ * Clicks "Proposed actions (N)" (the one inside `linkScope`) and checks it scrolled the panel to the top of the
+ * scrolling pane, and that N matches the cards in the panel.
+ */
+async function jumpToActions(page: Page, linkScope: string, scrollerSelector: string) {
+  const link = page.locator(linkScope).locator("[data-actions-link]");
+  const n = Number(/\((\d+)\)/.exec((await link.textContent()) ?? "")?.[1]);
+  const pane = page.locator(scrollerSelector);
+  const cards = await pane.locator("[data-proposal]").count();
+  if (n !== cards) throw new Error(`${page.url()}: the link says ${n} proposed actions, the panel has ${cards}`);
+  await link.click();
+  await page.waitForTimeout(700);
+  const panel = await pane.locator('[data-section="proposed-actions"]').boundingBox();
+  const scroller = await page.locator(scrollerSelector).boundingBox();
+  // At the top of the pane, or (when the panel is short and last) the pane scrolled to its end with the panel in view.
+  const atEnd = await page
+    .locator(scrollerSelector)
+    .evaluate((el) => Math.ceil(el.scrollTop + el.clientHeight) >= el.scrollHeight - 1);
+  const atTop = panel && scroller && panel.y >= scroller.y - 1 && panel.y <= scroller.y + 40;
+  const fullyVisible = panel && scroller && panel.y >= scroller.y - 1 && panel.y + panel.height <= scroller.y + scroller.height + 1;
+  if (!(atTop || (atEnd && fullyVisible))) {
+    throw new Error(`${page.url()}: "Proposed actions (${n})" did not scroll the panel to the top of ${scrollerSelector}`);
+  }
 }
 
 /**

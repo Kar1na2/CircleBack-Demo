@@ -85,3 +85,24 @@ const INTERNAL_LABEL_REGEXES = INTERNAL_LABEL_WORDS.map((w) => [w, new RegExp(`\
 export function findInternalLabelWords(text: string): string[] {
   return INTERNAL_LABEL_REGEXES.filter(([, re]) => re.test(text)).map(([w]) => w);
 }
+
+/**
+ * Relative time words a draft must not use: it may be read on another day than the meeting, so it names the
+ * meeting by weekday or date instead.
+ */
+export const RELATIVE_TIME_WORDS = [
+  "today",
+  "tonight",
+  "yesterday",
+  "tomorrow",
+  "this morning",
+  "this afternoon",
+  "this evening",
+  "earlier",
+  "later today",
+] as const;
+const RELATIVE_TIME_REGEXES = RELATIVE_TIME_WORDS.map((w) => [w, new RegExp(`\\b${w.replace(" ", "\\s+")}\\b`, "i")] as const);
+
+export function findRelativeTimeWords(text: string): string[] {
+  return RELATIVE_TIME_REGEXES.filter(([, re]) => re.test(text)).map(([w]) => w);
+}

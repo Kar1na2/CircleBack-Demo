@@ -11,7 +11,10 @@ One extra meeting the extraction prompt was never tuned on. It is not seeded, no
 - `context/` (internal domain and roles) follows from that brief.
 - `extraction.json` is the latest live run, which `pnpm eval:heldout` re-scores from cache with no API key.
   `pnpm eval:heldout --live` makes one LLM call, and only when there is no extraction yet for the current
-  prompt version (`--force` overrides that). Earlier runs are in git history.
+  prompt version (`--force` overrides that). Earlier runs are in git history. It is a report: it exits 0 whatever
+  the score (`pnpm eval` on the demo meetings is the only gate).
+- `pnpm eval:variance --runs 3` (2026-11-29, v11) also ran this meeting 3 times fresh: 5/6, 4/6, 4/6. The Toronto
+  tentative commitment was missed 3/3; the multi-entity question was `unanswered` 2/3.
 
 | Prompt | Date (PT) | Result |
 |---|---|---|

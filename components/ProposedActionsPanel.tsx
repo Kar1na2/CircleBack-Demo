@@ -55,7 +55,12 @@ export function ProposedActionsPanel({
 
   const open = data.proposals.filter((p) => p.status !== "approved").length;
   return (
-    <section data-section="proposed-actions" aria-label="Proposed actions" className="rounded-lg border border-slate-200 bg-white">
+    <section
+      id={panelId(viewerId)}
+      data-section="proposed-actions"
+      aria-label="Proposed actions"
+      className="scroll-mt-3 rounded-lg border border-slate-200 bg-white"
+    >
       <header className="flex items-center gap-2 border-b border-slate-100 px-4 py-2">
         <h3 className="text-[13px] font-semibold text-slate-800">Proposed actions</h3>
         <span className="rounded-full bg-slate-100 px-1.5 text-[11.5px] font-medium leading-[18px] tabular-nums text-slate-500">
@@ -73,6 +78,32 @@ export function ProposedActionsPanel({
         </ul>
       )}
     </section>
+  );
+}
+
+/** The panel's element id (one panel per viewer, so both compare panes can have one). */
+const panelId = (viewerId: string) => `proposed-actions-${viewerId}`;
+
+/**
+ * "Proposed actions (N)" in the viewer header: scrolls the viewer's pane to the panel. Reads the same SWR entry as
+ * the panel, so the count matches it.
+ */
+export function ProposedActionsLink({ meetingId, viewerId }: { meetingId: string; viewerId: string }) {
+  const { data } = useSWR(proposalsKey(meetingId, viewerId), fetchProposals, swrOptions);
+  if (!data) return null;
+  return (
+    <button
+      type="button"
+      data-actions-link=""
+      onClick={() => {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        document.getElementById(panelId(viewerId))?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      }}
+      className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-md border border-accent-200 bg-accent-50 px-2 py-0.5 text-[12.5px] font-medium text-accent-800 hover:border-accent-500"
+    >
+      Proposed actions ({data.proposals.length})
+      <span aria-hidden>↓</span>
+    </button>
   );
 }
 
