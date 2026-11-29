@@ -74,3 +74,14 @@ const ACTION_REGEXES = ACTION_FORBIDDEN_WORDS.map(
 export function findForbiddenActionWords(action: string): string[] {
   return ACTION_REGEXES.filter(([, re]) => re.test(action)).map(([w]) => w);
 }
+
+/**
+ * Words naming internal-only labels. An email draft goes to an external attendee, so none of these may appear in
+ * it (the same words the external-view leak tests look for).
+ */
+export const INTERNAL_LABEL_WORDS = ["strength", "condition", "conditional", "tentative", "rubric", "competition", "competitor"] as const;
+const INTERNAL_LABEL_REGEXES = INTERNAL_LABEL_WORDS.map((w) => [w, new RegExp(`\\b${w}s?\\b`, "i")] as const);
+
+export function findInternalLabelWords(text: string): string[] {
+  return INTERNAL_LABEL_REGEXES.filter(([, re]) => re.test(text)).map(([w]) => w);
+}

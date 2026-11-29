@@ -160,7 +160,7 @@ export const rubricRowItemSchema = z
 
 const crmEntryBase = { text: z.string().min(1), evidence: mainEvidence };
 
-/** The salesperson's proposed CRM (mock) update. Deterministic; a human approves it later. */
+/** The salesperson's proposed CRM (mock) update (the content of a `crm_update` proposal, see proposals.ts). */
 export const crmUpdateItemSchema = z
   .object({
     type: z.literal("crm_update"),
@@ -187,7 +187,6 @@ export const internalItemSchema = z.discriminatedUnion("type", [
   internalConcernItemSchema,
   internalCoverageItemSchema,
   rubricRowItemSchema,
-  crmUpdateItemSchema,
 ]);
 export type InternalItem = z.infer<typeof internalItemSchema>;
 export type InternalCommitmentItem = z.infer<typeof internalCommitmentItemSchema>;

@@ -6,6 +6,7 @@ import { PerspectiveError, toMeetingData } from "@/lib/perspectives/meeting";
 import type { MeetingData, MeetingSummary, WebhookDeliveryDto } from "@/lib/perspectives/types";
 import { loadMeetingContext } from "@/lib/server/context";
 import { prisma } from "@/lib/server/db";
+import { DraftError } from "@/lib/server/drafts";
 import {
   ExtractionLlmError,
   ExtractionUnavailableError,
@@ -113,6 +114,10 @@ export function perspectiveFailure(route: string, err: unknown): ApiFailure {
   if (err instanceof ExtractionLlmError) {
     console.error(`[${route}] extraction LLM call failed: ${err.message}`);
     return { ok: false, status: 502, body: { error: "extraction LLM call failed" } };
+  }
+  if (err instanceof DraftError) {
+    console.error(`[${route}] email draft failed: ${err.message}`);
+    return { ok: false, status: 502, body: { error: `email draft failed: ${err.message}` } };
   }
   console.error(`[${route}] unhandled error`, err);
   return { ok: false, status: 500, body: { error: "internal error" } };

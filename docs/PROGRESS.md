@@ -598,3 +598,33 @@ refresh error appeared. Any page error or console error fails the run.
 - **Held-out, one live v11 run (as is): 4/6, FAIL** (7029 in / 701 out tokens). Missing: the tentative "add six seats
   for Toronto" commitment (not extracted at all), and the multi-entity question is still `unanswered` against an
   expected `deferred`. v10 scored 5/6 on that set, so v11 may generalize worse there. One sample per version.
+
+## Prompt 5 (IN PROGRESS, stopped at the usage limit): proposals, drafts, panel (2026-11-29)
+
+### Done (committed)
+- Schema: `OutboxItem.idempotencyKey @unique`, `approvedAt`, `updatedAt`; new `EmailDraft` table. Applied with
+  `prisma db push --accept-data-loss` (you consented; the table was empty).
+- `lib/perspectives/proposals.ts` (pure): salesperson CRM update (reuses `crm.ts`) + an email to the customer;
+  presenter Tracker tickets (own commitments + approval conditions); executive tasks; interviewer tasks + an email to
+  the candidate. Key = `meetingId:viewer:kind:sorted signal ids`. The CRM proposal left the view's `sections`.
+- `lib/server/drafts.ts`: `ExternalView` is the only content input (`tests/drafts-types.test.ts`, 6
+  `@ts-expect-error`s; mutation-checked). Only the sections are rendered for the model, never the transcript.
+  Runtime checks: no internal label words, no evaluative terms, no weekday, month, number or `$` outside the view.
+  Cache: DB → `fixtures/drafts/` → LLM. `pnpm drafts [--force]` writes and exports. 2 live calls (Tom, Riley).
+- `lib/server/proposals.ts`: `syncProposals` (createMany skipDuplicates + refresh still-proposed payloads),
+  `approveOutboxItem`, `resetOutbox`. Routes: `GET /api/meetings/:id/proposals/:attendeeId`,
+  `POST /api/outbox/:id/approve` (expires the meeting's page cache), `POST /api/demo/reset` (localhost only).
+  `pnpm demo:reset`.
+- UI: `components/ProposedActionsPanel.tsx` at the bottom of internal views (and internal compare panes): field-diff
+  cards, an editable email card with the caption linking to the recipient's /as view, Approve → toast, and an
+  approved state that comes from the DB. Server-rendered through the cached page reads.
+- Tests: 357/357 (`proposals.test.ts`, `drafts.test.ts`, `drafts-types.test.ts`). Eval 25/25.
+
+### Not done yet
+- Build plus `pnpm screenshots` and a visual review of the panel. The approve, reload and reset flow hasn't been
+  exercised in a browser.
+- CLAUDE.md updates (Proposed actions panel replaces the salesperson's "Proposed CRM updates" section; new
+  endpoints; scripts `drafts`, `demo:reset`).
+- README rewrite, RECORDING.md.
+- `pnpm eval:heldout` from cache, and the key-less fresh-clone check (db:reset → seed → every view and draft,
+  consent given).

@@ -26,7 +26,7 @@ export function SectionList({ view, people }: { view: PerspectiveView; people: P
         <SectionCard key={s.id} id={s.id} title={s.title} badge={internalBadge(s)} empty={s.items.length === 0}>
           {s.items.map((item) => (
             <SignalItem
-              key={item.type === "rubric" ? item.rubricKey : item.type === "crm_update" ? "crm" : item.id}
+              key={item.type === "rubric" ? item.rubricKey : item.id}
               side="internal"
               item={item}
               emphasis={s.emphasis}
@@ -44,7 +44,6 @@ function internalBadge(section: InternalSection): string | null {
   if (rubric.length > 0) {
     return `${rubric.filter((r) => r.coverage.length > 0).length} of ${rubric.length} discussed`;
   }
-  if (section.items.some((i) => i.type === "crm_update")) return null;
   return String(section.items.length);
 }
 

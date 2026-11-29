@@ -44,6 +44,7 @@ model Meeting {
   segments    Segment[]
   extractions Extraction[]
   outboxItems OutboxItem[]
+  emailDrafts EmailDraft[]
 }
 
 /// Attendee ids are readable slugs ("tom-alvarez"), unique within a meeting.
@@ -111,17 +112,44 @@ model Extraction {
   @@index([meetingId])
 }
 
+/// A proposed action (CRM update, tracker ticket, task, email draft) for one internal viewer. Destinations are mocks:
+/// approving only flips `status` to "approved". `idempotencyKey` = meetingId:viewer:kind:sorted signal ids, so
+/// re-syncing never duplicates a proposal. `payload` is the proposal's content (for an email, the approved text).
 model OutboxItem {
-  id               String   @id @default(cuid())
+  id               String    @id @default(cuid())
   meetingId        String
   viewerAttendeeId String
   kind             String
+  idempotencyKey   String    @unique
   payload          Json
-  status           String
-  createdAt        DateTime @default(now())
+  status           String // "proposed" | "approved"
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @default(now()) @updatedAt
+  approvedAt       DateTime?
 
   meeting Meeting  @relation(fields: [meetingId], references: [id], onDelete: Cascade)
   viewer  Attendee @relation(fields: [meetingId, viewerAttendeeId], references: [meetingId, id], onDelete: NoAction)
+
+  @@index([meetingId])
+}
+
+/// An LLM email draft, cached like an extraction. Its only content input is the recipient's external view, so
+/// `inputHash` = sha256(canonical external view + sender id + draft PROMPT_VERSION + model).
+model EmailDraft {
+  id            String   @id @default(cuid())
+  meetingId     String
+  recipientId   String
+  senderId      String
+  inputHash     String   @unique
+  promptVersion String
+  model         String
+  servedModel   String?
+  subject       String
+  body          String
+  usage         Json?
+  createdAt     DateTime @default(now())
+
+  meeting Meeting @relation(fields: [meetingId], references: [id], onDelete: Cascade)
 
   @@index([meetingId])
 }

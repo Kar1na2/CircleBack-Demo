@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { concernTopicSchema, signalSchema, SIGNAL_TYPES, type Signal } from "@/lib/signals/schema";
 import { fixtureCompare, fixtureView, MEETING_IDS, readFixture, VIEWERS } from "./helpers";
+import { FORBIDDEN_WORDS } from "./leak-words";
 
 /**
  * Black-box leak tests for external perspectives, written from CLAUDE.md ("Shared vs internal", the
@@ -59,8 +60,7 @@ const EXTERNAL = [
   ["mtg_interview_tidewater", "riley-tanaka"],
 ] as const;
 
-/** Words that must never reach an external viewer (prompt step 7), plus every rubric label. */
-const FORBIDDEN_WORDS = ["strength", "condition", "tentative", "conditional", "rubric", "Brightspend", "competition"];
+/** Words that must never reach an external viewer (prompt step 7), plus every rubric label. Shared with the draft tests. */
 const forbiddenIn = (text: string): string[] =>
   [...FORBIDDEN_WORDS, ...RUBRIC.map((r) => r.label)].filter((w) => text.toLowerCase().includes(w.toLowerCase()));
 

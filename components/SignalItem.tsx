@@ -2,7 +2,6 @@
 
 import type { ReactNode } from "react";
 import type {
-  CrmUpdateItem,
   EvidenceRef,
   ExternalItem,
   InternalCommitmentItem,
@@ -217,8 +216,6 @@ function InternalSignalItem({
       return <ItemRow testId="coverage" primary={item.summary} evidence={item.evidence} />;
     case "rubric":
       return <RubricRow item={item} people={people} />;
-    case "crm_update":
-      return <CrmUpdate item={item} />;
   }
 }
 
@@ -267,65 +264,6 @@ function RubricRow({ item, people }: { item: RubricRowItem; people: People }) {
         quotes.map((e) => <QuoteLine key={`${e.segment}:${e.quote}`} evidence={e} people={people} arrow={false} />)
       )}
     </li>
-  );
-}
-
-function CrmUpdate({ item }: { item: CrmUpdateItem }) {
-  return (
-    <li className="py-3" data-item="crm_update">
-      <div className="overflow-hidden rounded-md border border-slate-200">
-        <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-3 py-1.5 text-[12.5px]">
-          <span className="font-medium text-slate-700">{item.destination} · proposed update</span>
-          <span className="text-slate-500">Built from the items above · not sent</span>
-        </div>
-        <dl className="divide-y divide-slate-100 text-[13px]">
-          <CrmRow label="Next step">
-            {item.nextStep ? (
-              <CrmEntry text={item.nextStep.text} due={item.nextStep.due} evidence={item.nextStep.evidence} />
-            ) : (
-              <p className="text-slate-400">None</p>
-            )}
-          </CrmRow>
-          <CrmRow label="Blockers">
-            {item.blockers.length === 0 && <p className="text-slate-400">None</p>}
-            {item.blockers.map((b) => (
-              <CrmEntry key={b.signalId} text={b.text} due={null} evidence={b.evidence} />
-            ))}
-          </CrmRow>
-          <CrmRow label="Tasks">
-            {item.tasks.length === 0 && <p className="text-slate-400">None</p>}
-            {item.tasks.map((t) => (
-              <CrmEntry key={t.signalIds.join("+")} text={t.text} due={t.due} evidence={t.evidence} />
-            ))}
-          </CrmRow>
-        </dl>
-      </div>
-    </li>
-  );
-}
-
-function CrmRow({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="grid grid-cols-[84px_1fr] gap-x-3 px-3 py-2">
-      <dt className="pt-0.5 text-[12px] font-medium uppercase tracking-wide text-slate-500">{label}</dt>
-      <dd className="min-w-0 space-y-1.5">{children}</dd>
-    </div>
-  );
-}
-
-function CrmEntry({ text, due, evidence }: { text: string; due: string | null; evidence: readonly EvidenceRef[] }) {
-  return (
-    <div className="flex items-start gap-3">
-      <p className="min-w-0 flex-1 leading-snug text-slate-800">
-        {text}
-        {due && (
-          <span className="ml-2 inline-block align-[1px]">
-            <DuePill due={due} />
-          </span>
-        )}
-      </p>
-      <EvidenceChips evidence={evidence} />
-    </div>
   );
 }
 

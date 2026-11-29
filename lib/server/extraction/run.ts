@@ -7,17 +7,17 @@ import { prisma } from "@/lib/server/db";
 import { PROMPT_VERSION } from "@/lib/server/prompts/extraction";
 import { callExtractionModel, configuredModel, hasApiKey, ExtractionLlmError } from "./anthropic";
 import { buildExtractionInput, computeInputHash, type ExtractionInput } from "./input";
+import { extractionMode, type ExtractionMode } from "./mode";
 import { extractionRecordSchema, validateRawOutput, type ExtractionRecord } from "./record";
+
+export { extractionMode, type ExtractionMode };
 
 export const EXTRACTION_FIXTURE_DIR = path.join(process.cwd(), "fixtures", "extractions");
 const SAFE_ID = /^[A-Za-z0-9_-]+$/;
 
-export type ExtractionMode = "cached" | "live";
 export type ExtractionSource = "db" | "fixture" | "llm";
 
-export function extractionMode(): ExtractionMode {
-  return process.env.EXTRACTION_MODE?.trim() === "live" ? "live" : "cached";
-}
+
 
 /** Nothing cached for this input and no way to extract it. Reported, never papered over. */
 export class ExtractionUnavailableError extends Error {}

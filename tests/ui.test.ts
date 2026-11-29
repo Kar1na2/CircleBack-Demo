@@ -8,7 +8,7 @@ import { fixtureCompare, fixtureView, MEETING_IDS, VIEWERS } from "./helpers";
 
 /** Pure UI helpers (Prompt 4). No DOM, no network. */
 
-/** Every evidence ref a view can render as a chip: main, reply, paired-question, rubric and CRM evidence. */
+/** Every evidence ref a view can render as a chip: main, reply, paired-question, and rubric evidence. */
 function allEvidence(view: PerspectiveView): EvidenceRef[] {
   const out: EvidenceRef[] = [];
   for (const section of view.sections) {
@@ -16,13 +16,6 @@ function allEvidence(view: PerspectiveView): EvidenceRef[] {
       switch (item.type) {
         case "rubric":
           out.push(...item.coverage.flatMap((c) => c.evidence));
-          break;
-        case "crm_update":
-          out.push(
-            ...(item.nextStep?.evidence ?? []),
-            ...item.blockers.flatMap((b) => b.evidence),
-            ...item.tasks.flatMap((t) => t.evidence),
-          );
           break;
         default:
           out.push(...item.evidence);

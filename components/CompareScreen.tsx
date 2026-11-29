@@ -9,6 +9,8 @@ import { Banner } from "./Banner";
 import { DirectorStrip } from "./DirectorStrip";
 import { EvidenceFocusProvider } from "./EvidenceFocus";
 import { peopleFor } from "./people";
+import { ProposedActionsPanel } from "./ProposedActionsPanel";
+import { ToastProvider } from "./Toast";
 import { RefreshNotice } from "./RefreshNotice";
 import { SectionList } from "./SectionList";
 import { TranscriptPanel } from "./TranscriptPanel";
@@ -43,55 +45,57 @@ export function CompareScreen({ meetingId }: { meetingId: string }) {
   const speakerNames = peopleFor(left).fullNames;
 
   return (
-    <EvidenceFocusProvider onFocus={openDrawer}>
-      <div className="flex h-full flex-col">
-        <RefreshNotice error={error} />
-        <header className="flex shrink-0 items-baseline gap-3 border-b border-slate-200 bg-white px-6 py-2.5">
-          <h1 className="text-[15px] font-semibold text-slate-900">{left.meeting.name}</h1>
-          <p className="text-[12.5px] text-slate-500">{formatMeetingDate(left.meeting.createdAt)}</p>
-          <p className="ml-auto text-[12.5px] text-slate-500">Same meeting, same extraction, two views</p>
-        </header>
+    <ToastProvider>
+      <EvidenceFocusProvider onFocus={openDrawer}>
+        <div className="flex h-full flex-col">
+          <RefreshNotice error={error} />
+          <header className="flex shrink-0 items-baseline gap-3 border-b border-slate-200 bg-white px-6 py-2.5">
+            <h1 className="text-[15px] font-semibold text-slate-900">{left.meeting.name}</h1>
+            <p className="text-[12.5px] text-slate-500">{formatMeetingDate(left.meeting.createdAt)}</p>
+            <p className="ml-auto text-[12.5px] text-slate-500">Same meeting, same extraction, two views</p>
+          </header>
 
-        {director && (
-          <DirectorStrip
-            externalName={external ? firstNameOf(external.viewer.name, external.viewer.id) : null}
-            withheld={data.withheldFromExternal}
-            labelsHidden={data.labelsHiddenFromExternal}
-            deliveries={data.deliveries}
-          />
-        )}
+          {director && (
+            <DirectorStrip
+              externalName={external ? firstNameOf(external.viewer.name, external.viewer.id) : null}
+              withheld={data.withheldFromExternal}
+              labelsHidden={data.labelsHiddenFromExternal}
+              deliveries={data.deliveries}
+            />
+          )}
 
-        <div className="flex min-h-0 flex-1 divide-x divide-slate-200">
-          <Pane view={left} side="left" />
-          <Pane view={right} side="right" />
-        </div>
+          <div className="flex min-h-0 flex-1 divide-x divide-slate-200">
+            <Pane view={left} side="left" meetingId={meetingId} />
+            <Pane view={right} side="right" meetingId={meetingId} />
+          </div>
 
-        <div
-          className="flex max-h-[220px] shrink-0 flex-col border-t border-slate-300 bg-white"
-          data-transcript-drawer={drawerOpen ? "open" : "closed"}
-        >
-          <button
-            type="button"
-            onClick={() => setDrawerOpen((o) => !o)}
-            aria-expanded={drawerOpen}
-            className="flex h-9 w-full shrink-0 cursor-pointer items-center gap-2 px-6 text-left text-[13px] hover:bg-slate-50"
+          <div
+            className="flex max-h-[220px] shrink-0 flex-col border-t border-slate-300 bg-white"
+            data-transcript-drawer={drawerOpen ? "open" : "closed"}
           >
-            <span className="font-semibold text-slate-800">Transcript</span>
-            <span className="text-slate-500">
-              {lines.length} lines · one transcript, shared by both views
-            </span>
-            <span className="ml-auto text-slate-500">{drawerOpen ? "Hide ▾" : "Show ▴"}</span>
-          </button>
-          <div className={cn("flex min-h-0 flex-1 flex-col border-t border-slate-100 px-4", !drawerOpen && "hidden")}>
-            <TranscriptPanel lines={lines} speakerNames={speakerNames} showHeader={false} className="min-h-0 flex-1" />
+            <button
+              type="button"
+              onClick={() => setDrawerOpen((o) => !o)}
+              aria-expanded={drawerOpen}
+              className="flex h-9 w-full shrink-0 cursor-pointer items-center gap-2 px-6 text-left text-[13px] hover:bg-slate-50"
+            >
+              <span className="font-semibold text-slate-800">Transcript</span>
+              <span className="text-slate-500">
+                {lines.length} lines · one transcript, shared by both views
+              </span>
+              <span className="ml-auto text-slate-500">{drawerOpen ? "Hide ▾" : "Show ▴"}</span>
+            </button>
+            <div className={cn("flex min-h-0 flex-1 flex-col border-t border-slate-100 px-4", !drawerOpen && "hidden")}>
+              <TranscriptPanel lines={lines} speakerNames={speakerNames} showHeader={false} className="min-h-0 flex-1" />
+            </div>
           </div>
         </div>
-      </div>
-    </EvidenceFocusProvider>
+      </EvidenceFocusProvider>
+    </ToastProvider>
   );
 }
 
-function Pane({ view, side }: { view: PerspectiveView; side: "left" | "right" }) {
+function Pane({ view, side, meetingId }: { view: PerspectiveView; side: "left" | "right"; meetingId: string }) {
   const people = peopleFor(view);
   const banner = isExternalView(view) ? undefined : view.banner;
   return (
@@ -101,6 +105,7 @@ function Pane({ view, side }: { view: PerspectiveView; side: "left" | "right" })
         <div className="space-y-3">
           {banner && <Banner>{banner}</Banner>}
           <SectionList view={view} people={people} />
+          {!isExternalView(view) && <ProposedActionsPanel meetingId={meetingId} viewerId={view.viewer.id} people={people} />}
         </div>
       </div>
     </div>

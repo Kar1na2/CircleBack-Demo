@@ -110,13 +110,6 @@ function internalLines(item: InternalItem, section: InternalSection, who: (id: s
       const quotes = item.coverage.flatMap((c) => c.evidence).map((e) => `${mmss(e.timestamp)} "${e.quote}"`);
       return [`    ${at(item.coverage[0].evidence)}  rubric      ${item.label}: ${quotes.join(" · ")}`];
     }
-    case "crm_update": {
-      const out = [`    ${item.destination} update`];
-      if (item.nextStep) out.push(`      ${at(item.nextStep.evidence)}  next step   ${item.nextStep.text}${formatDue(item.nextStep.due)}`);
-      for (const b of item.blockers) out.push(`      ${at(b.evidence)}  blocker     ${b.text}`);
-      for (const t of item.tasks) out.push(`      ${at(t.evidence)}  task        ${t.text}${formatDue(t.due)}`);
-      return out;
-    }
   }
 }
 

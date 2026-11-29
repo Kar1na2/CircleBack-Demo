@@ -2,7 +2,9 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { z } from "zod";
 import { buildCompare, buildView } from "@/lib/perspectives/view";
+import type { ProposalList } from "@/lib/perspectives/proposals";
 import type { CompareView, MeetingSummary, PerspectiveView } from "@/lib/perspectives/types";
+import { syncProposals } from "@/lib/server/proposals";
 import {
   attendeeIdParamSchema,
   listDeliveries,
@@ -66,6 +68,26 @@ export async function getCompare(rawId: string, options: LoadOptions = {}): Prom
   }
 }
 
+/**
+ * GET /api/meetings/:id/proposals/:attendeeId: the viewer's proposed actions, persisted as OutboxItems (idempotent)
+ * and returned with their status. External viewers get an empty list.
+ */
+export async function getProposals(
+  rawId: string,
+  rawAttendeeId: string,
+  options: LoadOptions = {},
+): Promise<ApiResult<ProposalList>> {
+  const params = viewParamsSchema.safeParse({ id: rawId, attendeeId: rawAttendeeId });
+  if (!params.success) return { ok: false, status: 400, body: { error: "invalid meeting or attendee id" } };
+  try {
+    const meeting = await loadMeetingData(params.data.id, options);
+    if (!meeting) return { ok: false, status: 404, body: { error: `no meeting ${params.data.id}` } };
+    return { ok: true, data: await syncProposals(meeting, params.data.attendeeId, { allowLlm: options.allowLlm !== false }) };
+  } catch (err) {
+    return perspectiveFailure("proposals", err);
+  }
+}
+
 // ── Page reads ──────────────────────────────────────────────────────────────────────────────────
 // The /as and /compare pages read through these cached wrappers, so a <Link prefetch={true}> carries the whole page
 // (an uncached read would be left out of the prefetch) and a click renders with no fallback. They never call the
@@ -87,6 +109,13 @@ export async function getCompareForPage(rawId: string): Promise<ApiResult<Compar
   cacheLife("minutes");
   if (meetingIdParamSchema.safeParse(rawId).success) cacheTag(meetingTag(rawId));
   return getCompare(rawId, { allowLlm: false });
+}
+
+export async function getProposalsForPage(rawId: string, rawAttendeeId: string): Promise<ApiResult<ProposalList>> {
+  "use cache";
+  cacheLife("minutes");
+  if (meetingIdParamSchema.safeParse(rawId).success) cacheTag(meetingTag(rawId));
+  return getProposals(rawId, rawAttendeeId, { allowLlm: false });
 }
 
 /** Serializes a result the way the route handlers always have. */

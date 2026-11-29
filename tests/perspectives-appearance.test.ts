@@ -8,21 +8,14 @@ import { fixtureView, VIEWERS } from "./helpers";
  * decision statuses (the fixes after Prompt 3). Built from the committed extractions, no network.
  */
 
-const PROPOSED_ACTION_SECTIONS = new Set(
-  Object.values(INTERNAL_SECTIONS)
-    .flat()
-    .filter((c) => "build" in c && c.build === "crm_update")
-    .map((c) => c.id),
-);
 
 /** Every signal id a view's sections list as an item (rubric rows list their coverage). Context isn't counted. */
 function listedIds(view: PerspectiveView): string[] {
   const ids: string[] = [];
   for (const section of view.sections) {
-    if (PROPOSED_ACTION_SECTIONS.has(section.id)) continue; // exempt
     for (const item of section.items) {
       if (item.type === "rubric") ids.push(...item.coverage.map((c) => c.id));
-      else if (item.type !== "crm_update") ids.push(item.id);
+      else ids.push(item.id);
     }
   }
   return ids;
@@ -46,20 +39,18 @@ describe("a signal appears at most once per view", () => {
     expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
   });
 
-  it("the salesperson's sections are Deal blockers first, then the rest in CLAUDE.md order", () => {
+  it("the salesperson's sections are Deal blockers first, then the rest in CLAUDE.md order (proposals are a separate panel)", () => {
     expect(INTERNAL_SECTIONS.salesperson.map((c) => c.id)).toEqual([
       "deal-blockers",
       "your-follow-ups",
       "customer-commitments",
       "decisions",
-      "proposed-crm-updates",
     ]);
     expect(internal("mtg_sales_ledgerline", "maya-chen").sections.map((s) => s.title)).toEqual([
       "Deal blockers",
       "Your follow-ups",
       "What Tom committed to",
       "Decisions",
-      "Proposed CRM updates",
     ]);
   });
 
@@ -77,15 +68,6 @@ describe("a signal appears at most once per view", () => {
     ]);
     expect(section(maya, "Your follow-ups").items.some((i) => i.type === "question" && i.id === netsuite?.id)).toBe(false);
     expect(listedIds(maya).filter((id) => id === netsuite?.id)).toHaveLength(1);
-  });
-
-  it("the proposed-actions section is exempt: the CRM blockers still list every deal blocker", () => {
-    const maya = internal("mtg_sales_ledgerline", "maya-chen");
-    const blockerIds = section(maya, "Deal blockers").items.map((i) => i.type !== "crm_update" && i.type !== "rubric" && i.id);
-    const [crm] = section(maya, "Proposed CRM updates").items;
-    if (crm?.type !== "crm_update") throw new Error("expected the CRM proposal");
-    expect(crm.blockers.map((b) => b.signalId)).toEqual(blockerIds);
-    expect(crm.tasks.map((t) => t.text)).toEqual(["Confirm NetSuite integration with solutions team", "Send security questionnaire"]);
   });
 
   it("external sections never repeat a signal either", () => {

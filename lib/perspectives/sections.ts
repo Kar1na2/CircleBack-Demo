@@ -1,6 +1,5 @@
 import type { Role } from "@/lib/meetings/context";
 import type { Signal } from "@/lib/signals/schema";
-import { proposeCrmUpdate } from "./crm";
 import {
   anyDecision,
   anyOf,
@@ -50,7 +49,8 @@ import { projectExternal, projectInternal } from "./visibility";
  * only lists which clause each section uses, so there are no per-role branches anywhere else.
  *
  * One appearance per view: a signal is listed only in the first section (config order) that claims it. A
- * question attached to its paired commitment as context is not an appearance. The CRM proposal is exempt.
+ * question attached to its paired commitment as context is not an appearance. Proposed actions (CRM update,
+ * tickets, tasks, email drafts) are not sections: they come from `proposals.ts` and are exempt.
  */
 
 type Title = string | ((ctx: SectionContext) => string);
@@ -66,7 +66,7 @@ interface SignalSectionConfig {
 interface BuiltSectionConfig {
   id: string;
   title: Title;
-  build: "rubric_coverage" | "crm_update";
+  build: "rubric_coverage";
 }
 export type InternalSectionConfig = SignalSectionConfig | BuiltSectionConfig;
 export type ExternalSectionConfig = Omit<SignalSectionConfig, "emphasis">;
@@ -83,7 +83,6 @@ export const INTERNAL_SECTIONS: Readonly<Record<InternalRole, readonly InternalS
       members: externalOwnedCommitment,
     },
     { id: "decisions", title: "Decisions", members: anyDecision },
-    { id: "proposed-crm-updates", title: "Proposed CRM updates", build: "crm_update" },
   ],
   presenter: [
     { id: "approval", title: "What it takes to get approval", members: conditionalDecision, emphasis: "condition" },
@@ -212,15 +211,10 @@ export function buildInternalSections(meeting: MeetingData, viewer: InternalView
   return INTERNAL_SECTIONS[viewer.role].map((cfg): InternalSection => {
     const title = titleOf(cfg.title, ctx);
     if ("build" in cfg) {
-      if (cfg.build === "rubric_coverage") {
-        // A checklist: kept in rubric order, including keys that never came up.
-        const rows = rubricRows(meeting, viewer);
-        for (const row of rows) for (const c of row.coverage) claimed.add(c.id);
-        return { id: cfg.id, title, emphasis: null, items: rows };
-      }
-      // Proposed actions are exempt from the one-appearance rule: they neither claim nor skip signals.
-      const crm = proposeCrmUpdate(meeting, viewer);
-      return { id: cfg.id, title, emphasis: null, items: crm ? [crm] : [] };
+      // Rubric coverage: a checklist, kept in rubric order, including keys that never came up.
+      const rows = rubricRows(meeting, viewer);
+      for (const row of rows) for (const c of row.coverage) claimed.add(c.id);
+      return { id: cfg.id, title, emphasis: null, items: rows };
     }
     const projected = unclaimed(meeting, cfg.members, ctx, claimed)
       .map((s) => projectInternal(s, viewer, meeting))
