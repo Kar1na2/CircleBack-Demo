@@ -1,9 +1,9 @@
 ■ Onboarding v2 review · Wed, Nov 18, 2026 15:00 PT
   Viewing as Marcus Webb · Executive · Internal
-  Your decisions
-    Nothing here
   What you asked for
     03:30  question    You → Priya: Marcus Webb asked what the rollback plan is if activation drops. · unanswered
+  Your decisions
+    Nothing here
   Owed to you or the team
     03:40  commitment  Priya: Send rollback plan doc · due Tue, Nov 24 · firm · for You · ← You asked: "What's the rollback plan if activation drops?" 03:30 (unanswered)
     05:53  commitment  Dana: Loop in sales leadership · firm

@@ -53,10 +53,11 @@ export function validateCandidates(input: ExtractionInput, candidates: readonly 
       draft = resolveReferences(draft, input); // 3
       if (input.kind === "interview") checkInterviewGuards(draft, input); // 4
       checkAction(draft); // 5
-      const signal: Signal = { ...draft, id: signalId(draft) };
-      const dup = signals.find((s) => isNearDuplicate(s, signal)); // 6
+      const dup = signals.find((s) => isNearDuplicate(s, draft)); // 6
       if (dup) throw new Rejection("duplicate", `near-duplicate of ${dup.id}`);
-      signals.push(signal);
+      // Two kept signals can share an id key (one person, two different commitments in one line): number them.
+      const occurrence = 1 + signals.filter((s) => signalIdKey(s) === signalIdKey(draft)).length;
+      signals.push({ ...draft, id: signalId(draft, occurrence) });
     } catch (err) {
       if (!(err instanceof Rejection)) throw err;
       rejected.push({ type, stage: err.stage, reason: err.message, candidate: toJson(candidate) });
@@ -214,9 +215,34 @@ function normalizeSummary(summary: string): string {
     .trim();
 }
 
-/** Stable id: hash of (type, first evidence segment, normalized summary). */
-export function signalId(draft: Pick<SignalDraft, "type" | "summary" | "evidence">): string {
-  const key = `${draft.type}|${draft.evidence[0].segment}|${normalizeSummary(draft.summary)}`;
+/** The person (or, for coverage, the rubric key) a signal's id is anchored to. */
+export function primaryPerson(s: SignalDraft): string {
+  switch (s.type) {
+    case "commitment":
+      return s.owner;
+    case "question":
+      return s.askedBy;
+    case "concern":
+      return s.raisedBy;
+    case "decision":
+      return s.decidedBy[0];
+    case "coverage":
+      return s.rubricKey;
+  }
+}
+
+/**
+ * What an id is derived from: type, the sorted (unique) segment indexes of the main evidence, and the primary
+ * person. Never the wording, so rewording a summary or action keeps the id.
+ */
+export function signalIdKey(draft: SignalDraft): string {
+  const segments = [...new Set(draft.evidence.map((e) => e.segment))].sort((a, b) => a - b);
+  return `${draft.type}|${segments.join(",")}|${primaryPerson(draft)}`;
+}
+
+/** Stable id. `occurrence` > 1 only when an earlier kept signal has the same key (numbered in candidate order). */
+export function signalId(draft: SignalDraft, occurrence = 1): string {
+  const key = occurrence > 1 ? `${signalIdKey(draft)}|#${occurrence}` : signalIdKey(draft);
   return `sig_${createHash("sha256").update(key).digest("hex").slice(0, 12)}`;
 }
 
@@ -267,9 +293,8 @@ function concernRestates(concern: SignalDraft, other: SignalDraft): boolean {
  * Coverage is one item per rubric key. Across types, only a concern restating the same person's decision
  * or question from the same line counts.
  */
-export function isNearDuplicate(a: SignalDraft & { id?: string }, b: SignalDraft & { id?: string }): boolean {
+export function isNearDuplicate(a: SignalDraft, b: SignalDraft): boolean {
   if (a.type !== b.type) return concernRestates(a, b) || concernRestates(b, a);
-  if (a.id && a.id === b.id) return true;
   if (subjectKey(a) !== subjectKey(b)) return false;
   if (a.type === "coverage") return true;
   if (jaccard(tokenSet(a.summary), tokenSet(b.summary)) >= 0.8) return true;

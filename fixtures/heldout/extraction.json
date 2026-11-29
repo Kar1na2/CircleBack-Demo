@@ -1,13 +1,13 @@
 {
   "meetingId": "mtg_heldout_quillworks",
-  "inputHash": "d4d436b021b1b2ad7aadcc340bf8e785582b864c9d010bf0abcddb98346e300f",
-  "promptVersion": "extraction-v8",
+  "inputHash": "bba70def9ec3c8103b7151b1d722ead1cad9465e5989a41b2aef9343b5458c54",
+  "promptVersion": "extraction-v9",
   "model": "claude-sonnet-5-5",
   "servedModel": "claude-sonnet-5-5",
-  "createdAt": "2026-11-29T01:19:06.176Z",
+  "createdAt": "2026-11-29T08:53:12.454Z",
   "usage": {
-    "inputTokens": 6791,
-    "outputTokens": 1762
+    "inputTokens": 6897,
+    "outputTokens": 1693
   },
   "raw": {
     "commitments": [
@@ -15,7 +15,7 @@
         "owner": "jordan-lee",
         "beneficiary": "aisha-rahman",
         "action": "Send updated renewal quote",
-        "summary": "Jordan Lee will send Aisha Rahman the updated renewal quote by end of day Wednesday.",
+        "summary": "Jordan will send Aisha the updated renewal quote by end of day Wednesday.",
         "due": "2026-11-18",
         "strength": "firm",
         "condition": null,
@@ -30,7 +30,7 @@
         "owner": "aisha-rahman",
         "beneficiary": null,
         "action": "Add six seats for Toronto team",
-        "summary": "Aisha Rahman expects to add six seats for the Toronto team after the board's lease vote.",
+        "summary": "Aisha may add six seats for a Toronto team after the board votes on the lease.",
         "due": null,
         "strength": "tentative",
         "condition": "Board approval of the Toronto lease",
@@ -49,7 +49,7 @@
         ],
         "status": "made",
         "condition": null,
-        "summary": "Aisha Rahman set the renewal at thirty-six seats by dropping the four unused seats.",
+        "summary": "Aisha decided to drop the four unused seats and renew for thirty-six seats.",
         "evidence": [
           {
             "segment": 23,
@@ -63,11 +63,11 @@
         "askedBy": "aisha-rahman",
         "directedTo": "jordan-lee",
         "status": "answered",
-        "summary": "Aisha Rahman asked whether cardholders keep their current cards at renewal or are reissued.",
+        "summary": "Aisha asked whether cardholders keep their current cards at renewal or everyone gets reissued.",
         "evidence": [
           {
             "segment": 18,
-            "quote": "If we renew, do our cardholders keep their current cards, or does everyone get reissued?"
+            "quote": "do our cardholders keep their current cards"
           }
         ],
         "answerEvidence": [
@@ -81,7 +81,7 @@
         "askedBy": "aisha-rahman",
         "directedTo": "jordan-lee",
         "status": "unanswered",
-        "summary": "Aisha Rahman asked whether multi-entity support will be included in their plan next year.",
+        "summary": "Aisha asked whether multi-entity support will be included in her plan next year.",
         "evidence": [
           {
             "segment": 31,
@@ -96,7 +96,7 @@
         "raisedBy": "aisha-rahman",
         "topic": "competition",
         "status": "open",
-        "summary": "Aisha Rahman said her company has also had calls with Tallyframe this quarter.",
+        "summary": "Aisha said her team has also had calls with Tallyframe this quarter.",
         "evidence": [
           {
             "segment": 16,
@@ -111,7 +111,7 @@
   "signals": [
     {
       "type": "commitment",
-      "summary": "Jordan Lee will send Aisha Rahman the updated renewal quote by end of day Wednesday.",
+      "summary": "Jordan will send Aisha the updated renewal quote by end of day Wednesday.",
       "evidence": [
         {
           "segment": 40,
@@ -124,11 +124,11 @@
       "due": "2026-11-18",
       "strength": "firm",
       "condition": null,
-      "id": "sig_cdaac54d6234"
+      "id": "sig_a0d01320d78b"
     },
     {
       "type": "commitment",
-      "summary": "Aisha Rahman expects to add six seats for the Toronto team after the board's lease vote.",
+      "summary": "Aisha may add six seats for a Toronto team after the board votes on the lease.",
       "evidence": [
         {
           "segment": 34,
@@ -141,11 +141,11 @@
       "due": null,
       "strength": "tentative",
       "condition": "Board approval of the Toronto lease",
-      "id": "sig_2db0001c511e"
+      "id": "sig_317d7bb30588"
     },
     {
       "type": "decision",
-      "summary": "Aisha Rahman set the renewal at thirty-six seats by dropping the four unused seats.",
+      "summary": "Aisha decided to drop the four unused seats and renew for thirty-six seats.",
       "evidence": [
         {
           "segment": 23,
@@ -157,15 +157,15 @@
       ],
       "status": "made",
       "condition": null,
-      "id": "sig_0f8d74924ef6"
+      "id": "sig_6b4ebf8ed05f"
     },
     {
       "type": "question",
-      "summary": "Aisha Rahman asked whether cardholders keep their current cards at renewal or are reissued.",
+      "summary": "Aisha asked whether cardholders keep their current cards at renewal or everyone gets reissued.",
       "evidence": [
         {
           "segment": 18,
-          "quote": "If we renew, do our cardholders keep their current cards, or does everyone get reissued?"
+          "quote": "do our cardholders keep their current cards"
         }
       ],
       "askedBy": "aisha-rahman",
@@ -177,11 +177,11 @@
           "quote": "They keep their current cards."
         }
       ],
-      "id": "sig_e7d51ee0d5ed"
+      "id": "sig_6e6eb4573cac"
     },
     {
       "type": "question",
-      "summary": "Aisha Rahman asked whether multi-entity support will be included in their plan next year.",
+      "summary": "Aisha asked whether multi-entity support will be included in her plan next year.",
       "evidence": [
         {
           "segment": 31,
@@ -192,11 +192,11 @@
       "directedTo": "jordan-lee",
       "status": "unanswered",
       "answerEvidence": [],
-      "id": "sig_a18a29fdfff5"
+      "id": "sig_60119ab5fb5f"
     },
     {
       "type": "concern",
-      "summary": "Aisha Rahman said her company has also had calls with Tallyframe this quarter.",
+      "summary": "Aisha said her team has also had calls with Tallyframe this quarter.",
       "evidence": [
         {
           "segment": 16,
@@ -207,7 +207,7 @@
       "topic": "competition",
       "status": "open",
       "resolutionEvidence": [],
-      "id": "sig_3ccf86ba8065"
+      "id": "sig_4bf91493e506"
     }
   ],
   "rejected": []

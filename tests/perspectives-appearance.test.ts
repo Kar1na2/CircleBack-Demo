@@ -99,6 +99,30 @@ describe("a signal appears at most once per view", () => {
   });
 });
 
+describe("executive sections", () => {
+  it("run What you asked for · Your decisions · Owed to you or the team · Your follow-ups · Open concerns", () => {
+    expect(internal("mtg_review_copperleaf", "dana-ruiz").sections.map((s) => s.title)).toEqual([
+      "What you asked for",
+      "Your decisions",
+      "Owed to you or the team",
+      "Your follow-ups",
+      "Open concerns",
+    ]);
+  });
+
+  it("Dana's conditional Q1 decision lands under What you asked for, shown by its condition, and only there", () => {
+    const dana = internal("mtg_review_copperleaf", "dana-ruiz");
+    const asked = section(dana, "What you asked for");
+    expect(asked.emphasis).toBe("condition");
+    const q1 = asked.items.find((i) => i.type === "decision" && i.status === "conditional");
+    if (q1?.type !== "decision") throw new Error("expected the conditional Q1 decision");
+    expect(q1.evidence[0].quote).toContain("before we commit Q1 headcount");
+    expect(q1.condition).toBeTruthy();
+    expect(section(dana, "Your decisions").items.map((i) => i.type === "decision" && i.status)).toEqual(["made"]);
+    expect(listedIds(dana).filter((id) => id === q1.id)).toHaveLength(1);
+  });
+});
+
 describe("the paired question is attached wherever the commitment appears (internal views)", () => {
   it("Priya's Marcus item (Waiting on others) carries her designer question", () => {
     const priya = internal("mtg_review_copperleaf", "priya-nair");

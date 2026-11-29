@@ -396,3 +396,29 @@ pnpm typecheck       # also enforces the @ts-expect-error leak checks
 - The NetSuite summary says "said it's a dealbreaker", but its evidence quote is still only "Does it integrate with
   NetSuite?". The stakes are in the cited segment, not in the quoted span.
 - `fixtures/heldout/extraction.json` is stale under v9. `pnpm eval:heldout` needs one live call (`--live`) to refresh.
+
+### Wording-independent ids, executive order, pills, held-out refresh (2026-11-29)
+- **Signal ids** (`lib/server/extraction/validate.ts`): `sig_` + 12 hex of sha256(type | sorted unique main-evidence
+  segments | primary person). The primary person is owner / askedBy / raisedBy / decidedBy[0] / rubricKey. The
+  summary and action are no longer part of it. Two kept signals with the same key (one person, two commitments in one
+  line) are numbered `#2`, `#3` in candidate order, so ids stay unique. Dedupe lost its "same id ⇒ duplicate" shortcut,
+  which no longer holds. It is content-only now, and nothing in the fixtures changed because of it.
+- **Re-validated from the stored raw output, no LLM call.** A scratch script ran `validateRawOutput` on each v9 DB row,
+  checked that only the ids changed (26/26 signals, 0 rejected before and after), and updated the rows. Then
+  `pnpm extract:export`. Cross-check: the v8 raw output (from git) re-validated under the new scheme gives the same
+  26 ids as v9, even though v9 reworded 20+ summaries and actions.
+- **Tests** in `tests/signal-ids.test.ts`: rewording every summary and action of each fixture keeps every id; ids
+  ignore quote span, due date and beneficiary; they depend on the segment set (in any order), the type and the primary
+  person; two commitments in one line stay distinct.
+- **Executive order**: What you asked for · Your decisions · Owed to you or the team · Your follow-ups · Open concerns.
+  Dana's conditional Q1 decision is now under What you asked for (by its condition). Her Your decisions holds the made
+  decision only. Marcus's Your decisions is still "Nothing here".
+- **CLAUDE.md**: the Signals `id` rule, the executive order, and the Look pills (Agreed green, Pending amber outline).
+- **Held-out, one live v9 run (as is): 4/6, FAIL** (6897 in / 1693 out tokens, 0 rejected). `fixtures/heldout/extraction.json` is updated.
+  - The reissue-cards question: right segment, type and status (answered), but the quote is trimmed to "do our
+    cardholders keep their current cards". The strict quote match needs "…or does everyone get reissued?", so it
+    counts as an extra. v9 trims quote spans on the main fixtures too.
+  - The multi-entity question: `unanswered`, expected `deferred`. Same as v8. Still the open spec question: CLAUDE.md
+    doesn't say what a postponement with no promise to find out is. Not tuned on.
+- Results: `pnpm test` 309/309 · typecheck, lint clean · `pnpm eval` 25/25 · `pnpm eval:heldout` 4/6 (exit 1) · `pnpm views:print` OK.
+- Live calls this session: 3 (v9 extraction) + 1 (held-out).

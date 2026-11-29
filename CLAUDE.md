@@ -84,7 +84,9 @@ Core ideas the demo must make obvious:
 
                  ## Signals (one extraction per meeting)
                  Transcript segments are indexed `0..n-1` in payload order. Every signal has:
-                 - `id`: stable hash of (type, first evidence segment, normalized summary)
+                 - `id`: stable hash of (type, sorted unique main-evidence segment indexes, primary person = owner / askedBy /
+                   raisedBy / decidedBy[0] / rubricKey). Never the wording: rewording a summary or action keeps the id. If two
+                   kept signals share that key (one person, two commitments in one line), the later one hashes with `#2`, `#3`.
                  - `type`: `commitment | decision | question | concern | coverage`
                  - `summary`: neutral, ≤ 20 words, third person, **no adjectives describing people**. A question's summary includes any
                    stakes the asker states in the same segment ("…and said it's a dealbreaker").
@@ -163,8 +165,8 @@ Core ideas the demo must make obvious:
                                  - **presenter**: What it takes to get approval (all conditional decisions → their conditions) · Concerns to
                                    address (others' unresolved concerns) · Your follow-ups · Waiting on others (others' commitments where
                                    you're the beneficiary) · Decided (made decisions)
-                                 - **executive**: Your decisions (decidedBy includes you, with status) · What you asked for (your questions,
-                                   and your conditional decisions shown by their condition) · Owed to you or the team (others' commitments to
+                                 - **executive**: What you asked for (your questions, and your conditional decisions shown by their condition) ·
+                                   Your decisions (decidedBy includes you, with status) · Owed to you or the team (others' commitments to
                                    you, to another internal attendee, or to nobody in particular) · Your follow-ups · Open concerns (all unresolved)
                                  - **interviewer**: banner "Evidence only — no scores, ratings, recommendations, or emotion inference." (a
                                    separate `banner` field, not a section) · Rubric coverage (every rubric key: quotes, or "Not discussed —
@@ -207,7 +209,7 @@ Core ideas the demo must make obvious:
                                                            `GET /api/meetings/:id/compare` endpoint that is labeled director-only.
                                                            - Look: calm, light theme, slate neutrals, one accent color, system font stack, dense but readable at
                                                              1440×900. Status pills: Answered (green), Still open/Deferred (amber), Tentative (amber outline),
-                                                               Conditional (blue outline). Strength pills appear in internal views only.
+                                                               Conditional (blue outline), Agreed (green), Pending (amber outline). Strength pills appear in internal views only.
 
                                                                ## Scenarios
                                                                Meetings happened the week of Nov 16, 2026 (America/Los_Angeles). Write each transcript as natural

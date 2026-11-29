@@ -93,13 +93,13 @@ export const INTERNAL_SECTIONS: Readonly<Record<InternalRole, readonly InternalS
     { id: "decided", title: "Decided", members: madeDecision },
   ],
   executive: [
-    { id: "your-decisions", title: "Your decisions", members: decisionByViewer },
     {
       id: "what-you-asked-for",
       title: "What you asked for",
       members: anyOf(questionByViewer, conditionalDecisionByViewer),
       emphasis: "condition",
     },
+    { id: "your-decisions", title: "Your decisions", members: decisionByViewer },
     { id: "owed-to-you", title: "Owed to you or the team", members: commitmentToViewerOrTeam },
     followUps,
     { id: "open-concerns", title: "Open concerns", members: unresolvedConcern },

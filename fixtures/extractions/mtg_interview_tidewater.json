@@ -181,7 +181,7 @@
       "due": null,
       "strength": "firm",
       "condition": null,
-      "id": "sig_9b1309dbce1e"
+      "id": "sig_f785699b9eb2"
     },
     {
       "type": "commitment",
@@ -198,7 +198,7 @@
       "due": "2026-11-25",
       "strength": "firm",
       "condition": null,
-      "id": "sig_0dccfa928de5"
+      "id": "sig_3f7566596720"
     },
     {
       "type": "commitment",
@@ -215,7 +215,7 @@
       "due": null,
       "strength": "firm",
       "condition": null,
-      "id": "sig_57ef893ce485"
+      "id": "sig_9aeca2cde9ee"
     },
     {
       "type": "question",
@@ -235,7 +235,7 @@
           "quote": "One week in six, and there's always a secondary on the rotation."
         }
       ],
-      "id": "sig_5a396ea341ca"
+      "id": "sig_54d715ad84b9"
     },
     {
       "type": "question",
@@ -255,7 +255,7 @@
           "quote": "I'll check with recruiting and get back to you."
         }
       ],
-      "id": "sig_5b5702ff01b3"
+      "id": "sig_7618995218ac"
     },
     {
       "type": "concern",
@@ -279,7 +279,7 @@
           "quote": "We plan quarterly, and we try hard not to move people mid-quarter unless something is really on fire."
         }
       ],
-      "id": "sig_683216534f2e"
+      "id": "sig_f53ee7ca044d"
     },
     {
       "type": "coverage",
@@ -295,7 +295,7 @@
         }
       ],
       "rubricKey": "ownership",
-      "id": "sig_e9211503e425"
+      "id": "sig_8f370e25d960"
     },
     {
       "type": "coverage",
@@ -311,7 +311,7 @@
         }
       ],
       "rubricKey": "debugging",
-      "id": "sig_d3393bce7bcd"
+      "id": "sig_acfd62baa16a"
     },
     {
       "type": "coverage",
@@ -327,7 +327,7 @@
         }
       ],
       "rubricKey": "collaboration",
-      "id": "sig_ffd2ac3b7101"
+      "id": "sig_861339a84e3b"
     }
   ],
   "rejected": []

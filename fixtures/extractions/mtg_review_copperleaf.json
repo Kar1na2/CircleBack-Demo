@@ -153,7 +153,7 @@
       "due": "2026-11-24",
       "strength": "firm",
       "condition": null,
-      "id": "sig_bf6e40bf42e9"
+      "id": "sig_75febb6eaac7"
     },
     {
       "type": "commitment",
@@ -170,7 +170,7 @@
       "due": null,
       "strength": "firm",
       "condition": null,
-      "id": "sig_153efb3df31a"
+      "id": "sig_0a93bad36cd5"
     },
     {
       "type": "commitment",
@@ -187,7 +187,7 @@
       "due": null,
       "strength": "firm",
       "condition": null,
-      "id": "sig_d596e2ff9591"
+      "id": "sig_a0d5a5f7ac5c"
     },
     {
       "type": "decision",
@@ -203,7 +203,7 @@
       ],
       "status": "made",
       "condition": null,
-      "id": "sig_e511124b0d75"
+      "id": "sig_c3b2554cd3d9"
     },
     {
       "type": "decision",
@@ -219,7 +219,7 @@
       ],
       "status": "conditional",
       "condition": "Activation numbers from the full beta",
-      "id": "sig_a878aa10af51"
+      "id": "sig_b82a64bbf383"
     },
     {
       "type": "question",
@@ -234,7 +234,7 @@
       "directedTo": "priya-nair",
       "status": "unanswered",
       "answerEvidence": [],
-      "id": "sig_67d6205f5666"
+      "id": "sig_f65bf5025185"
     },
     {
       "type": "question",
@@ -254,7 +254,7 @@
           "quote": "Let me check with the design lead and get back to you."
         }
       ],
-      "id": "sig_212d11d22d66"
+      "id": "sig_44b8e8a794c9"
     },
     {
       "type": "concern",
@@ -269,7 +269,7 @@
       "topic": "risk",
       "status": "open",
       "resolutionEvidence": [],
-      "id": "sig_952ee9b7ede7"
+      "id": "sig_963ecbd8ff9c"
     }
   ],
   "rejected": []

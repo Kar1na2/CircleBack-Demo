@@ -182,7 +182,7 @@
       "due": null,
       "strength": "firm",
       "condition": null,
-      "id": "sig_2ed43fb15158"
+      "id": "sig_05c480ca660c"
     },
     {
       "type": "commitment",
@@ -199,7 +199,7 @@
       "due": "2026-11-19",
       "strength": "firm",
       "condition": null,
-      "id": "sig_a97a2b1a2519"
+      "id": "sig_371c866d0118"
     },
     {
       "type": "commitment",
@@ -216,7 +216,7 @@
       "due": "2026-11-20",
       "strength": "firm",
       "condition": null,
-      "id": "sig_73af5037c777"
+      "id": "sig_901f30e0fe7e"
     },
     {
       "type": "commitment",
@@ -233,7 +233,7 @@
       "due": null,
       "strength": "tentative",
       "condition": "CFO approval",
-      "id": "sig_d2826de33cc6"
+      "id": "sig_a7012835e450"
     },
     {
       "type": "decision",
@@ -254,7 +254,7 @@
       ],
       "status": "made",
       "condition": null,
-      "id": "sig_be8c61059b45"
+      "id": "sig_248d8de63e8f"
     },
     {
       "type": "question",
@@ -274,7 +274,7 @@
           "quote": "let me confirm with our solutions team and get back to you"
         }
       ],
-      "id": "sig_d0e3930dd107"
+      "id": "sig_6c19ff22fa78"
     },
     {
       "type": "question",
@@ -294,7 +294,7 @@
           "quote": "SAML SSO with Okta is included on every plan"
         }
       ],
-      "id": "sig_98a716172e29"
+      "id": "sig_74d3dc96ce40"
     },
     {
       "type": "concern",
@@ -314,7 +314,7 @@
           "quote": "If you commit to an annual plan, I can bring that down to fifteen."
         }
       ],
-      "id": "sig_6a8b0f6daf0b"
+      "id": "sig_0d5b86064b3b"
     },
     {
       "type": "concern",
@@ -329,7 +329,7 @@
       "topic": "competition",
       "status": "open",
       "resolutionEvidence": [],
-      "id": "sig_e44444de769a"
+      "id": "sig_580116c509f5"
     }
   ],
   "rejected": []
