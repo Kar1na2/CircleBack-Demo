@@ -40,7 +40,9 @@ Core ideas the demo must make obvious:
                - Prisma + PostgreSQL 16 (docker compose, host port **5433**). Use `prisma db push`; no migrations.
                - SWR for client fetching, Tailwind for styling, Zod at every boundary (no `any`).
                - Anthropic TypeScript SDK for extraction and email drafts. Model from `ANTHROPIC_MODEL`
-                 (default `claude-sonnet-5-5`), temperature 0.
+                 (default `claude-sonnet-5-5`). Extraction uses **structured outputs** (`output_config.format`).
+                 Don't send `temperature` or a forced `tool_choice` (`any`/`tool`): both return 400 on this model
+                 (probed 2026-11-28). Repeatability comes from the cache, not sampling settings.
                  - Vitest. pnpm. Node 22 LTS. Single app at the repo root (no monorepo).
                  - Server-only code lives in `lib/server/**` and imports `"server-only"`.
 
@@ -90,7 +92,11 @@ Core ideas the demo must make obvious:
                  Fields by type:
                  - **commitment**: `owner` (attendee), `beneficiary` (attendee|null), `action` (≤ 8 words, verb-first,
                    no conditions or likelihood words, e.g. "Send security questionnaire"), `due` (ISO date|null, resolved
-                     against the meeting date), `strength` `firm|conditional|tentative`, `condition` string|null
+                     against the meeting date), `strength` `firm|conditional|tentative`, `condition` string|null.
+                     Strength: **firm** = an unconditional "I'll X (by Y)", including "let me check/confirm … and get back
+                     to you", which is a firm commitment to follow up (the question it answers is **deferred**).
+                     **conditional** = an explicit condition is stated. **tentative** = only hedging about doing the action
+                     itself ("maybe", "probably", "I'd have to run it by X before I can say yes").
                      - **decision**: `decidedBy` attendee[], `status` `made|conditional`, `condition` string|null
                      - **question**: `askedBy`, `directedTo` (attendee|null), `status` `answered|deferred|unanswered`,
                        `answerEvidence` evidence[]
@@ -210,7 +216,7 @@ Core ideas the demo must make obvious:
                                                                Expected: concern risk open (Marcus) · question rollback unanswered (Marcus→Priya) · commitment Priya firm
                                                                due 2026-11-24, beneficiary Marcus · decision conditional by Dana: Q1 headcount, condition = full-beta
                                                                activation numbers · decision made by Dana: expand to 20% · question designer deferred (Priya→Marcus) ·
-                                                               commitment Marcus tentative, beneficiary Priya · commitment Dana firm (loop in sales leadership).
+                                                               commitment Marcus firm, beneficiary Priya · commitment Dana firm (loop in sales leadership).
 
                                                                ### C. Interview: tag `Interview`, id `mtg_interview_tidewater`
                                                                "Product Engineer interview — Riley Tanaka", Thu 2026-11-19 13:00. internalDomain `tidewater.example`.

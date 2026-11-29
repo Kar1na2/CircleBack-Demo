@@ -4,8 +4,10 @@ import { allEvidence, type Signal } from "@/lib/signals/schema";
 
 /**
  * Scores one meeting's signals against its expected file. Pure: the caller supplies the transcript
- * and attendees. An expected item passes when some signal of the same type cites the expected line in
- * its main evidence and every field the item states matches.
+ * and attendees. An expected item passes when some signal of the same type has a main-evidence QUOTE
+ * containing `quoteIncludes` (after normalization; citing the right segment with a different part of
+ * it is not enough) and every field the item states matches. Distractors are checked by segment: no
+ * evidence of any kind may cite a distractor line at all.
  */
 
 export interface EvalAttendee {
@@ -110,10 +112,10 @@ export function scoreExtraction(args: {
   const matched = new Set<string>();
 
   const items: ItemResult[] = expected.items.map((item) => {
-    const lines = segmentsContaining(segments, item.quoteIncludes);
-    const candidates = signals.filter((s) => s.type === item.type && s.evidence.some((e) => lines.has(e.segment)));
+    const needle = norm(item.quoteIncludes);
+    const candidates = signals.filter((s) => s.type === item.type && s.evidence.some((e) => norm(e.quote).includes(needle)));
     if (candidates.length === 0) {
-      return { item, signal: null, failures: [`no ${item.type} cites "${item.quoteIncludes}"`] };
+      return { item, signal: null, failures: [`no ${item.type} quotes "${item.quoteIncludes}"`] };
     }
     const ranked = candidates
       .map((signal) => ({ signal, failures: checkFields(item, signal, idFor) }))

@@ -1,13 +1,13 @@
 {
   "meetingId": "mtg_interview_tidewater",
-  "inputHash": "88c5a31e8e687c71512ce4cc42c12b6c22b901b6b87c6f4faf202db4a6225ba9",
-  "promptVersion": "extraction-v7",
+  "inputHash": "526bca25ad6870714fffe4238e1f94224e0d0c0808c4bf6509e0eb11489cfee0",
+  "promptVersion": "extraction-v8",
   "model": "claude-sonnet-5-5",
   "servedModel": "claude-sonnet-5-5",
-  "createdAt": "2026-11-28T10:48:59.867Z",
+  "createdAt": "2026-11-28T11:34:02.018Z",
   "usage": {
-    "inputTokens": 6529,
-    "outputTokens": 2105
+    "inputTokens": 6652,
+    "outputTokens": 2015
   },
   "raw": {
     "commitments": [
@@ -15,7 +15,7 @@
         "owner": "sam-okafor",
         "beneficiary": "riley-tanaka",
         "action": "Check visa sponsorship with recruiting",
-        "summary": "Sam will ask recruiting about visa sponsorship for the role and report back to Riley.",
+        "summary": "Sam will ask recruiting about visa sponsorship for the role and get back to Riley.",
         "due": null,
         "strength": "firm",
         "condition": null,
@@ -29,8 +29,8 @@
       {
         "owner": "sam-okafor",
         "beneficiary": "riley-tanaka",
-        "action": "Share next steps with Riley",
-        "summary": "Sam said Riley will hear about next steps by Wednesday.",
+        "action": "Share next steps",
+        "summary": "Sam will tell Riley about next steps by Wednesday.",
         "due": "2026-11-25",
         "strength": "firm",
         "condition": null,
@@ -45,7 +45,7 @@
         "owner": "riley-tanaka",
         "beneficiary": "sam-okafor",
         "action": "Send open-source repo link",
-        "summary": "Riley will send Sam the link to the open-source repository mentioned in the interview.",
+        "summary": "Riley will send Sam the link to the open-source repository she mentioned.",
         "due": null,
         "strength": "firm",
         "condition": null,
@@ -63,7 +63,7 @@
         "askedBy": "riley-tanaka",
         "directedTo": "sam-okafor",
         "status": "answered",
-        "summary": "Riley asked Sam what on-call looks like for the team.",
+        "summary": "Riley asked what on-call looks like for the team.",
         "evidence": [
           {
             "segment": 24,
@@ -81,7 +81,7 @@
         "askedBy": "riley-tanaka",
         "directedTo": "sam-okafor",
         "status": "deferred",
-        "summary": "Riley asked Sam whether the company sponsors visas for this role.",
+        "summary": "Riley asked whether the company sponsors visas for this role.",
         "evidence": [
           {
             "segment": 28,
@@ -124,16 +124,24 @@
           {
             "segment": 6,
             "quote": "I owned the billing migration from the first spec to the rollout."
+          },
+          {
+            "segment": 7,
+            "quote": "That meant writing the spec, splitting the work between three engineers, and running the cutover itself, which took about six weeks from the first customers to the last."
           }
         ]
       },
       {
         "rubricKey": "debugging",
-        "summary": "Riley described tracing duplicate charges during the billing rollout to a non-idempotent retry.",
+        "summary": "Riley described tracing duplicate charges in production to a non-idempotent retry and fixing it.",
         "evidence": [
           {
             "segment": 11,
             "quote": "We traced the duplicate charges to a retry that wasn't idempotent."
+          },
+          {
+            "segment": 12,
+            "quote": "The fix was adding an idempotency key to every charge request."
           }
         ]
       },
@@ -156,7 +164,7 @@
   "signals": [
     {
       "type": "commitment",
-      "summary": "Sam will ask recruiting about visa sponsorship for the role and report back to Riley.",
+      "summary": "Sam will ask recruiting about visa sponsorship for the role and get back to Riley.",
       "evidence": [
         {
           "segment": 29,
@@ -169,11 +177,11 @@
       "due": null,
       "strength": "firm",
       "condition": null,
-      "id": "sig_3b6f7f730f82"
+      "id": "sig_ba88ed7f87f3"
     },
     {
       "type": "commitment",
-      "summary": "Sam said Riley will hear about next steps by Wednesday.",
+      "summary": "Sam will tell Riley about next steps by Wednesday.",
       "evidence": [
         {
           "segment": 37,
@@ -182,15 +190,15 @@
       ],
       "owner": "sam-okafor",
       "beneficiary": "riley-tanaka",
-      "action": "Share next steps with Riley",
+      "action": "Share next steps",
       "due": "2026-11-25",
       "strength": "firm",
       "condition": null,
-      "id": "sig_e44a3ee40cf0"
+      "id": "sig_c93d8d6fbbdd"
     },
     {
       "type": "commitment",
-      "summary": "Riley will send Sam the link to the open-source repository mentioned in the interview.",
+      "summary": "Riley will send Sam the link to the open-source repository she mentioned.",
       "evidence": [
         {
           "segment": 39,
@@ -203,11 +211,11 @@
       "due": null,
       "strength": "firm",
       "condition": null,
-      "id": "sig_9a4a7cc979dd"
+      "id": "sig_faa98974dd80"
     },
     {
       "type": "question",
-      "summary": "Riley asked Sam what on-call looks like for the team.",
+      "summary": "Riley asked what on-call looks like for the team.",
       "evidence": [
         {
           "segment": 24,
@@ -223,11 +231,11 @@
           "quote": "One week in six, and there's always a secondary on the rotation."
         }
       ],
-      "id": "sig_61173c7ff546"
+      "id": "sig_3cf39b062537"
     },
     {
       "type": "question",
-      "summary": "Riley asked Sam whether the company sponsors visas for this role.",
+      "summary": "Riley asked whether the company sponsors visas for this role.",
       "evidence": [
         {
           "segment": 28,
@@ -243,7 +251,7 @@
           "quote": "I'll check with recruiting and get back to you."
         }
       ],
-      "id": "sig_751b3879ecf8"
+      "id": "sig_7668574b79cb"
     },
     {
       "type": "concern",
@@ -272,6 +280,10 @@
         {
           "segment": 6,
           "quote": "I owned the billing migration from the first spec to the rollout."
+        },
+        {
+          "segment": 7,
+          "quote": "That meant writing the spec, splitting the work between three engineers, and running the cutover itself, which took about six weeks from the first customers to the last."
         }
       ],
       "rubricKey": "ownership",
@@ -279,15 +291,19 @@
     },
     {
       "type": "coverage",
-      "summary": "Riley described tracing duplicate charges during the billing rollout to a non-idempotent retry.",
+      "summary": "Riley described tracing duplicate charges in production to a non-idempotent retry and fixing it.",
       "evidence": [
         {
           "segment": 11,
           "quote": "We traced the duplicate charges to a retry that wasn't idempotent."
+        },
+        {
+          "segment": 12,
+          "quote": "The fix was adding an idempotency key to every charge request."
         }
       ],
       "rubricKey": "debugging",
-      "id": "sig_f73d5188be00"
+      "id": "sig_c163f2c93e05"
     },
     {
       "type": "coverage",

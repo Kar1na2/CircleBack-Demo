@@ -3,7 +3,7 @@ import { BANNED_EVALUATIVE_TERMS } from "@/lib/server/guards";
 import type { ExtractionInput } from "@/lib/server/extraction/input";
 
 /** Bump whenever the prompt text or the output schema changes: it is part of the cache key. */
-export const PROMPT_VERSION = "extraction-v7";
+export const PROMPT_VERSION = "extraction-v8";
 
 export const MEETING_TIME_ZONE = "America/Los_Angeles";
 
@@ -15,8 +15,8 @@ commitments: a follow-up action an attendee said they will do after the meeting 
 - owner: the attendee who will do it. beneficiary: the attendee it's for, or null.
 - action: what they'll do, verb first, at most 8 words, with no condition or likelihood words (never "maybe", "probably", "might", "depends", "if" or "tentative"). Example: "Send security questionnaire".
 - due: the deadline as an ISO date if one was stated, resolved with the calendar in the meeting details; otherwise null. Don't invent deadlines.
-- strength: firm is a plain "I'll do it". conditional is a clear commitment that depends on a stated condition ("if legal signs off, I'll send it Monday"). tentative is hedged or noncommittal ("maybe", "I'd have to run it by…", "I can't promise"), even when a condition is also named.
-- condition: what it depends on, as a short phrase such as "CFO approval", or null.
+- strength: firm is an unconditional "I'll X (by Y)". A promise to find out and follow up ("let me check with X and get back to you", "let me confirm and get back to you") is a firm commitment to do that checking, even when the speaker can't promise what the answer will be; the question it answers is deferred. conditional is a clear commitment that depends on an explicitly stated condition ("if legal signs off, I'll send it Monday"). tentative is only for hedging about doing the action itself ("maybe", "probably", "I'd have to run that by X before I can say yes"), even when a condition is also named.
+- condition: for a conditional or tentative commitment, what it depends on, as a short phrase such as "CFO approval"; null for a firm commitment.
 - A hedged reply to a proposal counts: "Maybe. I'd have to run that by our CFO" is a tentative commitment by the person replying, with the step they named as its condition.
 - An offer or an option ("I can do X if you do Y") is not a commitment by itself.
 
@@ -26,7 +26,7 @@ decisions: something settled in this meeting.
 
 questions: a real question one attendee put to another (not small talk, not rhetorical).
 - askedBy; directedTo: the attendee it was put to. If it was put to several people, the one who took it up by answering or deferring it; null only when nobody did.
-- status: answered means someone gave the answer in the meeting. deferred means the person asked said they'd find out and get back. unanswered means no answer was given and none was promised, including "I don't have that yet" (a promise to produce new work is a separate commitment, not an answer).
+- status: answered means someone gave the answer in the meeting. deferred means the person asked said they'd find out and get back (that promise is also a firm commitment). unanswered means no answer was given and none was promised, including "I don't have that yet" (a promise to produce new work is a separate commitment, not an answer).
 - answerEvidence: the line that answers or defers it; empty when unanswered.
 
 concerns: a worry, objection, risk or outside pressure an attendee raised, such as a budget limit, a migration risk, or a competitor they are also talking to (topic competition).

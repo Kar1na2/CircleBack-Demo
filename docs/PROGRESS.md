@@ -220,3 +220,49 @@ checked the work against it and fixed only what was missing and mattered. Nothin
   6668 in / 1582 out tokens. It is not seeded, not in the UI, and not in `pnpm eval`. The runner was a
   one-off scratch script (not committed): it built the input from the payload and context files the same
   way the tests do, made one `callExtractionModel` call, then ran `validateRawOutput` and `scoreExtraction`.
+
+## Prompt 2 follow-up: strength-rule spec correction (v8), strict eval match, `eval:heldout` (2026-11-28)
+
+### Decisions applied (yours)
+1. **Strength rule, a spec correction.** "let me check/confirm … and get back to you" is a FIRM commitment to
+   follow up, and the question it answers is deferred. "tentative" is only for hedging about doing the action
+   itself ("maybe", "probably", "I'd have to run it by X before I can say yes"). Applied in:
+   - the prompt, now `extraction-v8`. A firm commitment also gets `condition: null`, and "deferred" notes that
+     the promise is also a firm commitment.
+   - `fixtures/expected/mtg_review_copperleaf.json`: Marcus's design-lead commitment, tentative → firm.
+   - CLAUDE.md: the Signals section has the rule, and the Scenario B "Expected" line now says Marcus firm.
+   - the hand-written "perfect" review set in `tests/eval-score.test.ts`.
+2. **Strict eval match is permanent** (`lib/eval/score.ts`): a main-evidence QUOTE must contain
+   `quoteIncludes`; citing the right segment is no longer enough. Distractors are still checked by segment.
+   New test: the right segment but a different part of it → no match.
+3. **`pnpm eval:heldout`** (`scripts/eval-heldout.ts`): builds the input from `fixtures/heldout/{payloads,context}`
+   (no DB) and re-scores `fixtures/heldout/extraction.json` from cache without a key. A stale cache → exit 1
+   with a message. `--live` makes one call, only when no extraction exists for the current prompt version
+   (`--force` overrides). Exit 1 on failure. The eval printing is shared with `pnpm eval` through
+   `printEvalReport` in `scripts/lib/format.ts`.
+4. File names, transcript format and the eval table were left alone.
+5. CLAUDE.md "Stack" now says: structured outputs, and no `temperature` or forced `tool_choice` (both 400 on
+   this model, probed 2026-11-28). Those two are no longer deviations.
+
+### v8 vs v7 (live `pnpm extract --force`; you reviewed this diff and accepted v8 as is)
+- Marcus's design-lead commitment: tentative → firm, condition "design team capacity" → null, evidence 30,31 → 30.
+- Dana's "Loop in sales leadership": beneficiary null → priya-nair. Debatable, and not checked by the expected
+  file. It now shows in Priya's "Waiting on others".
+- Interview coverage cites one more of Riley's own lines each: ownership 6 → 6,7 and debugging 11 → 11,12.
+- Review: v7's rejected duplicate concern wasn't produced (0 rejected).
+- Wording only: 3 commitment actions and about 20 of 26 summaries. No other field changed.
+- **Eval on v8: 25/25 items, 3/3 meetings.** Extra: Maya's "Confirm NetSuite integration with solutions team"
+  (firm, now matching the corrected rule). Rejected: none.
+
+### Held-out regression run (v8, one live call, reported as is)
+**5/6, FAIL.** "Will multi-entity support be included in our plan next year?" came back `unanswered`, expected
+`deferred`. The reply: "I don't know yet. Product is still working out how to package it, so let's come back
+to that one in January." v7 had scored it `deferred` (6/6). The likely cause is v8's wording: "deferred …
+(that promise is also a firm commitment)", next to the existing "unanswered means no answer was given and
+none was promised", makes a postponement with no promise read as unanswered. This is one sample per version,
+so the cause is not proven. It exposes a spec gap: CLAUDE.md doesn't say whether a postponed question with
+nobody promising to find out is deferred or unanswered. Not tuned on and left for your decision.
+
+### Results
+`pnpm test` 138/138 · typecheck and lint clean · `pnpm eval` 25/25 · `pnpm eval:heldout` 5/6 (exit 1, from cache).
+Live calls in this step: 3 (v8 extraction) + 1 (held-out) ≈ $0.12.

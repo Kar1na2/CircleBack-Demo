@@ -10,7 +10,7 @@ import { expectedFileSchema } from "@/lib/eval/expected";
 import { scoreExtraction } from "@/lib/eval/score";
 import { prisma } from "@/lib/server/db";
 import { findCachedExtraction, loadExtractionInput } from "@/lib/server/extraction/run";
-import { formatSignalLine } from "./lib/format";
+import { printEvalReport } from "./lib/format";
 
 async function main(): Promise<number> {
   const meetings = await prisma.meeting.findMany({ orderBy: { createdAt: "asc" }, select: { id: true, name: true } });
@@ -45,28 +45,9 @@ async function main(): Promise<number> {
     });
 
     console.log(`  source=${cached.source} model=${cached.record.model} prompt=${cached.record.promptVersion}`);
-    for (const r of report.items) {
-      totalItems++;
-      const ok = r.failures.length === 0;
-      if (ok) passedItems++;
-      const label = `${r.item.type} "${r.item.quoteIncludes}"`;
-      console.log(`  ${ok ? "✓" : "✗"} ${label}${ok ? "" : `\n      ${r.failures.join("\n      ")}`}`);
-    }
-    for (const h of report.distractorHits) console.log(`  ✗ distractor cited: "${h.needle}" by ${h.signalIds.join(", ")}`);
-    if (expected.mustNotExtract.length && report.distractorHits.length === 0) {
-      console.log(`  ✓ distractor not cited: ${expected.mustNotExtract.map((n) => `"${n}"`).join(", ")}`);
-    }
-    for (const f of report.forbiddenCoverage) console.log(`  ✗ ${f.rubricKey} must not be covered: ${f.signalIds.join(", ")}`);
-    if (expected.mustNotCover?.length && report.forbiddenCoverage.length === 0) {
-      console.log(`  ✓ not covered: ${expected.mustNotCover.join(", ")}`);
-    }
-    if (report.extras.length) {
-      console.log(`  extra signals (not in the expected file, not a failure):`);
-      for (const s of report.extras) console.log(`    · ${formatSignalLine(s)}`);
-    }
-    console.log(`  rejected by validation: ${cached.record.rejected.length}`);
-    for (const r of cached.record.rejected) console.log(`    · ${r.type} [${r.stage}] ${r.reason}`);
-    console.log(report.passed ? "  PASS\n" : "  FAIL\n");
+    totalItems += report.items.length;
+    passedItems += report.items.filter((r) => r.failures.length === 0).length;
+    printEvalReport(report, expected, cached.record.rejected);
     if (!report.passed) failedMeetings++;
   }
 

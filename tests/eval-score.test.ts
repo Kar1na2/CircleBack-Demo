@@ -18,7 +18,7 @@ const perfect: Signal[] = [
   { id: "sig_000000000004", type: "decision", summary: "Q1 headcount waits on full-beta activation numbers.", evidence: ev("before we commit Q1 headcount to it"), decidedBy: ["dana-ruiz"], status: "conditional", condition: "Full-beta activation numbers" },
   { id: "sig_000000000005", type: "decision", summary: "Beta expands to 20% of new signups.", evidence: ev("expand the beta to twenty percent of new signups"), decidedBy: ["dana-ruiz"], status: "made", condition: null },
   { id: "sig_000000000006", type: "question", summary: "Priya asked for a designer.", evidence: ev("Could we get a designer for the next two sprints?"), askedBy: "priya-nair", directedTo: "marcus-webb", status: "deferred", answerEvidence: ev("check with the design lead") },
-  { id: "sig_000000000007", type: "commitment", summary: "Marcus will check with the design lead.", evidence: ev("check with the design lead"), owner: "marcus-webb", beneficiary: "priya-nair", action: "Check designer availability with design lead", due: null, strength: "tentative", condition: null },
+  { id: "sig_000000000007", type: "commitment", summary: "Marcus will check with the design lead.", evidence: ev("check with the design lead"), owner: "marcus-webb", beneficiary: "priya-nair", action: "Check designer availability with design lead", due: null, strength: "firm", condition: null },
   { id: "sig_000000000008", type: "commitment", summary: "Dana will loop in sales leadership.", evidence: ev("loop in sales leadership"), owner: "dana-ruiz", beneficiary: null, action: "Loop in sales leadership", due: null, strength: "firm", condition: null },
 ];
 
@@ -40,7 +40,7 @@ describe("scoreExtraction", () => {
     const failures = report.items.flatMap((r) => r.failures);
     expect(failures).toContain("due: expected 2026-11-24, got 2026-11-23");
     expect(failures).toContain("strength: expected firm, got tentative");
-    expect(failures.some((f) => f.startsWith("no decision cites"))).toBe(true);
+    expect(failures.some((f) => f.startsWith("no decision quotes"))).toBe(true);
   });
 
   it("fails when any evidence cites the distractor, and lists unmatched signals as extras", () => {
@@ -48,6 +48,16 @@ describe("scoreExtraction", () => {
     const report = score([...perfect, distractor]);
     expect(report.distractorHits).toEqual([{ needle: "rebuild the whole settings page", signalIds: ["sig_000000000009"] }]);
     expect(report.extras.map((s) => s.id)).toEqual(["sig_000000000009"]);
+    expect(report.passed).toBe(false);
+  });
+
+  it("needs the quote itself to contain quoteIncludes: the right segment with another part of it doesn't match", () => {
+    const line = seg("My concern is migrating existing workspaces");
+    const elsewhere = perfect.map((s) =>
+      s.type === "concern" ? { ...s, evidence: [{ segment: line, quote: "that's a support nightmare" }] } : s,
+    );
+    const report = score(elsewhere);
+    expect(report.items.flatMap((r) => r.failures)).toEqual(['no concern quotes "My concern is migrating existing workspaces"']);
     expect(report.passed).toBe(false);
   });
 

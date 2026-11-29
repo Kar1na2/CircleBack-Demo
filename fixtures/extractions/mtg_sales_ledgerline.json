@@ -1,13 +1,13 @@
 {
   "meetingId": "mtg_sales_ledgerline",
-  "inputHash": "6f0b1256c99847a13f1e21e6a0e0251f3ba9a91d518553baa392c19f9c8addee",
-  "promptVersion": "extraction-v7",
+  "inputHash": "3f4bed27cf9954b79c5a44e4e954f0e1f0f94714b203a4d486784a8dbf6c5151",
+  "promptVersion": "extraction-v8",
   "model": "claude-sonnet-5-5",
   "servedModel": "claude-sonnet-5-5",
-  "createdAt": "2026-11-28T10:48:40.025Z",
+  "createdAt": "2026-11-28T11:33:44.014Z",
   "usage": {
-    "inputTokens": 6637,
-    "outputTokens": 2231
+    "inputTokens": 6760,
+    "outputTokens": 2102
   },
   "raw": {
     "commitments": [
@@ -15,14 +15,14 @@
         "owner": "maya-chen",
         "beneficiary": "tom-alvarez",
         "action": "Confirm NetSuite integration with solutions team",
-        "summary": "Maya Chen will check with the solutions team about NetSuite and get back to Tom Alvarez.",
+        "summary": "Maya Chen will check with her solutions team on NetSuite integration and get back to Tom Alvarez.",
         "due": null,
         "strength": "firm",
         "condition": null,
         "evidence": [
           {
             "segment": 22,
-            "quote": "let me confirm with our solutions team and get back to you."
+            "quote": "let me confirm with our solutions team and get back to you"
           }
         ]
       },
@@ -30,7 +30,7 @@
         "owner": "maya-chen",
         "beneficiary": "tom-alvarez",
         "action": "Send security questionnaire",
-        "summary": "Maya Chen will send Tom Alvarez the security questionnaire by Thursday.",
+        "summary": "Maya Chen will send the security questionnaire to Tom Alvarez by Thursday.",
         "due": "2026-11-19",
         "strength": "firm",
         "condition": null,
@@ -45,7 +45,7 @@
         "owner": "tom-alvarez",
         "beneficiary": "maya-chen",
         "action": "Send final seat count",
-        "summary": "Tom Alvarez will send Maya Chen the final seat count by Friday.",
+        "summary": "Tom Alvarez will give Maya Chen the final seat count by Friday.",
         "due": "2026-11-20",
         "strength": "firm",
         "condition": null,
@@ -59,15 +59,15 @@
       {
         "owner": "tom-alvarez",
         "beneficiary": "maya-chen",
-        "action": "Run annual pricing by CFO",
-        "summary": "Tom Alvarez would take the annual plan pricing to his CFO before giving an answer.",
+        "action": "Run annual pricing past CFO",
+        "summary": "Tom Alvarez would take the annual plan pricing to his CFO before answering Maya Chen.",
         "due": null,
         "strength": "tentative",
         "condition": "CFO approval",
         "evidence": [
           {
             "segment": 18,
-            "quote": "Maybe. I'd have to run that by our CFO before I can say yes."
+            "quote": "I'd have to run that by our CFO before I can say yes"
           }
         ]
       }
@@ -80,7 +80,7 @@
         ],
         "status": "made",
         "condition": null,
-        "summary": "Maya Chen and Tom Alvarez agreed to a January pilot with the finance team at twelve seats.",
+        "summary": "Maya Chen and Tom Alvarez agreed to a pilot with the finance team, twelve seats, starting in January.",
         "evidence": [
           {
             "segment": 35,
@@ -108,7 +108,7 @@
         "answerEvidence": [
           {
             "segment": 22,
-            "quote": "let me confirm with our solutions team and get back to you."
+            "quote": "let me confirm with our solutions team and get back to you"
           }
         ]
       },
@@ -154,7 +154,7 @@
         "raisedBy": "tom-alvarez",
         "topic": "competition",
         "status": "open",
-        "summary": "Tom Alvarez said his company is also talking to Brightspend, so timing matters.",
+        "summary": "Tom Alvarez said his company is also talking to Brightspend.",
         "evidence": [
           {
             "segment": 28,
@@ -169,11 +169,11 @@
   "signals": [
     {
       "type": "commitment",
-      "summary": "Maya Chen will check with the solutions team about NetSuite and get back to Tom Alvarez.",
+      "summary": "Maya Chen will check with her solutions team on NetSuite integration and get back to Tom Alvarez.",
       "evidence": [
         {
           "segment": 22,
-          "quote": "let me confirm with our solutions team and get back to you."
+          "quote": "let me confirm with our solutions team and get back to you"
         }
       ],
       "owner": "maya-chen",
@@ -182,11 +182,11 @@
       "due": null,
       "strength": "firm",
       "condition": null,
-      "id": "sig_c8d633a69226"
+      "id": "sig_92b58a4d3052"
     },
     {
       "type": "commitment",
-      "summary": "Maya Chen will send Tom Alvarez the security questionnaire by Thursday.",
+      "summary": "Maya Chen will send the security questionnaire to Tom Alvarez by Thursday.",
       "evidence": [
         {
           "segment": 30,
@@ -199,11 +199,11 @@
       "due": "2026-11-19",
       "strength": "firm",
       "condition": null,
-      "id": "sig_4665573919d1"
+      "id": "sig_a97a2b1a2519"
     },
     {
       "type": "commitment",
-      "summary": "Tom Alvarez will send Maya Chen the final seat count by Friday.",
+      "summary": "Tom Alvarez will give Maya Chen the final seat count by Friday.",
       "evidence": [
         {
           "segment": 32,
@@ -216,28 +216,28 @@
       "due": "2026-11-20",
       "strength": "firm",
       "condition": null,
-      "id": "sig_73af5037c777"
+      "id": "sig_6813df9df7b9"
     },
     {
       "type": "commitment",
-      "summary": "Tom Alvarez would take the annual plan pricing to his CFO before giving an answer.",
+      "summary": "Tom Alvarez would take the annual plan pricing to his CFO before answering Maya Chen.",
       "evidence": [
         {
           "segment": 18,
-          "quote": "Maybe. I'd have to run that by our CFO before I can say yes."
+          "quote": "I'd have to run that by our CFO before I can say yes"
         }
       ],
       "owner": "tom-alvarez",
       "beneficiary": "maya-chen",
-      "action": "Run annual pricing by CFO",
+      "action": "Run annual pricing past CFO",
       "due": null,
       "strength": "tentative",
       "condition": "CFO approval",
-      "id": "sig_d2826de33cc6"
+      "id": "sig_cd9672d2d4c5"
     },
     {
       "type": "decision",
-      "summary": "Maya Chen and Tom Alvarez agreed to a January pilot with the finance team at twelve seats.",
+      "summary": "Maya Chen and Tom Alvarez agreed to a pilot with the finance team, twelve seats, starting in January.",
       "evidence": [
         {
           "segment": 35,
@@ -254,7 +254,7 @@
       ],
       "status": "made",
       "condition": null,
-      "id": "sig_783fa498f87f"
+      "id": "sig_de8d07ecf5b5"
     },
     {
       "type": "question",
@@ -271,7 +271,7 @@
       "answerEvidence": [
         {
           "segment": 22,
-          "quote": "let me confirm with our solutions team and get back to you."
+          "quote": "let me confirm with our solutions team and get back to you"
         }
       ],
       "id": "sig_a0f660e263ed"
@@ -318,7 +318,7 @@
     },
     {
       "type": "concern",
-      "summary": "Tom Alvarez said his company is also talking to Brightspend, so timing matters.",
+      "summary": "Tom Alvarez said his company is also talking to Brightspend.",
       "evidence": [
         {
           "segment": 28,
@@ -329,7 +329,7 @@
       "topic": "competition",
       "status": "open",
       "resolutionEvidence": [],
-      "id": "sig_4e4ec3dfe997"
+      "id": "sig_0d487e63d46c"
     }
   ],
   "rejected": []

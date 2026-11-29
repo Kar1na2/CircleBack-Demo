@@ -9,10 +9,17 @@ One extra meeting the extraction prompt was never tuned on. It is not seeded, no
   explicit condition, one deferred question, one answered question, one competitor mention, one decision,
   and one "someday/if" hypothetical that is not a commitment.
 - `context/` (internal domain and roles) follows from that brief.
-- `extractions/` is the single live run: prompt `extraction-v7`, `claude-sonnet-5-5`, 2026-11-28, scored once
-  with the same scorer as `pnpm eval`. It was not re-run, and the prompt was not changed afterwards.
+- `extraction.json` is the latest live run, which `pnpm eval:heldout` re-scores from cache with no API key.
+  `pnpm eval:heldout --live` makes one LLM call, and only when there is no extraction yet for the current
+  prompt version (`--force` overrides that). Earlier runs are in git history.
 
-Result: **6/6 expected items pass, distractor not cited, 0 extra signals, 0 rejected.**
+| Prompt | Date (PT) | Result |
+|---|---|---|
+| `extraction-v7` | 2026-11-28 | 6/6 pass, distractor not cited, 0 extras, 0 rejected |
+| `extraction-v8` | 2026-11-28 | **5/6, FAIL**: the multi-entity question came back `unanswered`, expected `deferred` (the reply was "I don't know yet… let's come back to that one in January"). Distractor not cited, 0 extras, 0 rejected |
+
+Each row is a single run, scored with the same scorer as `pnpm eval` and reported as is. The prompt was
+never changed in response to this meeting.
 
 This is one meeting, written from a checklist of signal types, so it is a sanity check on generalization,
 not a measurement.

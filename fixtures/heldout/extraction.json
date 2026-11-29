@@ -1,13 +1,13 @@
 {
   "meetingId": "mtg_heldout_quillworks",
-  "inputHash": "f824c70c24c2d03773a768249c879c32bc0f327be1acdff948bdca4594db0c33",
-  "promptVersion": "extraction-v7",
+  "inputHash": "d4d436b021b1b2ad7aadcc340bf8e785582b864c9d010bf0abcddb98346e300f",
+  "promptVersion": "extraction-v8",
   "model": "claude-sonnet-5-5",
   "servedModel": "claude-sonnet-5-5",
-  "createdAt": "2026-11-28T11:24:12.209Z",
+  "createdAt": "2026-11-29T01:19:06.176Z",
   "usage": {
-    "inputTokens": 6668,
-    "outputTokens": 1582
+    "inputTokens": 6791,
+    "outputTokens": 1762
   },
   "raw": {
     "commitments": [
@@ -15,7 +15,7 @@
         "owner": "jordan-lee",
         "beneficiary": "aisha-rahman",
         "action": "Send updated renewal quote",
-        "summary": "Jordan Lee will send Aisha Rahman the updated renewal quote.",
+        "summary": "Jordan Lee will send Aisha Rahman the updated renewal quote by end of day Wednesday.",
         "due": "2026-11-18",
         "strength": "firm",
         "condition": null,
@@ -30,10 +30,10 @@
         "owner": "aisha-rahman",
         "beneficiary": null,
         "action": "Add six seats for Toronto team",
-        "summary": "Aisha Rahman may add six seats for a Toronto team after the board's lease vote.",
+        "summary": "Aisha Rahman expects to add six seats for the Toronto team after the board's lease vote.",
         "due": null,
         "strength": "tentative",
-        "condition": "Board approval of Toronto lease",
+        "condition": "Board approval of the Toronto lease",
         "evidence": [
           {
             "segment": 34,
@@ -49,7 +49,7 @@
         ],
         "status": "made",
         "condition": null,
-        "summary": "Aisha Rahman decided to drop four unused seats and renew for thirty-six seats.",
+        "summary": "Aisha Rahman set the renewal at thirty-six seats by dropping the four unused seats.",
         "evidence": [
           {
             "segment": 23,
@@ -63,7 +63,7 @@
         "askedBy": "aisha-rahman",
         "directedTo": "jordan-lee",
         "status": "answered",
-        "summary": "Aisha Rahman asked whether cardholders keep current cards at renewal or get reissued.",
+        "summary": "Aisha Rahman asked whether cardholders keep their current cards at renewal or are reissued.",
         "evidence": [
           {
             "segment": 18,
@@ -80,20 +80,15 @@
       {
         "askedBy": "aisha-rahman",
         "directedTo": "jordan-lee",
-        "status": "deferred",
-        "summary": "Aisha Rahman asked whether multi-entity support will be included in her plan next year.",
+        "status": "unanswered",
+        "summary": "Aisha Rahman asked whether multi-entity support will be included in their plan next year.",
         "evidence": [
           {
             "segment": 31,
             "quote": "Will multi-entity support be included in our plan next year?"
           }
         ],
-        "answerEvidence": [
-          {
-            "segment": 32,
-            "quote": "let's come back to that one in January"
-          }
-        ]
+        "answerEvidence": []
       }
     ],
     "concerns": [
@@ -116,7 +111,7 @@
   "signals": [
     {
       "type": "commitment",
-      "summary": "Jordan Lee will send Aisha Rahman the updated renewal quote.",
+      "summary": "Jordan Lee will send Aisha Rahman the updated renewal quote by end of day Wednesday.",
       "evidence": [
         {
           "segment": 40,
@@ -129,11 +124,11 @@
       "due": "2026-11-18",
       "strength": "firm",
       "condition": null,
-      "id": "sig_b4c44fbf6c37"
+      "id": "sig_cdaac54d6234"
     },
     {
       "type": "commitment",
-      "summary": "Aisha Rahman may add six seats for a Toronto team after the board's lease vote.",
+      "summary": "Aisha Rahman expects to add six seats for the Toronto team after the board's lease vote.",
       "evidence": [
         {
           "segment": 34,
@@ -145,12 +140,12 @@
       "action": "Add six seats for Toronto team",
       "due": null,
       "strength": "tentative",
-      "condition": "Board approval of Toronto lease",
-      "id": "sig_ff53d3cf5843"
+      "condition": "Board approval of the Toronto lease",
+      "id": "sig_2db0001c511e"
     },
     {
       "type": "decision",
-      "summary": "Aisha Rahman decided to drop four unused seats and renew for thirty-six seats.",
+      "summary": "Aisha Rahman set the renewal at thirty-six seats by dropping the four unused seats.",
       "evidence": [
         {
           "segment": 23,
@@ -162,11 +157,11 @@
       ],
       "status": "made",
       "condition": null,
-      "id": "sig_fe70a0a01541"
+      "id": "sig_0f8d74924ef6"
     },
     {
       "type": "question",
-      "summary": "Aisha Rahman asked whether cardholders keep current cards at renewal or get reissued.",
+      "summary": "Aisha Rahman asked whether cardholders keep their current cards at renewal or are reissued.",
       "evidence": [
         {
           "segment": 18,
@@ -182,11 +177,11 @@
           "quote": "They keep their current cards."
         }
       ],
-      "id": "sig_d8dbd352891d"
+      "id": "sig_e7d51ee0d5ed"
     },
     {
       "type": "question",
-      "summary": "Aisha Rahman asked whether multi-entity support will be included in her plan next year.",
+      "summary": "Aisha Rahman asked whether multi-entity support will be included in their plan next year.",
       "evidence": [
         {
           "segment": 31,
@@ -195,14 +190,9 @@
       ],
       "askedBy": "aisha-rahman",
       "directedTo": "jordan-lee",
-      "status": "deferred",
-      "answerEvidence": [
-        {
-          "segment": 32,
-          "quote": "let's come back to that one in January"
-        }
-      ],
-      "id": "sig_116c05641770"
+      "status": "unanswered",
+      "answerEvidence": [],
+      "id": "sig_a18a29fdfff5"
     },
     {
       "type": "concern",
