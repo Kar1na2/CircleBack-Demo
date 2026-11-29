@@ -33,4 +33,17 @@ domain, and role from the CRM/ATS.**
 validates the payload with Zod, dedupes by meeting `id` (Circleback retries non-2xx responses), and stores
 the meeting, attendees and transcript segments in one transaction. Every delivery is logged.
 
+## Perspectives
+
+Each attendee's view is a deterministic, server-side projection of the meeting's one extraction
+(`lib/perspectives/`). External attendees get separate DTO types that have no internal-only fields at all
+(strength, condition, concern topic, rubric, …), so a leak is a compile error. Views are also parsed with
+strict schemas before they are sent.
+
+- `GET /api/meetings`: meetings with their attendees (id, name, role, side)
+- `GET /api/meetings/:id/views/:attendeeId`: `{ meeting, viewer, banner?, sections, transcript }` for that viewer only
+- `GET /api/meetings/:id/compare`: director-only. Two perspectives side by side, what the external attendee
+  doesn't see (type + topic only), and the webhook deliveries.
+- `pnpm views:print`: every perspective as compact text
+
 All companies, people and emails in `fixtures/` are fictional (`.example` domains).

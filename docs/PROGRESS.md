@@ -266,3 +266,92 @@ nobody promising to find out is deferred or unanswered. Not tuned on and left fo
 ### Results
 `pnpm test` 138/138 · typecheck and lint clean · `pnpm eval` 25/25 · `pnpm eval:heldout` 5/6 (exit 1, from cache).
 Live calls in this step: 3 (v8 extraction) + 1 (held-out) ≈ $0.12.
+
+## Prompt 3: perspectives (2026-11-28)
+
+### What now exists
+- **Pure projection layer** in `lib/perspectives/` (no IO, no `server-only`, importable by the client for its types
+  and schemas). The server loader is `lib/server/views.ts`. Every view is computed on the server from the meeting's
+  one cached extraction. There is no LLM call per viewer.
+- **Type-level leak barrier.** External item types are `z.infer<strict schema> & Forbid<internal-only keys>`. Every
+  internal-only key (`summary` except on decisions, `strength`, `condition`, `topic`, `rubricKey`, `decidedBy`,
+  `askedBy`, `pairedQuestion`, …) is `?: never`, so spreading or copying a signal into an external item does not
+  compile. `tests/perspective-types.test.ts` holds 13 `@ts-expect-error` leak attempts, and `pnpm typecheck` fails if
+  any of them ever compiles. Mutation-checked: adding `strength` to `projectExternal` is a compile error, and
+  neutralizing `Forbid` gives 12 unused-`@ts-expect-error` errors. At runtime, external views are also parsed with
+  the strict schemas before they are returned, so an unknown key throws.
+- **Pairing** (`pairing.ts`). Rule: commitment owner = question `directedTo`, main-evidence segment gap ≤ 2,
+  one-to-one, closest first. It finds 4 pairs in the fixtures: NetSuite/Maya, visa/Sam, designer/Marcus, and
+  rollback/Priya. Pairs merge only inside one section, into the commitment with `pairedQuestion`. Stored signals
+  are untouched.
+- **API**: `GET /api/meetings`, `GET /api/meetings/:id/views/:attendeeId`, `GET /api/meetings/:id/compare`
+  (director-only: an `audience: "director-only"` field plus an `X-Audience` header). Params are Zod-validated.
+  Status codes: 400 bad id, 404 unknown meeting or attendee, 422 role problem, 503 no cached extraction and no key,
+  502 LLM failure. Each handler calls `connection()` first, so the routes are dynamic in `next build`.
+
+### Key files
+| Path | What |
+|---|---|
+| `lib/perspectives/types.ts` | `MeetingData` (projection input), strict Zod DTOs, `Forbid`, `INTERNAL_ONLY_FIELDS`, `isExternalView` |
+| `lib/perspectives/visibility.ts` | `project` (overloaded by viewer side), `projectInternal`, `projectExternal`, status mapping |
+| `lib/perspectives/membership.ts` | One named predicate per CLAUDE.md section clause (`yourFollowUps`, `dealBlocker`, …) |
+| `lib/perspectives/sections.ts` | `INTERNAL_SECTIONS` / `EXTERNAL_SECTIONS` (role → ordered configs), `BANNERS`, builders, `mergePairs`, sort |
+| `lib/perspectives/pairing.ts` | `pairQuestionsWithCommitments` |
+| `lib/perspectives/crm.ts` | `proposeCrmUpdate` (salesperson's "Proposed CRM updates": next step, blockers, tasks) |
+| `lib/perspectives/view.ts` | `buildView`, `buildCompare`, `COMPARE_PAIRS`, `withheldFromExternal` |
+| `lib/perspectives/meeting.ts` | `toMeetingData`, `resolveViewer` (fails closed), `PerspectiveError`, name helpers |
+| `lib/perspectives/text.ts` | `renderViewText` (views:print and the text snapshots) |
+| `lib/server/views.ts` | `loadMeetingData` (DB + context + cache; attendees in payload order), `listMeetings`, `listDeliveries`, error → HTTP |
+| `app/api/meetings/**/route.ts` | The three thin route handlers |
+| `scripts/views-print.ts` | `pnpm views:print` (cache only, never calls the LLM) |
+| `tests/helpers.ts` | `fixtureMeetingData`, `fixtureView`, `fixtureCompare`, `VIEWERS` (all 7 attendees) |
+| `tests/perspectives-snapshots.test.ts` | JSON snapshots + text file snapshots (`tests/__snapshots__/views/*.txt`), determinism, cross-view consistency |
+| `tests/perspectives-{leak,guards,pairing}.test.ts` | Written by a subagent from CLAUDE.md + the prompt only (it couldn't read `lib/perspectives/**`) |
+
+### Commands
+```bash
+pnpm views:print     # all 7 perspectives as text (needs the DB: pnpm db:up, seeded)
+pnpm test            # 280 tests, no network, no DB
+pnpm typecheck       # also enforces the @ts-expect-error leak checks
+```
+
+### Results (run in this session)
+- `pnpm test` 280/280 (138 before + 29 snapshot/type tests + 113 subagent tests). `pnpm typecheck`, `pnpm lint` and
+  `pnpm build` are clean. `pnpm eval` 25/25.
+- Subagent tests: 113 written, 0 failed on the first run, so no implementation fix was needed. I removed three
+  unused-variable lint warnings in its files without changing any assertion.
+- `pnpm views:print` output is identical to the fixture-built text snapshots. The 7 API views (dev server) deep-equal
+  the fixture-built views. Compare: sales withholds `[concern/competition]` from Tom, review `[]`, interview
+  `[coverage ×3]` from Riley. Deliveries show 2 per meeting (one signature-valid original, one duplicate).
+
+### Deviations and interpretations
+1. **7 views, not 6.** Both executives (Dana, Marcus) are printed and snapshotted. Marcus's view is where the
+   designer pairing shows.
+2. **"Your follow-ups" uses the salesperson definition for every role**: own commitments plus questions to you that
+   are deferred or unanswered. CLAUDE.md defines it only for the salesperson, and the Sam/Marcus pairing checks need it.
+3. **The pairing rule ignores question status**, as written. So Priya's rollback commitment (seg 19) also absorbs
+   Marcus's *unanswered* rollback question (seg 17) in her "Your follow-ups".
+4. **"Proposed CRM updates" is built now**, deterministically: next step = earliest-due own commitment (undated
+   last), blockers = the Deal-blocker clauses, tasks = own commitments + deferred questions to you, with pairs as one
+   task. Approval, `OutboxItem`, the toast and the email draft are not built.
+5. Rubric coverage stays in rubric order (a checklist) rather than timestamp order.
+6. External "Your questions" = questions the viewer asked **or was asked**, matching the visibility rule (none of the
+   second kind in the fixtures). External concerns carry no `resolutionEvidence` (the table says quote + status).
+   `partially_addressed` → "Still open".
+7. Section readings: presenter "Decided" = made decisions; "What it takes to get approval" = all conditional
+   decisions; executive "What you asked for" = your questions + your conditional decisions (shown by their
+   condition); "Owed to you or the team" = others' commitments to you, another internal attendee, or nobody;
+   "external" means side (email domain).
+8. `{vendor}` = the first label of `internalDomain`, capitalized ("Ledgerline"). `{customer}` = external attendees'
+   first names ("Tom").
+9. The external view's `meeting` has no `kind` and its attendees are `{id, name}` only. Evidence refs carry `timestamp`.
+10. `GET /api/meetings` returns `{ meetings: [...] }` (an object, not a bare array). Compare adds `audience`.
+    `withheldFromExternal` counts signals the external projection drops entirely. Field-level omissions are not counted.
+11. A role/side mismatch (an internal "customer", an external "interviewer") is refused with 422, not guessed.
+12. **Spec tension, not triggered by the fixtures**: external decisions keep `status` per the table, so a
+    *conditional* decision would put "conditional" into an external view and trip the leak word list.
+
+### Notes for the next prompts
+- UI: fetch with SWR and parse with `perspectiveViewSchema` / `compareViewSchema`. Narrow with `isExternalView`.
+  `pairedQuestion` renders as "{Asker} asked: {quote}". A rubric row with empty `coverage` shows its `note`.
+- `ExternalView` is the type the email-draft LLM input must take.

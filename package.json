@@ -17,6 +17,7 @@
     "extract:export": "tsx --conditions=react-server scripts/extract-export.ts",
     "eval": "tsx --conditions=react-server scripts/eval.ts",
     "eval:heldout": "tsx --conditions=react-server scripts/eval-heldout.ts",
+    "views:print": "tsx --conditions=react-server scripts/views-print.ts",
     "test": "vitest run"
   },
   "dependencies": {

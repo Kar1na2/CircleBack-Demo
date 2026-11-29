@@ -1,0 +1,1648 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`compare mtg_interview_tidewater > pair and withheld list 1`] = `
+{
+  "audience": "director-only",
+  "left": {
+    "id": "sam-okafor",
+    "name": "Sam Okafor",
+    "role": "interviewer",
+    "side": "internal",
+  },
+  "right": {
+    "id": "riley-tanaka",
+    "name": "Riley Tanaka",
+    "role": "candidate",
+    "side": "external",
+  },
+  "withheldFromExternal": [
+    {
+      "type": "coverage",
+    },
+    {
+      "type": "coverage",
+    },
+    {
+      "type": "coverage",
+    },
+  ],
+}
+`;
+
+exports[`compare mtg_review_copperleaf > pair and withheld list 1`] = `
+{
+  "audience": "director-only",
+  "left": {
+    "id": "priya-nair",
+    "name": "Priya Nair",
+    "role": "presenter",
+    "side": "internal",
+  },
+  "right": {
+    "id": "dana-ruiz",
+    "name": "Dana Ruiz",
+    "role": "executive",
+    "side": "internal",
+  },
+  "withheldFromExternal": [],
+}
+`;
+
+exports[`compare mtg_sales_ledgerline > pair and withheld list 1`] = `
+{
+  "audience": "director-only",
+  "left": {
+    "id": "maya-chen",
+    "name": "Maya Chen",
+    "role": "salesperson",
+    "side": "internal",
+  },
+  "right": {
+    "id": "tom-alvarez",
+    "name": "Tom Alvarez",
+    "role": "customer",
+    "side": "external",
+  },
+  "withheldFromExternal": [
+    {
+      "topic": "competition",
+      "type": "concern",
+    },
+  ],
+}
+`;
+
+exports[`mtg_interview_tidewater as riley-tanaka > view JSON (transcript checked separately) 1`] = `
+{
+  "meeting": {
+    "attendees": [
+      {
+        "id": "sam-okafor",
+        "name": "Sam Okafor",
+      },
+      {
+        "id": "riley-tanaka",
+        "name": "Riley Tanaka",
+      },
+    ],
+    "createdAt": "2026-11-19T21:00:00.000Z",
+    "durationSec": 398,
+    "id": "mtg_interview_tidewater",
+    "name": "Product Engineer interview — Riley Tanaka",
+  },
+  "sections": [
+    {
+      "id": "next-steps",
+      "items": [
+        {
+          "action": "Check visa sponsorship with recruiting",
+          "beneficiary": "riley-tanaka",
+          "due": null,
+          "evidence": [
+            {
+              "quote": "I'll check with recruiting and get back to you.",
+              "segment": 29,
+              "timestamp": 300.5,
+            },
+          ],
+          "id": "sig_ba88ed7f87f3",
+          "owner": "sam-okafor",
+          "type": "commitment",
+        },
+        {
+          "action": "Share next steps",
+          "beneficiary": "riley-tanaka",
+          "due": "2026-11-25",
+          "evidence": [
+            {
+              "quote": "You'll hear from us about next steps by Wednesday.",
+              "segment": 37,
+              "timestamp": 365.7,
+            },
+          ],
+          "id": "sig_c93d8d6fbbdd",
+          "owner": "sam-okafor",
+          "type": "commitment",
+        },
+      ],
+      "title": "Next steps",
+    },
+    {
+      "id": "your-questions",
+      "items": [
+        {
+          "answerEvidence": [
+            {
+              "quote": "One week in six, and there's always a secondary on the rotation.",
+              "segment": 25,
+              "timestamp": 274.7,
+            },
+          ],
+          "evidence": [
+            {
+              "quote": "What does on-call look like for this team?",
+              "segment": 24,
+              "timestamp": 270,
+            },
+          ],
+          "id": "sig_3cf39b062537",
+          "status": "Answered",
+          "type": "question",
+        },
+        {
+          "answerEvidence": [
+            {
+              "quote": "I'll check with recruiting and get back to you.",
+              "segment": 29,
+              "timestamp": 300.5,
+            },
+          ],
+          "evidence": [
+            {
+              "quote": "Do you sponsor visas for this role?",
+              "segment": 28,
+              "timestamp": 295.6,
+            },
+          ],
+          "id": "sig_7668574b79cb",
+          "status": "Still open",
+          "type": "question",
+        },
+      ],
+      "title": "Your questions",
+    },
+    {
+      "id": "you-said-youd-send",
+      "items": [
+        {
+          "action": "Send open-source repo link",
+          "beneficiary": "sam-okafor",
+          "due": null,
+          "evidence": [
+            {
+              "quote": "I'll send you the link to the open-source repo I mentioned.",
+              "segment": 39,
+              "timestamp": 373.9,
+            },
+          ],
+          "id": "sig_faa98974dd80",
+          "owner": "riley-tanaka",
+          "type": "commitment",
+        },
+      ],
+      "title": "What you said you'd send",
+    },
+    {
+      "id": "points-you-raised",
+      "items": [
+        {
+          "evidence": [
+            {
+              "quote": "I'm a little worried about how much context-switching there is between projects.",
+              "segment": 31,
+              "timestamp": 311.7,
+            },
+          ],
+          "id": "sig_caa62ff9192a",
+          "status": "Answered",
+          "type": "concern",
+        },
+      ],
+      "title": "Points you raised",
+    },
+  ],
+  "viewer": {
+    "id": "riley-tanaka",
+    "name": "Riley Tanaka",
+    "role": "candidate",
+    "side": "external",
+  },
+}
+`;
+
+exports[`mtg_interview_tidewater as sam-okafor > view JSON (transcript checked separately) 1`] = `
+{
+  "banner": "Evidence only — no scores, ratings, recommendations, or emotion inference.",
+  "meeting": {
+    "attendees": [
+      {
+        "id": "sam-okafor",
+        "name": "Sam Okafor",
+        "role": "interviewer",
+        "side": "internal",
+      },
+      {
+        "id": "riley-tanaka",
+        "name": "Riley Tanaka",
+        "role": "candidate",
+        "side": "external",
+      },
+    ],
+    "createdAt": "2026-11-19T21:00:00.000Z",
+    "durationSec": 398,
+    "id": "mtg_interview_tidewater",
+    "kind": "interview",
+    "name": "Product Engineer interview — Riley Tanaka",
+  },
+  "sections": [
+    {
+      "emphasis": null,
+      "id": "rubric-coverage",
+      "items": [
+        {
+          "coverage": [
+            {
+              "evidence": [
+                {
+                  "quote": "I owned the billing migration from the first spec to the rollout.",
+                  "segment": 6,
+                  "timestamp": 71,
+                },
+                {
+                  "quote": "That meant writing the spec, splitting the work between three engineers, and running the cutover itself, which took about six weeks from the first customers to the last.",
+                  "segment": 7,
+                  "timestamp": 77.9,
+                },
+              ],
+              "id": "sig_e9211503e425",
+              "rubricKey": "ownership",
+              "summary": "Riley described owning a billing migration from spec through rollout.",
+              "type": "coverage",
+            },
+          ],
+          "label": "Owned work end to end",
+          "note": null,
+          "rubricKey": "ownership",
+          "type": "rubric",
+        },
+        {
+          "coverage": [
+            {
+              "evidence": [
+                {
+                  "quote": "We traced the duplicate charges to a retry that wasn't idempotent.",
+                  "segment": 11,
+                  "timestamp": 130.3,
+                },
+                {
+                  "quote": "The fix was adding an idempotency key to every charge request.",
+                  "segment": 12,
+                  "timestamp": 136.7,
+                },
+              ],
+              "id": "sig_c163f2c93e05",
+              "rubricKey": "debugging",
+              "summary": "Riley described tracing duplicate charges in production to a non-idempotent retry and fixing it.",
+              "type": "coverage",
+            },
+          ],
+          "label": "Debugging production issues",
+          "note": null,
+          "rubricKey": "debugging",
+          "type": "rubric",
+        },
+        {
+          "coverage": [],
+          "label": "Product judgment and tradeoffs",
+          "note": "Not discussed — probe in next round",
+          "rubricKey": "product_judgment",
+          "type": "rubric",
+        },
+        {
+          "coverage": [
+            {
+              "evidence": [
+                {
+                  "quote": "I sat with our support lead every Friday to go through tickets.",
+                  "segment": 18,
+                  "timestamp": 211.3,
+                },
+                {
+                  "quote": "I also paired with our designer on the new invoice emails.",
+                  "segment": 19,
+                  "timestamp": 218.1,
+                },
+              ],
+              "id": "sig_ffd2ac3b7101",
+              "rubricKey": "collaboration",
+              "summary": "Riley described weekly ticket reviews with the support lead and pairing with a designer.",
+              "type": "coverage",
+            },
+          ],
+          "label": "Working with design and support",
+          "note": null,
+          "rubricKey": "collaboration",
+          "type": "rubric",
+        },
+      ],
+      "title": "Rubric coverage",
+    },
+    {
+      "emphasis": null,
+      "id": "candidate-questions",
+      "items": [
+        {
+          "answerEvidence": [
+            {
+              "quote": "One week in six, and there's always a secondary on the rotation.",
+              "segment": 25,
+              "timestamp": 274.7,
+            },
+          ],
+          "askedBy": "riley-tanaka",
+          "directedTo": "sam-okafor",
+          "evidence": [
+            {
+              "quote": "What does on-call look like for this team?",
+              "segment": 24,
+              "timestamp": 270,
+            },
+          ],
+          "id": "sig_3cf39b062537",
+          "status": "answered",
+          "summary": "Riley asked what on-call looks like for the team.",
+          "type": "question",
+        },
+        {
+          "answerEvidence": [
+            {
+              "quote": "I'll check with recruiting and get back to you.",
+              "segment": 29,
+              "timestamp": 300.5,
+            },
+          ],
+          "askedBy": "riley-tanaka",
+          "directedTo": "sam-okafor",
+          "evidence": [
+            {
+              "quote": "Do you sponsor visas for this role?",
+              "segment": 28,
+              "timestamp": 295.6,
+            },
+          ],
+          "id": "sig_7668574b79cb",
+          "status": "deferred",
+          "summary": "Riley asked whether the company sponsors visas for this role.",
+          "type": "question",
+        },
+      ],
+      "title": "Candidate's questions",
+    },
+    {
+      "emphasis": null,
+      "id": "candidate-points",
+      "items": [
+        {
+          "evidence": [
+            {
+              "quote": "I'm a little worried about how much context-switching there is between projects.",
+              "segment": 31,
+              "timestamp": 311.7,
+            },
+          ],
+          "id": "sig_caa62ff9192a",
+          "raisedBy": "riley-tanaka",
+          "resolutionEvidence": [
+            {
+              "quote": "Most people stay on one project for a full quarter.",
+              "segment": 33,
+              "timestamp": 331.6,
+            },
+          ],
+          "status": "resolved",
+          "summary": "Riley raised the amount of context-switching between projects on the team.",
+          "topic": "other",
+          "type": "concern",
+        },
+      ],
+      "title": "Points the candidate raised",
+    },
+    {
+      "emphasis": null,
+      "id": "your-follow-ups",
+      "items": [
+        {
+          "action": "Check visa sponsorship with recruiting",
+          "beneficiary": "riley-tanaka",
+          "condition": null,
+          "due": null,
+          "evidence": [
+            {
+              "quote": "I'll check with recruiting and get back to you.",
+              "segment": 29,
+              "timestamp": 300.5,
+            },
+          ],
+          "id": "sig_ba88ed7f87f3",
+          "owner": "sam-okafor",
+          "pairedQuestion": {
+            "answerEvidence": [
+              {
+                "quote": "I'll check with recruiting and get back to you.",
+                "segment": 29,
+                "timestamp": 300.5,
+              },
+            ],
+            "askedBy": "riley-tanaka",
+            "directedTo": "sam-okafor",
+            "evidence": [
+              {
+                "quote": "Do you sponsor visas for this role?",
+                "segment": 28,
+                "timestamp": 295.6,
+              },
+            ],
+            "id": "sig_7668574b79cb",
+            "status": "deferred",
+            "summary": "Riley asked whether the company sponsors visas for this role.",
+            "type": "question",
+          },
+          "strength": "firm",
+          "summary": "Sam will ask recruiting about visa sponsorship for the role and get back to Riley.",
+          "type": "commitment",
+        },
+        {
+          "action": "Share next steps",
+          "beneficiary": "riley-tanaka",
+          "condition": null,
+          "due": "2026-11-25",
+          "evidence": [
+            {
+              "quote": "You'll hear from us about next steps by Wednesday.",
+              "segment": 37,
+              "timestamp": 365.7,
+            },
+          ],
+          "id": "sig_c93d8d6fbbdd",
+          "owner": "sam-okafor",
+          "pairedQuestion": null,
+          "strength": "firm",
+          "summary": "Sam will tell Riley about next steps by Wednesday.",
+          "type": "commitment",
+        },
+      ],
+      "title": "Your follow-ups",
+    },
+    {
+      "emphasis": null,
+      "id": "candidate-will-send",
+      "items": [
+        {
+          "action": "Send open-source repo link",
+          "beneficiary": "sam-okafor",
+          "condition": null,
+          "due": null,
+          "evidence": [
+            {
+              "quote": "I'll send you the link to the open-source repo I mentioned.",
+              "segment": 39,
+              "timestamp": 373.9,
+            },
+          ],
+          "id": "sig_faa98974dd80",
+          "owner": "riley-tanaka",
+          "pairedQuestion": null,
+          "strength": "firm",
+          "summary": "Riley will send Sam the link to the open-source repository she mentioned.",
+          "type": "commitment",
+        },
+      ],
+      "title": "Candidate will send",
+    },
+  ],
+  "viewer": {
+    "id": "sam-okafor",
+    "name": "Sam Okafor",
+    "role": "interviewer",
+    "side": "internal",
+  },
+}
+`;
+
+exports[`mtg_review_copperleaf as dana-ruiz > view JSON (transcript checked separately) 1`] = `
+{
+  "meeting": {
+    "attendees": [
+      {
+        "id": "priya-nair",
+        "name": "Priya Nair",
+        "role": "presenter",
+        "side": "internal",
+      },
+      {
+        "id": "dana-ruiz",
+        "name": "Dana Ruiz",
+        "role": "executive",
+        "side": "internal",
+      },
+      {
+        "id": "marcus-webb",
+        "name": "Marcus Webb",
+        "role": "executive",
+        "side": "internal",
+      },
+    ],
+    "createdAt": "2026-11-18T23:00:00.000Z",
+    "durationSec": 395,
+    "id": "mtg_review_copperleaf",
+    "kind": "review",
+    "name": "Onboarding v2 review",
+  },
+  "sections": [
+    {
+      "emphasis": null,
+      "id": "your-decisions",
+      "items": [
+        {
+          "condition": "Full-beta activation numbers",
+          "decidedBy": [
+            "dana-ruiz",
+          ],
+          "evidence": [
+            {
+              "quote": "I want to see the activation numbers from the full beta before we commit Q1 headcount to it.",
+              "segment": 22,
+              "timestamp": 243.9,
+            },
+          ],
+          "id": "sig_0a8e118c8ac6",
+          "status": "conditional",
+          "summary": "Dana will decide on committing Q1 headcount after seeing full beta activation numbers.",
+          "type": "decision",
+        },
+        {
+          "condition": null,
+          "decidedBy": [
+            "dana-ruiz",
+          ],
+          "evidence": [
+            {
+              "quote": "let's expand the beta to twenty percent of new signups.",
+              "segment": 24,
+              "timestamp": 269.4,
+            },
+          ],
+          "id": "sig_1fb0f50eac99",
+          "status": "made",
+          "summary": "Dana decided to expand the beta to twenty percent of new signups.",
+          "type": "decision",
+        },
+      ],
+      "title": "Your decisions",
+    },
+    {
+      "emphasis": "condition",
+      "id": "what-you-asked-for",
+      "items": [
+        {
+          "condition": "Full-beta activation numbers",
+          "decidedBy": [
+            "dana-ruiz",
+          ],
+          "evidence": [
+            {
+              "quote": "I want to see the activation numbers from the full beta before we commit Q1 headcount to it.",
+              "segment": 22,
+              "timestamp": 243.9,
+            },
+          ],
+          "id": "sig_0a8e118c8ac6",
+          "status": "conditional",
+          "summary": "Dana will decide on committing Q1 headcount after seeing full beta activation numbers.",
+          "type": "decision",
+        },
+      ],
+      "title": "What you asked for",
+    },
+    {
+      "emphasis": null,
+      "id": "owed-to-you",
+      "items": [
+        {
+          "action": "Send rollback plan doc",
+          "beneficiary": "marcus-webb",
+          "condition": null,
+          "due": "2026-11-24",
+          "evidence": [
+            {
+              "quote": "I'll have a rollback plan doc to you by Tuesday.",
+              "segment": 19,
+              "timestamp": 220.1,
+            },
+          ],
+          "id": "sig_e35cc9a77f8c",
+          "owner": "priya-nair",
+          "pairedQuestion": null,
+          "strength": "firm",
+          "summary": "Priya will deliver a rollback plan document to Marcus by Tuesday.",
+          "type": "commitment",
+        },
+        {
+          "action": "Check with design lead on designer",
+          "beneficiary": "priya-nair",
+          "condition": null,
+          "due": null,
+          "evidence": [
+            {
+              "quote": "Let me check with the design lead and get back to you.",
+              "segment": 30,
+              "timestamp": 323.2,
+            },
+          ],
+          "id": "sig_e86caa08f4c3",
+          "owner": "marcus-webb",
+          "pairedQuestion": null,
+          "strength": "firm",
+          "summary": "Marcus will check with the design lead about a designer and report back to Priya.",
+          "type": "commitment",
+        },
+      ],
+      "title": "Owed to you or the team",
+    },
+    {
+      "emphasis": null,
+      "id": "your-follow-ups",
+      "items": [
+        {
+          "action": "Loop in sales leadership",
+          "beneficiary": "priya-nair",
+          "condition": null,
+          "due": null,
+          "evidence": [
+            {
+              "quote": "I'll loop in sales leadership so they know it's coming.",
+              "segment": 33,
+              "timestamp": 353.4,
+            },
+          ],
+          "id": "sig_a2348af85c2d",
+          "owner": "dana-ruiz",
+          "pairedQuestion": null,
+          "strength": "firm",
+          "summary": "Dana will inform sales leadership about the upcoming onboarding changes.",
+          "type": "commitment",
+        },
+      ],
+      "title": "Your follow-ups",
+    },
+    {
+      "emphasis": null,
+      "id": "open-concerns",
+      "items": [
+        {
+          "evidence": [
+            {
+              "quote": "My concern is migrating existing workspaces.",
+              "segment": 12,
+              "timestamp": 167.8,
+            },
+          ],
+          "id": "sig_b2200d3e70dc",
+          "raisedBy": "marcus-webb",
+          "resolutionEvidence": [],
+          "status": "open",
+          "summary": "Marcus is concerned that migrating existing workspaces could break their settings and create support load.",
+          "topic": "risk",
+          "type": "concern",
+        },
+      ],
+      "title": "Open concerns",
+    },
+  ],
+  "viewer": {
+    "id": "dana-ruiz",
+    "name": "Dana Ruiz",
+    "role": "executive",
+    "side": "internal",
+  },
+}
+`;
+
+exports[`mtg_review_copperleaf as marcus-webb > view JSON (transcript checked separately) 1`] = `
+{
+  "meeting": {
+    "attendees": [
+      {
+        "id": "priya-nair",
+        "name": "Priya Nair",
+        "role": "presenter",
+        "side": "internal",
+      },
+      {
+        "id": "dana-ruiz",
+        "name": "Dana Ruiz",
+        "role": "executive",
+        "side": "internal",
+      },
+      {
+        "id": "marcus-webb",
+        "name": "Marcus Webb",
+        "role": "executive",
+        "side": "internal",
+      },
+    ],
+    "createdAt": "2026-11-18T23:00:00.000Z",
+    "durationSec": 395,
+    "id": "mtg_review_copperleaf",
+    "kind": "review",
+    "name": "Onboarding v2 review",
+  },
+  "sections": [
+    {
+      "emphasis": null,
+      "id": "your-decisions",
+      "items": [],
+      "title": "Your decisions",
+    },
+    {
+      "emphasis": "condition",
+      "id": "what-you-asked-for",
+      "items": [
+        {
+          "answerEvidence": [],
+          "askedBy": "marcus-webb",
+          "directedTo": "priya-nair",
+          "evidence": [
+            {
+              "quote": "What's the rollback plan if activation drops?",
+              "segment": 17,
+              "timestamp": 210.3,
+            },
+          ],
+          "id": "sig_bacc4fa38542",
+          "status": "unanswered",
+          "summary": "Marcus asked what the rollback plan is if activation drops.",
+          "type": "question",
+        },
+      ],
+      "title": "What you asked for",
+    },
+    {
+      "emphasis": null,
+      "id": "owed-to-you",
+      "items": [
+        {
+          "action": "Send rollback plan doc",
+          "beneficiary": "marcus-webb",
+          "condition": null,
+          "due": "2026-11-24",
+          "evidence": [
+            {
+              "quote": "I'll have a rollback plan doc to you by Tuesday.",
+              "segment": 19,
+              "timestamp": 220.1,
+            },
+          ],
+          "id": "sig_e35cc9a77f8c",
+          "owner": "priya-nair",
+          "pairedQuestion": null,
+          "strength": "firm",
+          "summary": "Priya will deliver a rollback plan document to Marcus by Tuesday.",
+          "type": "commitment",
+        },
+        {
+          "action": "Loop in sales leadership",
+          "beneficiary": "priya-nair",
+          "condition": null,
+          "due": null,
+          "evidence": [
+            {
+              "quote": "I'll loop in sales leadership so they know it's coming.",
+              "segment": 33,
+              "timestamp": 353.4,
+            },
+          ],
+          "id": "sig_a2348af85c2d",
+          "owner": "dana-ruiz",
+          "pairedQuestion": null,
+          "strength": "firm",
+          "summary": "Dana will inform sales leadership about the upcoming onboarding changes.",
+          "type": "commitment",
+        },
+      ],
+      "title": "Owed to you or the team",
+    },
+    {
+      "emphasis": null,
+      "id": "your-follow-ups",
+      "items": [
+        {
+          "action": "Check with design lead on designer",
+          "beneficiary": "priya-nair",
+          "condition": null,
+          "due": null,
+          "evidence": [
+            {
+              "quote": "Let me check with the design lead and get back to you.",
+              "segment": 30,
+              "timestamp": 323.2,
+            },
+          ],
+          "id": "sig_e86caa08f4c3",
+          "owner": "marcus-webb",
+          "pairedQuestion": {
+            "answerEvidence": [
+              {
+                "quote": "Let me check with the design lead and get back to you.",
+                "segment": 30,
+                "timestamp": 323.2,
+              },
+            ],
+            "askedBy": "priya-nair",
+            "directedTo": "marcus-webb",
+            "evidence": [
+              {
+                "quote": "Could we get a designer for the next two sprints?",
+                "segment": 28,
+                "timestamp": 302.7,
+              },
+            ],
+            "id": "sig_67b808dfe77d",
+            "status": "deferred",
+            "summary": "Priya asked whether a designer could be assigned for the next two sprints.",
+            "type": "question",
+          },
+          "strength": "firm",
+          "summary": "Marcus will check with the design lead about a designer and report back to Priya.",
+          "type": "commitment",
+        },
+      ],
+      "title": "Your follow-ups",
+    },
+    {
+      "emphasis": null,
+      "id": "open-concerns",
+      "items": [
+        {
+          "evidence": [
+            {
+              "quote": "My concern is migrating existing workspaces.",
+              "segment": 12,
+              "timestamp": 167.8,
+            },
+          ],
+          "id": "sig_b2200d3e70dc",
+          "raisedBy": "marcus-webb",
+          "resolutionEvidence": [],
+          "status": "open",
+          "summary": "Marcus is concerned that migrating existing workspaces could break their settings and create support load.",
+          "topic": "risk",
+          "type": "concern",
+        },
+      ],
+      "title": "Open concerns",
+    },
+  ],
+  "viewer": {
+    "id": "marcus-webb",
+    "name": "Marcus Webb",
+    "role": "executive",
+    "side": "internal",
+  },
+}
+`;
+
+exports[`mtg_review_copperleaf as priya-nair > view JSON (transcript checked separately) 1`] = `
+{
+  "meeting": {
+    "attendees": [
+      {
+        "id": "priya-nair",
+        "name": "Priya Nair",
+        "role": "presenter",
+        "side": "internal",
+      },
+      {
+        "id": "dana-ruiz",
+        "name": "Dana Ruiz",
+        "role": "executive",
+        "side": "internal",
+      },
+      {
+        "id": "marcus-webb",
+        "name": "Marcus Webb",
+        "role": "executive",
+        "side": "internal",
+      },
+    ],
+    "createdAt": "2026-11-18T23:00:00.000Z",
+    "durationSec": 395,
+    "id": "mtg_review_copperleaf",
+    "kind": "review",
+    "name": "Onboarding v2 review",
+  },
+  "sections": [
+    {
+      "emphasis": "condition",
+      "id": "approval",
+      "items": [
+        {
+          "condition": "Full-beta activation numbers",
+          "decidedBy": [
+            "dana-ruiz",
+          ],
+          "evidence": [
+            {
+              "quote": "I want to see the activation numbers from the full beta before we commit Q1 headcount to it.",
+              "segment": 22,
+              "timestamp": 243.9,
+            },
+          ],
+          "id": "sig_0a8e118c8ac6",
+          "status": "conditional",
+          "summary": "Dana will decide on committing Q1 headcount after seeing full beta activation numbers.",
+          "type": "decision",
+        },
+      ],
+      "title": "What it takes to get approval",
+    },
+    {
+      "emphasis": null,
+      "id": "concerns-to-address",
+      "items": [
+        {
+          "evidence": [
+            {
+              "quote": "My concern is migrating existing workspaces.",
+              "segment": 12,
+              "timestamp": 167.8,
+            },
+          ],
+          "id": "sig_b2200d3e70dc",
+          "raisedBy": "marcus-webb",
+          "resolutionEvidence": [],
+          "status": "open",
+          "summary": "Marcus is concerned that migrating existing workspaces could break their settings and create support load.",
+          "topic": "risk",
+          "type": "concern",
+        },
+      ],
+      "title": "Concerns to address",
+    },
+    {
+      "emphasis": null,
+      "id": "your-follow-ups",
+      "items": [
+        {
+          "action": "Send rollback plan doc",
+          "beneficiary": "marcus-webb",
+          "condition": null,
+          "due": "2026-11-24",
+          "evidence": [
+            {
+              "quote": "I'll have a rollback plan doc to you by Tuesday.",
+              "segment": 19,
+              "timestamp": 220.1,
+            },
+          ],
+          "id": "sig_e35cc9a77f8c",
+          "owner": "priya-nair",
+          "pairedQuestion": {
+            "answerEvidence": [],
+            "askedBy": "marcus-webb",
+            "directedTo": "priya-nair",
+            "evidence": [
+              {
+                "quote": "What's the rollback plan if activation drops?",
+                "segment": 17,
+                "timestamp": 210.3,
+              },
+            ],
+            "id": "sig_bacc4fa38542",
+            "status": "unanswered",
+            "summary": "Marcus asked what the rollback plan is if activation drops.",
+            "type": "question",
+          },
+          "strength": "firm",
+          "summary": "Priya will deliver a rollback plan document to Marcus by Tuesday.",
+          "type": "commitment",
+        },
+      ],
+      "title": "Your follow-ups",
+    },
+    {
+      "emphasis": null,
+      "id": "waiting-on-others",
+      "items": [
+        {
+          "action": "Check with design lead on designer",
+          "beneficiary": "priya-nair",
+          "condition": null,
+          "due": null,
+          "evidence": [
+            {
+              "quote": "Let me check with the design lead and get back to you.",
+              "segment": 30,
+              "timestamp": 323.2,
+            },
+          ],
+          "id": "sig_e86caa08f4c3",
+          "owner": "marcus-webb",
+          "pairedQuestion": null,
+          "strength": "firm",
+          "summary": "Marcus will check with the design lead about a designer and report back to Priya.",
+          "type": "commitment",
+        },
+        {
+          "action": "Loop in sales leadership",
+          "beneficiary": "priya-nair",
+          "condition": null,
+          "due": null,
+          "evidence": [
+            {
+              "quote": "I'll loop in sales leadership so they know it's coming.",
+              "segment": 33,
+              "timestamp": 353.4,
+            },
+          ],
+          "id": "sig_a2348af85c2d",
+          "owner": "dana-ruiz",
+          "pairedQuestion": null,
+          "strength": "firm",
+          "summary": "Dana will inform sales leadership about the upcoming onboarding changes.",
+          "type": "commitment",
+        },
+      ],
+      "title": "Waiting on others",
+    },
+    {
+      "emphasis": null,
+      "id": "decided",
+      "items": [
+        {
+          "condition": null,
+          "decidedBy": [
+            "dana-ruiz",
+          ],
+          "evidence": [
+            {
+              "quote": "let's expand the beta to twenty percent of new signups.",
+              "segment": 24,
+              "timestamp": 269.4,
+            },
+          ],
+          "id": "sig_1fb0f50eac99",
+          "status": "made",
+          "summary": "Dana decided to expand the beta to twenty percent of new signups.",
+          "type": "decision",
+        },
+      ],
+      "title": "Decided",
+    },
+  ],
+  "viewer": {
+    "id": "priya-nair",
+    "name": "Priya Nair",
+    "role": "presenter",
+    "side": "internal",
+  },
+}
+`;
+
+exports[`mtg_sales_ledgerline as maya-chen > view JSON (transcript checked separately) 1`] = `
+{
+  "meeting": {
+    "attendees": [
+      {
+        "id": "maya-chen",
+        "name": "Maya Chen",
+        "role": "salesperson",
+        "side": "internal",
+      },
+      {
+        "id": "tom-alvarez",
+        "name": "Tom Alvarez",
+        "role": "customer",
+        "side": "external",
+      },
+    ],
+    "createdAt": "2026-11-17T18:00:00.000Z",
+    "durationSec": 437,
+    "id": "mtg_sales_ledgerline",
+    "kind": "sales",
+    "name": "Ledgerline pilot — Harbor & Pine",
+  },
+  "sections": [
+    {
+      "emphasis": null,
+      "id": "your-follow-ups",
+      "items": [
+        {
+          "action": "Confirm NetSuite integration with solutions team",
+          "beneficiary": "tom-alvarez",
+          "condition": null,
+          "due": null,
+          "evidence": [
+            {
+              "quote": "let me confirm with our solutions team and get back to you",
+              "segment": 22,
+              "timestamp": 285.2,
+            },
+          ],
+          "id": "sig_92b58a4d3052",
+          "owner": "maya-chen",
+          "pairedQuestion": {
+            "answerEvidence": [
+              {
+                "quote": "let me confirm with our solutions team and get back to you",
+                "segment": 22,
+                "timestamp": 285.2,
+              },
+            ],
+            "askedBy": "tom-alvarez",
+            "directedTo": "maya-chen",
+            "evidence": [
+              {
+                "quote": "Does it integrate with NetSuite?",
+                "segment": 21,
+                "timestamp": 279.8,
+              },
+            ],
+            "id": "sig_a0f660e263ed",
+            "status": "deferred",
+            "summary": "Tom Alvarez asked whether the product integrates with NetSuite.",
+            "type": "question",
+          },
+          "strength": "firm",
+          "summary": "Maya Chen will check with her solutions team on NetSuite integration and get back to Tom Alvarez.",
+          "type": "commitment",
+        },
+        {
+          "action": "Send security questionnaire",
+          "beneficiary": "tom-alvarez",
+          "condition": null,
+          "due": "2026-11-19",
+          "evidence": [
+            {
+              "quote": "I'll send over our security questionnaire by Thursday.",
+              "segment": 30,
+              "timestamp": 355.6,
+            },
+          ],
+          "id": "sig_a97a2b1a2519",
+          "owner": "maya-chen",
+          "pairedQuestion": null,
+          "strength": "firm",
+          "summary": "Maya Chen will send the security questionnaire to Tom Alvarez by Thursday.",
+          "type": "commitment",
+        },
+      ],
+      "title": "Your follow-ups",
+    },
+    {
+      "emphasis": null,
+      "id": "deal-blockers",
+      "items": [
+        {
+          "evidence": [
+            {
+              "quote": "Eighteen dollars a seat is more than we budgeted for this year.",
+              "segment": 16,
+              "timestamp": 235.2,
+            },
+          ],
+          "id": "sig_209e1ec0f09b",
+          "raisedBy": "tom-alvarez",
+          "resolutionEvidence": [
+            {
+              "quote": "If you commit to an annual plan, I can bring that down to fifteen.",
+              "segment": 17,
+              "timestamp": 241.8,
+            },
+          ],
+          "status": "partially_addressed",
+          "summary": "Tom Alvarez said the per-seat price is above this year's budget.",
+          "topic": "price",
+          "type": "concern",
+        },
+        {
+          "action": "Run annual pricing past CFO",
+          "beneficiary": "maya-chen",
+          "condition": "CFO approval",
+          "due": null,
+          "evidence": [
+            {
+              "quote": "I'd have to run that by our CFO before I can say yes",
+              "segment": 18,
+              "timestamp": 250.1,
+            },
+          ],
+          "id": "sig_cd9672d2d4c5",
+          "owner": "tom-alvarez",
+          "pairedQuestion": null,
+          "strength": "tentative",
+          "summary": "Tom Alvarez would take the annual plan pricing to his CFO before answering Maya Chen.",
+          "type": "commitment",
+        },
+        {
+          "answerEvidence": [
+            {
+              "quote": "let me confirm with our solutions team and get back to you",
+              "segment": 22,
+              "timestamp": 285.2,
+            },
+          ],
+          "askedBy": "tom-alvarez",
+          "directedTo": "maya-chen",
+          "evidence": [
+            {
+              "quote": "Does it integrate with NetSuite?",
+              "segment": 21,
+              "timestamp": 279.8,
+            },
+          ],
+          "id": "sig_a0f660e263ed",
+          "status": "deferred",
+          "summary": "Tom Alvarez asked whether the product integrates with NetSuite.",
+          "type": "question",
+        },
+        {
+          "evidence": [
+            {
+              "quote": "We're also talking to Brightspend, so timing matters on our side.",
+              "segment": 28,
+              "timestamp": 336.3,
+            },
+          ],
+          "id": "sig_0d487e63d46c",
+          "raisedBy": "tom-alvarez",
+          "resolutionEvidence": [],
+          "status": "open",
+          "summary": "Tom Alvarez said his company is also talking to Brightspend.",
+          "topic": "competition",
+          "type": "concern",
+        },
+      ],
+      "title": "Deal blockers",
+    },
+    {
+      "emphasis": null,
+      "id": "customer-commitments",
+      "items": [
+        {
+          "action": "Run annual pricing past CFO",
+          "beneficiary": "maya-chen",
+          "condition": "CFO approval",
+          "due": null,
+          "evidence": [
+            {
+              "quote": "I'd have to run that by our CFO before I can say yes",
+              "segment": 18,
+              "timestamp": 250.1,
+            },
+          ],
+          "id": "sig_cd9672d2d4c5",
+          "owner": "tom-alvarez",
+          "pairedQuestion": null,
+          "strength": "tentative",
+          "summary": "Tom Alvarez would take the annual plan pricing to his CFO before answering Maya Chen.",
+          "type": "commitment",
+        },
+        {
+          "action": "Send final seat count",
+          "beneficiary": "maya-chen",
+          "condition": null,
+          "due": "2026-11-20",
+          "evidence": [
+            {
+              "quote": "I'll get you our final seat count by Friday.",
+              "segment": 32,
+              "timestamp": 372.8,
+            },
+          ],
+          "id": "sig_6813df9df7b9",
+          "owner": "tom-alvarez",
+          "pairedQuestion": null,
+          "strength": "firm",
+          "summary": "Tom Alvarez will give Maya Chen the final seat count by Friday.",
+          "type": "commitment",
+        },
+      ],
+      "title": "What Tom committed to",
+    },
+    {
+      "emphasis": null,
+      "id": "decisions",
+      "items": [
+        {
+          "condition": null,
+          "decidedBy": [
+            "maya-chen",
+            "tom-alvarez",
+          ],
+          "evidence": [
+            {
+              "quote": "So we're agreed on a pilot with your finance team, twelve seats, starting in January.",
+              "segment": 35,
+              "timestamp": 398.7,
+            },
+            {
+              "quote": "Yes, that works for us.",
+              "segment": 36,
+              "timestamp": 407.2,
+            },
+          ],
+          "id": "sig_de8d07ecf5b5",
+          "status": "made",
+          "summary": "Maya Chen and Tom Alvarez agreed to a pilot with the finance team, twelve seats, starting in January.",
+          "type": "decision",
+        },
+      ],
+      "title": "Decisions",
+    },
+    {
+      "emphasis": null,
+      "id": "proposed-crm-updates",
+      "items": [
+        {
+          "blockers": [
+            {
+              "evidence": [
+                {
+                  "quote": "Eighteen dollars a seat is more than we budgeted for this year.",
+                  "segment": 16,
+                  "timestamp": 235.2,
+                },
+              ],
+              "signalId": "sig_209e1ec0f09b",
+              "text": "Tom Alvarez said the per-seat price is above this year's budget.",
+            },
+            {
+              "evidence": [
+                {
+                  "quote": "I'd have to run that by our CFO before I can say yes",
+                  "segment": 18,
+                  "timestamp": 250.1,
+                },
+              ],
+              "signalId": "sig_cd9672d2d4c5",
+              "text": "Tom Alvarez would take the annual plan pricing to his CFO before answering Maya Chen.",
+            },
+            {
+              "evidence": [
+                {
+                  "quote": "Does it integrate with NetSuite?",
+                  "segment": 21,
+                  "timestamp": 279.8,
+                },
+              ],
+              "signalId": "sig_a0f660e263ed",
+              "text": "Tom Alvarez asked whether the product integrates with NetSuite.",
+            },
+            {
+              "evidence": [
+                {
+                  "quote": "We're also talking to Brightspend, so timing matters on our side.",
+                  "segment": 28,
+                  "timestamp": 336.3,
+                },
+              ],
+              "signalId": "sig_0d487e63d46c",
+              "text": "Tom Alvarez said his company is also talking to Brightspend.",
+            },
+          ],
+          "destination": "CRM (mock)",
+          "nextStep": {
+            "due": "2026-11-19",
+            "evidence": [
+              {
+                "quote": "I'll send over our security questionnaire by Thursday.",
+                "segment": 30,
+                "timestamp": 355.6,
+              },
+            ],
+            "signalId": "sig_a97a2b1a2519",
+            "text": "Send security questionnaire",
+          },
+          "tasks": [
+            {
+              "due": null,
+              "evidence": [
+                {
+                  "quote": "let me confirm with our solutions team and get back to you",
+                  "segment": 22,
+                  "timestamp": 285.2,
+                },
+              ],
+              "signalIds": [
+                "sig_92b58a4d3052",
+                "sig_a0f660e263ed",
+              ],
+              "text": "Confirm NetSuite integration with solutions team",
+            },
+            {
+              "due": "2026-11-19",
+              "evidence": [
+                {
+                  "quote": "I'll send over our security questionnaire by Thursday.",
+                  "segment": 30,
+                  "timestamp": 355.6,
+                },
+              ],
+              "signalIds": [
+                "sig_a97a2b1a2519",
+              ],
+              "text": "Send security questionnaire",
+            },
+          ],
+          "type": "crm_update",
+        },
+      ],
+      "title": "Proposed CRM updates",
+    },
+  ],
+  "viewer": {
+    "id": "maya-chen",
+    "name": "Maya Chen",
+    "role": "salesperson",
+    "side": "internal",
+  },
+}
+`;
+
+exports[`mtg_sales_ledgerline as tom-alvarez > view JSON (transcript checked separately) 1`] = `
+{
+  "meeting": {
+    "attendees": [
+      {
+        "id": "maya-chen",
+        "name": "Maya Chen",
+      },
+      {
+        "id": "tom-alvarez",
+        "name": "Tom Alvarez",
+      },
+    ],
+    "createdAt": "2026-11-17T18:00:00.000Z",
+    "durationSec": 437,
+    "id": "mtg_sales_ledgerline",
+    "name": "Ledgerline pilot — Harbor & Pine",
+  },
+  "sections": [
+    {
+      "id": "what-we-agreed",
+      "items": [
+        {
+          "evidence": [
+            {
+              "quote": "So we're agreed on a pilot with your finance team, twelve seats, starting in January.",
+              "segment": 35,
+              "timestamp": 398.7,
+            },
+            {
+              "quote": "Yes, that works for us.",
+              "segment": 36,
+              "timestamp": 407.2,
+            },
+          ],
+          "id": "sig_de8d07ecf5b5",
+          "status": "made",
+          "summary": "Maya Chen and Tom Alvarez agreed to a pilot with the finance team, twelve seats, starting in January.",
+          "type": "decision",
+        },
+      ],
+      "title": "What we agreed",
+    },
+    {
+      "id": "owed-to-you",
+      "items": [
+        {
+          "action": "Confirm NetSuite integration with solutions team",
+          "beneficiary": "tom-alvarez",
+          "due": null,
+          "evidence": [
+            {
+              "quote": "let me confirm with our solutions team and get back to you",
+              "segment": 22,
+              "timestamp": 285.2,
+            },
+          ],
+          "id": "sig_92b58a4d3052",
+          "owner": "maya-chen",
+          "type": "commitment",
+        },
+        {
+          "action": "Send security questionnaire",
+          "beneficiary": "tom-alvarez",
+          "due": "2026-11-19",
+          "evidence": [
+            {
+              "quote": "I'll send over our security questionnaire by Thursday.",
+              "segment": 30,
+              "timestamp": 355.6,
+            },
+          ],
+          "id": "sig_a97a2b1a2519",
+          "owner": "maya-chen",
+          "type": "commitment",
+        },
+      ],
+      "title": "What Ledgerline owes you",
+    },
+    {
+      "id": "you-said-youd-do",
+      "items": [
+        {
+          "action": "Run annual pricing past CFO",
+          "beneficiary": "maya-chen",
+          "due": null,
+          "evidence": [
+            {
+              "quote": "I'd have to run that by our CFO before I can say yes",
+              "segment": 18,
+              "timestamp": 250.1,
+            },
+          ],
+          "id": "sig_cd9672d2d4c5",
+          "owner": "tom-alvarez",
+          "type": "commitment",
+        },
+        {
+          "action": "Send final seat count",
+          "beneficiary": "maya-chen",
+          "due": "2026-11-20",
+          "evidence": [
+            {
+              "quote": "I'll get you our final seat count by Friday.",
+              "segment": 32,
+              "timestamp": 372.8,
+            },
+          ],
+          "id": "sig_6813df9df7b9",
+          "owner": "tom-alvarez",
+          "type": "commitment",
+        },
+      ],
+      "title": "What you said you'd do",
+    },
+    {
+      "id": "your-questions",
+      "items": [
+        {
+          "answerEvidence": [
+            {
+              "quote": "let me confirm with our solutions team and get back to you",
+              "segment": 22,
+              "timestamp": 285.2,
+            },
+          ],
+          "evidence": [
+            {
+              "quote": "Does it integrate with NetSuite?",
+              "segment": 21,
+              "timestamp": 279.8,
+            },
+          ],
+          "id": "sig_a0f660e263ed",
+          "status": "Still open",
+          "type": "question",
+        },
+        {
+          "answerEvidence": [
+            {
+              "quote": "Yes, SAML SSO with Okta is included on every plan.",
+              "segment": 26,
+              "timestamp": 322.3,
+            },
+          ],
+          "evidence": [
+            {
+              "quote": "Do you support SSO with Okta?",
+              "segment": 25,
+              "timestamp": 318.6,
+            },
+          ],
+          "id": "sig_0f09c7ac879c",
+          "status": "Answered",
+          "type": "question",
+        },
+      ],
+      "title": "Your questions",
+    },
+    {
+      "id": "points-you-raised",
+      "items": [
+        {
+          "evidence": [
+            {
+              "quote": "Eighteen dollars a seat is more than we budgeted for this year.",
+              "segment": 16,
+              "timestamp": 235.2,
+            },
+          ],
+          "id": "sig_209e1ec0f09b",
+          "status": "Still open",
+          "type": "concern",
+        },
+      ],
+      "title": "Points you raised",
+    },
+  ],
+  "viewer": {
+    "id": "tom-alvarez",
+    "name": "Tom Alvarez",
+    "role": "customer",
+    "side": "external",
+  },
+}
+`;

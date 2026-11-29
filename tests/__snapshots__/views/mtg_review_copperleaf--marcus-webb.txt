@@ -1,0 +1,13 @@
+■ Onboarding v2 review · Wed, Nov 18, 2026 15:00 PT
+  Viewing as Marcus Webb · Executive · Internal
+  Your decisions
+    Nothing here
+  What you asked for
+    03:30  question    You → Priya: Marcus asked what the rollback plan is if activation drops. · unanswered
+  Owed to you or the team
+    03:40  commitment  Priya: Send rollback plan doc · due Tue, Nov 24 · firm · for You
+    05:53  commitment  Dana: Loop in sales leadership · firm · for Priya
+  Your follow-ups
+    05:23  commitment  You: Check with design lead on designer · firm · for Priya · ← Priya asked: "Could we get a designer for the next two sprints?" 05:02 (deferred)
+  Open concerns
+    02:47  concern     [risk] Marcus is concerned that migrating existing workspaces could break their settings and create support load. · open

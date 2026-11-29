@@ -1,0 +1,12 @@
+■ Product Engineer interview — Riley Tanaka · Thu, Nov 19, 2026 13:00 PT
+  Viewing as Riley Tanaka · Candidate · External
+  Next steps
+    05:00  commitment  Sam: Check visa sponsorship with recruiting · for You
+    06:05  commitment  Sam: Share next steps · due Wed, Nov 25 · for You
+  Your questions
+    04:30  question    "What does on-call look like for this team?" · Answered · reply 04:34 "One week in six, and there's always a secondary on the rotation."
+    04:55  question    "Do you sponsor visas for this role?" · Still open · reply 05:00 "I'll check with recruiting and get back to you."
+  What you said you'd send
+    06:13  commitment  You: Send open-source repo link · for Sam
+  Points you raised
+    05:11  concern     "I'm a little worried about how much context-switching there is between projects." · Answered
