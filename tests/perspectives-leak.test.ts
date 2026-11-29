@@ -69,14 +69,14 @@ const EXTERNAL_FIELDS: Record<string, readonly string[]> = {
   decision: ["type", "id", "summary", "status", "evidence"],
   commitment: ["type", "id", "owner", "beneficiary", "action", "due", "evidence"],
   question: ["type", "id", "status", "evidence", "answerEvidence"],
-  concern: ["type", "id", "status", "evidence"],
+  concern: ["type", "id", "status", "evidence", "resolutionEvidence"],
 };
-const EVIDENCE_LISTS = new Set(["evidence", "answerEvidence"]);
+const EVIDENCE_LISTS = new Set(["evidence", "answerEvidence", "resolutionEvidence"]);
 const EVIDENCE_FIELDS = ["segment", "quote", "timestamp"];
 /** Internal-only field names (`summary` is allowed on decision items only). */
 const INTERNAL_ONLY_KEYS = [
   "strength", "condition", "topic", "rubricKey", "rubric", "label", "coverage",
-  "decidedBy", "askedBy", "directedTo", "raisedBy", "resolutionEvidence",
+  "decidedBy", "askedBy", "directedTo", "raisedBy", "pairedQuestion",
 ];
 
 /** CLAUDE.md "Sections per role" for the external roles; {vendor} is filled with a name. */
@@ -87,6 +87,7 @@ const EXTERNAL_SECTION_TITLES: Record<string, readonly (string | RegExp)[]> = {
 const titleMatches = (title: string, want: string | RegExp) => (typeof want === "string" ? title === want : want.test(title));
 
 const externalStatus = {
+  decision: (s: string) => (s === "made" ? "Agreed" : "Pending"),
   question: (s: string) => (s === "answered" ? "Answered" : "Still open"),
   concern: (s: string) => (s === "resolved" ? "Answered" : "Still open"),
 };
@@ -209,12 +210,16 @@ describe.each(EXTERNAL)("external view %s / %s", (meetingId, attendeeId) => {
     }
   });
 
-  it("decisions show the stored summary, status and evidence", () => {
+  it('decisions show the stored summary, "Agreed" | "Pending" for the status, evidence, and never the condition', () => {
     for (const item of allItems(view).filter((i) => i.type === "decision")) {
       const s = stored(item.id);
       if (s.type !== "decision") throw new Error(`${item.id} is stored as ${s.type}`);
-      expect({ summary: item.summary, status: item.status }).toEqual({ summary: s.summary, status: s.status });
+      expect({ summary: item.summary, status: item.status }).toEqual({
+        summary: s.summary,
+        status: externalStatus.decision(s.status),
+      });
       expect(plainEvidence(item.evidence ?? [])).toEqual(s.evidence);
+      expect(item).not.toHaveProperty("condition");
     }
   });
 
@@ -248,6 +253,8 @@ describe.each(EXTERNAL)("external view %s / %s", (meetingId, attendeeId) => {
       expect(s.topic).not.toBe("competition");
       expect(item.status).toBe(externalStatus.concern(s.status));
       expect(plainEvidence(item.evidence ?? [])).toEqual(s.evidence);
+      // The reply quote is shown the same way a question's answer is.
+      expect(plainEvidence(evidenceDto.array().parse(item.resolutionEvidence))).toEqual(s.resolutionEvidence);
     }
   });
 

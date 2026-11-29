@@ -1,7 +1,8 @@
-import type { ConcernStatus, Evidence, QuestionStatus, Signal } from "@/lib/signals/schema";
+import type { ConcernStatus, DecisionStatus, Evidence, QuestionStatus, Signal } from "@/lib/signals/schema";
 import { PerspectiveError } from "./meeting";
 import type {
   EvidenceRef,
+  ExternalDecisionStatus,
   ExternalItem,
   ExternalStatus,
   ExternalViewer,
@@ -16,10 +17,10 @@ import type {
  *
  * | type       | internal viewer   | external viewer                                                          |
  * |------------|-------------------|--------------------------------------------------------------------------|
- * | decision   | all fields        | summary, status, evidence                                                |
+ * | decision   | all fields        | summary, Agreed/Pending, evidence (never the condition)                  |
  * | commitment | all fields        | owner, beneficiary, action, due, evidence                                |
  * | question   | all fields        | if askedBy/directedTo is the viewer: quote, Answered/Still open, answerEvidence |
- * | concern    | all fields        | if raisedBy is the viewer and topic ≠ competition: quote, Answered/Still open |
+ * | concern    | all fields        | if raisedBy is the viewer and topic ≠ competition: quote, Answered/Still open, reply quote |
  * | coverage   | interviewer only  | never                                                                    |
  *
  * External items are built field by field. Nothing is spread from a signal, and the external item types
@@ -50,6 +51,11 @@ export function evidenceRefs(evidence: readonly Evidence[], meeting: Pick<Meetin
 
 export function externalQuestionStatus(status: QuestionStatus): ExternalStatus {
   return status === "answered" ? "Answered" : "Still open";
+}
+
+/** A conditional decision is "Pending" for an external viewer, who never sees the condition itself. */
+export function externalDecisionStatus(status: DecisionStatus): ExternalDecisionStatus {
+  return status === "made" ? "Agreed" : "Pending";
 }
 
 /** Only a resolved concern counts as answered; partially addressed is still open. */
@@ -123,7 +129,7 @@ export function projectExternal(signal: Signal, viewer: ExternalViewer, meeting:
         type: "decision",
         id: signal.id,
         summary: signal.summary,
-        status: signal.status,
+        status: externalDecisionStatus(signal.status),
         evidence: evidenceRefs(signal.evidence, meeting),
       };
     case "commitment":
@@ -152,6 +158,7 @@ export function projectExternal(signal: Signal, viewer: ExternalViewer, meeting:
         id: signal.id,
         status: externalConcernStatus(signal.status),
         evidence: evidenceRefs(signal.evidence, meeting),
+        resolutionEvidence: evidenceRefs(signal.resolutionEvidence, meeting),
       };
     case "coverage":
       return null;

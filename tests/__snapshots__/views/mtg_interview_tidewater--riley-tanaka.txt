@@ -9,4 +9,4 @@
   What you said you'd send
     06:13  commitment  You: Send open-source repo link · for Sam
   Points you raised
-    05:11  concern     "I'm a little worried about how much context-switching there is between projects." · Answered
+    05:11  concern     "I'm a little worried about how much context-switching there is between projects." · Answered · reply 05:31 "Most people stay on one project for a full quarter."

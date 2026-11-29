@@ -204,6 +204,13 @@ exports[`mtg_interview_tidewater as riley-tanaka > view JSON (transcript checked
             },
           ],
           "id": "sig_caa62ff9192a",
+          "resolutionEvidence": [
+            {
+              "quote": "Most people stay on one project for a full quarter.",
+              "segment": 33,
+              "timestamp": 331.6,
+            },
+          ],
           "status": "Answered",
           "type": "concern",
         },
@@ -593,25 +600,7 @@ exports[`mtg_review_copperleaf as dana-ruiz > view JSON (transcript checked sepa
     {
       "emphasis": "condition",
       "id": "what-you-asked-for",
-      "items": [
-        {
-          "condition": "Full-beta activation numbers",
-          "decidedBy": [
-            "dana-ruiz",
-          ],
-          "evidence": [
-            {
-              "quote": "I want to see the activation numbers from the full beta before we commit Q1 headcount to it.",
-              "segment": 22,
-              "timestamp": 243.9,
-            },
-          ],
-          "id": "sig_0a8e118c8ac6",
-          "status": "conditional",
-          "summary": "Dana will decide on committing Q1 headcount after seeing full beta activation numbers.",
-          "type": "decision",
-        },
-      ],
+      "items": [],
       "title": "What you asked for",
     },
     {
@@ -632,7 +621,22 @@ exports[`mtg_review_copperleaf as dana-ruiz > view JSON (transcript checked sepa
           ],
           "id": "sig_e35cc9a77f8c",
           "owner": "priya-nair",
-          "pairedQuestion": null,
+          "pairedQuestion": {
+            "answerEvidence": [],
+            "askedBy": "marcus-webb",
+            "directedTo": "priya-nair",
+            "evidence": [
+              {
+                "quote": "What's the rollback plan if activation drops?",
+                "segment": 17,
+                "timestamp": 210.3,
+              },
+            ],
+            "id": "sig_bacc4fa38542",
+            "status": "unanswered",
+            "summary": "Marcus asked what the rollback plan is if activation drops.",
+            "type": "question",
+          },
           "strength": "firm",
           "summary": "Priya will deliver a rollback plan document to Marcus by Tuesday.",
           "type": "commitment",
@@ -651,7 +655,28 @@ exports[`mtg_review_copperleaf as dana-ruiz > view JSON (transcript checked sepa
           ],
           "id": "sig_e86caa08f4c3",
           "owner": "marcus-webb",
-          "pairedQuestion": null,
+          "pairedQuestion": {
+            "answerEvidence": [
+              {
+                "quote": "Let me check with the design lead and get back to you.",
+                "segment": 30,
+                "timestamp": 323.2,
+              },
+            ],
+            "askedBy": "priya-nair",
+            "directedTo": "marcus-webb",
+            "evidence": [
+              {
+                "quote": "Could we get a designer for the next two sprints?",
+                "segment": 28,
+                "timestamp": 302.7,
+              },
+            ],
+            "id": "sig_67b808dfe77d",
+            "status": "deferred",
+            "summary": "Priya asked whether a designer could be assigned for the next two sprints.",
+            "type": "question",
+          },
           "strength": "firm",
           "summary": "Marcus will check with the design lead about a designer and report back to Priya.",
           "type": "commitment",
@@ -795,7 +820,22 @@ exports[`mtg_review_copperleaf as marcus-webb > view JSON (transcript checked se
           ],
           "id": "sig_e35cc9a77f8c",
           "owner": "priya-nair",
-          "pairedQuestion": null,
+          "pairedQuestion": {
+            "answerEvidence": [],
+            "askedBy": "marcus-webb",
+            "directedTo": "priya-nair",
+            "evidence": [
+              {
+                "quote": "What's the rollback plan if activation drops?",
+                "segment": 17,
+                "timestamp": 210.3,
+              },
+            ],
+            "id": "sig_bacc4fa38542",
+            "status": "unanswered",
+            "summary": "Marcus asked what the rollback plan is if activation drops.",
+            "type": "question",
+          },
           "strength": "firm",
           "summary": "Priya will deliver a rollback plan document to Marcus by Tuesday.",
           "type": "commitment",
@@ -1038,7 +1078,28 @@ exports[`mtg_review_copperleaf as priya-nair > view JSON (transcript checked sep
           ],
           "id": "sig_e86caa08f4c3",
           "owner": "marcus-webb",
-          "pairedQuestion": null,
+          "pairedQuestion": {
+            "answerEvidence": [
+              {
+                "quote": "Let me check with the design lead and get back to you.",
+                "segment": 30,
+                "timestamp": 323.2,
+              },
+            ],
+            "askedBy": "priya-nair",
+            "directedTo": "marcus-webb",
+            "evidence": [
+              {
+                "quote": "Could we get a designer for the next two sprints?",
+                "segment": 28,
+                "timestamp": 302.7,
+              },
+            ],
+            "id": "sig_67b808dfe77d",
+            "status": "deferred",
+            "summary": "Priya asked whether a designer could be assigned for the next two sprints.",
+            "type": "question",
+          },
           "strength": "firm",
           "summary": "Marcus will check with the design lead about a designer and report back to Priya.",
           "type": "commitment",
@@ -1123,72 +1184,6 @@ exports[`mtg_sales_ledgerline as maya-chen > view JSON (transcript checked separ
     "name": "Ledgerline pilot — Harbor & Pine",
   },
   "sections": [
-    {
-      "emphasis": null,
-      "id": "your-follow-ups",
-      "items": [
-        {
-          "action": "Confirm NetSuite integration with solutions team",
-          "beneficiary": "tom-alvarez",
-          "condition": null,
-          "due": null,
-          "evidence": [
-            {
-              "quote": "let me confirm with our solutions team and get back to you",
-              "segment": 22,
-              "timestamp": 285.2,
-            },
-          ],
-          "id": "sig_92b58a4d3052",
-          "owner": "maya-chen",
-          "pairedQuestion": {
-            "answerEvidence": [
-              {
-                "quote": "let me confirm with our solutions team and get back to you",
-                "segment": 22,
-                "timestamp": 285.2,
-              },
-            ],
-            "askedBy": "tom-alvarez",
-            "directedTo": "maya-chen",
-            "evidence": [
-              {
-                "quote": "Does it integrate with NetSuite?",
-                "segment": 21,
-                "timestamp": 279.8,
-              },
-            ],
-            "id": "sig_a0f660e263ed",
-            "status": "deferred",
-            "summary": "Tom Alvarez asked whether the product integrates with NetSuite.",
-            "type": "question",
-          },
-          "strength": "firm",
-          "summary": "Maya Chen will check with her solutions team on NetSuite integration and get back to Tom Alvarez.",
-          "type": "commitment",
-        },
-        {
-          "action": "Send security questionnaire",
-          "beneficiary": "tom-alvarez",
-          "condition": null,
-          "due": "2026-11-19",
-          "evidence": [
-            {
-              "quote": "I'll send over our security questionnaire by Thursday.",
-              "segment": 30,
-              "timestamp": 355.6,
-            },
-          ],
-          "id": "sig_a97a2b1a2519",
-          "owner": "maya-chen",
-          "pairedQuestion": null,
-          "strength": "firm",
-          "summary": "Maya Chen will send the security questionnaire to Tom Alvarez by Thursday.",
-          "type": "commitment",
-        },
-      ],
-      "title": "Your follow-ups",
-    },
     {
       "emphasis": null,
       "id": "deal-blockers",
@@ -1277,27 +1272,74 @@ exports[`mtg_sales_ledgerline as maya-chen > view JSON (transcript checked separ
     },
     {
       "emphasis": null,
-      "id": "customer-commitments",
+      "id": "your-follow-ups",
       "items": [
         {
-          "action": "Run annual pricing past CFO",
-          "beneficiary": "maya-chen",
-          "condition": "CFO approval",
+          "action": "Confirm NetSuite integration with solutions team",
+          "beneficiary": "tom-alvarez",
+          "condition": null,
           "due": null,
           "evidence": [
             {
-              "quote": "I'd have to run that by our CFO before I can say yes",
-              "segment": 18,
-              "timestamp": 250.1,
+              "quote": "let me confirm with our solutions team and get back to you",
+              "segment": 22,
+              "timestamp": 285.2,
             },
           ],
-          "id": "sig_cd9672d2d4c5",
-          "owner": "tom-alvarez",
-          "pairedQuestion": null,
-          "strength": "tentative",
-          "summary": "Tom Alvarez would take the annual plan pricing to his CFO before answering Maya Chen.",
+          "id": "sig_92b58a4d3052",
+          "owner": "maya-chen",
+          "pairedQuestion": {
+            "answerEvidence": [
+              {
+                "quote": "let me confirm with our solutions team and get back to you",
+                "segment": 22,
+                "timestamp": 285.2,
+              },
+            ],
+            "askedBy": "tom-alvarez",
+            "directedTo": "maya-chen",
+            "evidence": [
+              {
+                "quote": "Does it integrate with NetSuite?",
+                "segment": 21,
+                "timestamp": 279.8,
+              },
+            ],
+            "id": "sig_a0f660e263ed",
+            "status": "deferred",
+            "summary": "Tom Alvarez asked whether the product integrates with NetSuite.",
+            "type": "question",
+          },
+          "strength": "firm",
+          "summary": "Maya Chen will check with her solutions team on NetSuite integration and get back to Tom Alvarez.",
           "type": "commitment",
         },
+        {
+          "action": "Send security questionnaire",
+          "beneficiary": "tom-alvarez",
+          "condition": null,
+          "due": "2026-11-19",
+          "evidence": [
+            {
+              "quote": "I'll send over our security questionnaire by Thursday.",
+              "segment": 30,
+              "timestamp": 355.6,
+            },
+          ],
+          "id": "sig_a97a2b1a2519",
+          "owner": "maya-chen",
+          "pairedQuestion": null,
+          "strength": "firm",
+          "summary": "Maya Chen will send the security questionnaire to Tom Alvarez by Thursday.",
+          "type": "commitment",
+        },
+      ],
+      "title": "Your follow-ups",
+    },
+    {
+      "emphasis": null,
+      "id": "customer-commitments",
+      "items": [
         {
           "action": "Send final seat count",
           "beneficiary": "maya-chen",
@@ -1496,7 +1538,7 @@ exports[`mtg_sales_ledgerline as tom-alvarez > view JSON (transcript checked sep
             },
           ],
           "id": "sig_de8d07ecf5b5",
-          "status": "made",
+          "status": "Agreed",
           "summary": "Maya Chen and Tom Alvarez agreed to a pilot with the finance team, twelve seats, starting in January.",
           "type": "decision",
         },
@@ -1631,6 +1673,13 @@ exports[`mtg_sales_ledgerline as tom-alvarez > view JSON (transcript checked sep
             },
           ],
           "id": "sig_209e1ec0f09b",
+          "resolutionEvidence": [
+            {
+              "quote": "If you commit to an annual plan, I can bring that down to fifteen.",
+              "segment": 17,
+              "timestamp": 241.8,
+            },
+          ],
           "status": "Still open",
           "type": "concern",
         },

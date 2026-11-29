@@ -38,9 +38,9 @@ export function compileTimeLeakChecks(
     due: c.due,
     evidence,
   };
-  const decision: ExternalDecisionItem = { type: "decision", id: d.id, summary: d.summary, status: d.status, evidence };
+  const decision: ExternalDecisionItem = { type: "decision", id: d.id, summary: d.summary, status: "Agreed", evidence };
   const question: ExternalQuestionItem = { type: "question", id: q.id, status: "Still open", evidence, answerEvidence: [] };
-  const concern: ExternalConcernItem = { type: "concern", id: k.id, status: "Answered", evidence };
+  const concern: ExternalConcernItem = { type: "concern", id: k.id, status: "Answered", evidence, resolutionEvidence: [] };
 
   // @ts-expect-error -- strength is internal-only
   const withStrength: ExternalCommitmentItem = { ...commitment, strength: c.strength };
@@ -56,6 +56,8 @@ export function compileTimeLeakChecks(
   const signalAsExternal: ExternalItem = c;
   // @ts-expect-error -- a decision's condition is internal-only
   const decisionCondition: ExternalDecisionItem = { ...decision, condition: d.condition };
+  // @ts-expect-error -- the raw decision status ("conditional") never reaches an external viewer
+  const rawDecisionStatus: ExternalDecisionItem = { ...decision, status: d.status };
   // @ts-expect-error -- who decided is internal-only
   const decisionBy: ExternalDecisionItem = { ...decision, decidedBy: d.decidedBy };
   // @ts-expect-error -- an external question has no summary
@@ -81,6 +83,7 @@ export function compileTimeLeakChecks(
     internalAsExternal,
     signalAsExternal,
     decisionCondition,
+    rawDecisionStatus,
     decisionBy,
     questionSummary,
     concernTopic,

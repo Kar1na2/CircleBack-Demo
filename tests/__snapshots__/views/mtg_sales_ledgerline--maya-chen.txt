@@ -1,15 +1,14 @@
 ■ Ledgerline pilot — Harbor & Pine · Tue, Nov 17, 2026 10:00 PT
   Viewing as Maya Chen · Salesperson · Internal
-  Your follow-ups
-    04:45  commitment  You: Confirm NetSuite integration with solutions team · firm · for Tom · ← Tom asked: "Does it integrate with NetSuite?" 04:39 (deferred)
-    05:55  commitment  You: Send security questionnaire · due Thu, Nov 19 · firm · for Tom
   Deal blockers
     03:55  concern     [price] Tom Alvarez said the per-seat price is above this year's budget. · partially addressed · reply 04:01
     04:10  commitment  Tom: Run annual pricing past CFO · tentative · condition: CFO approval · for You
     04:39  question    Tom → You: Tom Alvarez asked whether the product integrates with NetSuite. · deferred · reply 04:45
     05:36  concern     [competition] Tom Alvarez said his company is also talking to Brightspend. · open
+  Your follow-ups
+    04:45  commitment  You: Confirm NetSuite integration with solutions team · firm · for Tom · ← Tom asked: "Does it integrate with NetSuite?" 04:39 (deferred)
+    05:55  commitment  You: Send security questionnaire · due Thu, Nov 19 · firm · for Tom
   What Tom committed to
-    04:10  commitment  Tom: Run annual pricing past CFO · tentative · condition: CFO approval · for You
     06:12  commitment  Tom: Send final seat count · due Fri, Nov 20 · firm · for You
   Decisions
     06:38  decision    Maya Chen and Tom Alvarez agreed to a pilot with the finance team, twelve seats, starting in January. · made · by You, Tom

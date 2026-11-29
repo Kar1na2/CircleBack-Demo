@@ -122,31 +122,67 @@ Core ideas the demo must make obvious:
                                  ## Perspectives (deterministic projections, never an LLM call per viewer)
                                  `GET /api/meetings/:id/views/:attendeeId` returns only what that viewer may see. The client never
                                  receives data it then hides. External item DTOs are separate TypeScript types that have no
-                                 internal-only fields at all.
+                                 internal-only fields at all (each internal-only key is typed `?: never`, so a leak doesn't compile), and
+                                 external views are parsed with strict schemas before they're sent.
 
                                  | type | internal viewer | external viewer |
                                  |---|---|---|
-                                 | decision | all fields | summary, status, evidence |
-                                 | commitment | all fields | owner, beneficiary, `action`, due, evidence (no summary, strength, condition) |
+                                 | decision | all fields | summary, status as "Agreed" (made) / "Pending" (conditional), evidence. Never the condition |
+                                 | commitment | all fields, plus its paired question as context (see Pairing) | owner, beneficiary, `action`, due, evidence (no summary, strength, condition or question context) |
                                  | question | all fields | only if askedBy/directedTo is the viewer: their quote, "Answered"/"Still open", answerEvidence |
-                                 | concern | all fields | only if raisedBy is the viewer **and** topic ≠ competition: their quote + "Answered"/"Still open" |
+                                 | concern | all fields | only if raisedBy is the viewer **and** topic ≠ competition: their quote, "Answered"/"Still open", resolutionEvidence (the reply quote) |
                                  | coverage | interviewer only | never |
 
+                                 External status: question answered → "Answered", deferred/unanswered → "Still open"; concern resolved →
+                                 "Answered", partially_addressed/open → "Still open".
+
+                                 **Pairing.** "Let me check and get back to you" produces both a deferred question and a commitment by the
+                                 person it was asked of (NetSuite/Maya, visa/Sam, designer/Marcus). They stay two stored signals; only the
+                                 projection pairs them. A question pairs with a commitment when the commitment's owner = the question's
+                                 directedTo and their main evidence segments are within ±2 (one-to-one, closest first, regardless of the
+                                 question's status, so Priya's rollback-doc commitment pairs with Marcus's unanswered rollback question). In
+                                 internal views a paired commitment carries its question as context ("Tom asked: …") wherever the commitment
+                                 appears; when both are in the same section the question isn't listed separately.
+
+                                 **One appearance per view.** A signal is listed at most once per view, in the first section (config order)
+                                 that claims it. A question attached as context to its paired commitment is not an appearance. The
+                                 proposed-actions section (Proposed CRM updates) is exempt: it neither claims nor skips signals.
+
                                  Sections per role (config in `lib/perspectives/sections.ts`, not ad-hoc branches). Items are sorted by first
-                                 evidence timestamp. Empty sections render a muted "Nothing here".
-                                 - **salesperson**: Your follow-ups (own commitments + questions to you that are deferred/unanswered) ·
-                                   Deal blockers (unresolved concerns, external commitments that aren't firm with their condition, external
-                                     questions not answered) · What {customer} committed to · Decisions · Proposed CRM updates
-                                     - **customer**: What we agreed (decisions) · What {vendor} owes you (internal-owned commitments) ·
-                                       What you said you'd do · Your questions · Points you raised
-                                       - **presenter**: What it takes to get approval (conditional decisions → their conditions) · Concerns to address
-                                         (others' unresolved concerns) · Your follow-ups · Waiting on others (commitments where you're the beneficiary) · Decided
-                                         - **executive**: Your decisions (decidedBy includes you, with status) · What you asked for (your questions and
-                                           conditions, with status) · Owed to you or the team · Your follow-ups · Open concerns
-                                           - **interviewer**: banner "Evidence only — no scores, ratings, recommendations, or emotion inference." ·
-                                             Rubric coverage (every rubric key: quotes, or "Not discussed — probe in next round") · Candidate's questions ·
-                                               Points the candidate raised · Your follow-ups · Candidate will send
-                                               - **candidate**: Next steps (internal-owned commitments) · Your questions · What you said you'd send · Points you raised
+                                 evidence timestamp; Rubric coverage stays in rubric order (a checklist). Empty sections render a muted
+                                 "Nothing here". "Your follow-ups" means the same for every role: own commitments + questions to you that
+                                 are deferred/unanswered. "External" means the attendee's side (email domain).
+                                 - **salesperson**: Deal blockers (unresolved concerns, external commitments that aren't firm with their
+                                   condition, external questions not answered) · Your follow-ups · What {customer} committed to
+                                   (external-owned commitments) · Decisions · Proposed CRM updates (next step = earliest-due own commitment,
+                                   undated last; blockers = the Deal-blocker clauses; one task per own commitment and per deferred question to
+                                   you, a pair being one task)
+                                 - **customer**: What we agreed (decisions) · What {vendor} owes you (internal-owned commitments) ·
+                                   What you said you'd do · Your questions (asked by or of you) · Points you raised
+                                 - **presenter**: What it takes to get approval (all conditional decisions → their conditions) · Concerns to
+                                   address (others' unresolved concerns) · Your follow-ups · Waiting on others (others' commitments where
+                                   you're the beneficiary) · Decided (made decisions)
+                                 - **executive**: Your decisions (decidedBy includes you, with status) · What you asked for (your questions,
+                                   and your conditional decisions shown by their condition) · Owed to you or the team (others' commitments to
+                                   you, to another internal attendee, or to nobody in particular) · Your follow-ups · Open concerns (all unresolved)
+                                 - **interviewer**: banner "Evidence only — no scores, ratings, recommendations, or emotion inference." (a
+                                   separate `banner` field, not a section) · Rubric coverage (every rubric key: quotes, or "Not discussed —
+                                   probe in next round") · Candidate's questions · Points the candidate raised · Your follow-ups · Candidate will send
+                                 - **candidate**: Next steps (internal-owned commitments) · Your questions (asked by or of you) · What you said
+                                   you'd send · Points you raised
+
+                                 {vendor} = the internal domain's first label, capitalized ("Ledgerline"); {customer} = the external attendees'
+                                 first names ("Tom"). A viewer whose role doesn't match their side (an internal "customer") gets 422, never a
+                                 guessed view.
+
+                                 API shapes:
+                                 - `GET /api/meetings` → `{ meetings: [{ id, name, kind, createdAt, durationSec, attendees: [{ id, name, role, side }] }] }`
+                                 - `GET /api/meetings/:id/views/:attendeeId` → `{ meeting, viewer, banner?, sections, transcript }`. An external
+                                   view's `meeting` has no `kind` and its attendees are `{ id, name }` only. Evidence refs are `{ segment, quote, timestamp }`.
+                                 - `GET /api/meetings/:id/compare` (director-only; `audience: "director-only"`) → `{ left, right,
+                                   withheldFromExternal: [{ type, topic? }], deliveries }`. Pairs: salesperson|customer, presenter|executive
+                                   (the first in payload order, Dana), interviewer|candidate. Withheld = signals the external viewer's projection
+                                   drops entirely (hidden fields of visible items aren't counted); `topic` only for concerns.
 
                                                ## Proposed actions (deterministic proposals, human approves; destinations are mocks)
                                                - salesperson: CRM (mock) update. Next step = earliest-due own commitment; blockers list; one task per own

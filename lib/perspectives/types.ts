@@ -108,8 +108,8 @@ export const internalCommitmentItemSchema = z
     strength: commitmentStrengthSchema,
     condition: z.string().nullable(),
     /**
-     * The question this commitment answers ("let me check and get back to you"), when both landed in the
-     * same section. The pair then renders as this one item. Null otherwise.
+     * The question this commitment answers ("let me check and get back to you"), attached as context wherever
+     * the commitment appears. It doesn't count as an appearance of the question. Null when unpaired.
      */
     pairedQuestion: internalQuestionItemSchema.nullable(),
   })
@@ -212,13 +212,18 @@ export const EXTERNAL_STATUSES = ["Answered", "Still open"] as const;
 export const externalStatusSchema = z.enum(EXTERNAL_STATUSES);
 export type ExternalStatus = z.infer<typeof externalStatusSchema>;
 
-/** decision → summary, status, evidence */
+/** How an external viewer sees a decision's status: made → Agreed, conditional → Pending (never the condition). */
+export const EXTERNAL_DECISION_STATUSES = ["Agreed", "Pending"] as const;
+export const externalDecisionStatusSchema = z.enum(EXTERNAL_DECISION_STATUSES);
+export type ExternalDecisionStatus = z.infer<typeof externalDecisionStatusSchema>;
+
+/** decision → summary, Agreed/Pending, evidence */
 export const externalDecisionItemSchema = z
   .object({
     type: z.literal("decision"),
     id: signalIdSchema,
     summary: z.string().min(1),
-    status: decisionStatusSchema,
+    status: externalDecisionStatusSchema,
     evidence: mainEvidence,
   })
   .strict();
@@ -247,13 +252,14 @@ export const externalQuestionItemSchema = z
   })
   .strict();
 
-/** concern (raised by the viewer, not about competition) → their quote + Answered/Still open */
+/** concern (raised by the viewer, not about competition) → their quote, Answered/Still open, the reply quote */
 export const externalConcernItemSchema = z
   .object({
     type: z.literal("concern"),
     id: signalIdSchema,
     status: externalStatusSchema,
     evidence: mainEvidence,
+    resolutionEvidence: evidenceList,
   })
   .strict();
 
@@ -279,7 +285,6 @@ export const INTERNAL_ONLY_FIELDS = [
   "askedBy",
   "directedTo",
   "raisedBy",
-  "resolutionEvidence",
   "pairedQuestion",
 ] as const;
 export type InternalOnlyField = (typeof INTERNAL_ONLY_FIELDS)[number];

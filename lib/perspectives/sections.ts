@@ -48,6 +48,9 @@ import { projectExternal, projectInternal } from "./visibility";
 /**
  * Role → ordered sections (CLAUDE.md "Sections per role"). Membership lives in `membership.ts`; this file
  * only lists which clause each section uses, so there are no per-role branches anywhere else.
+ *
+ * One appearance per view: a signal is listed only in the first section (config order) that claims it. A
+ * question attached to its paired commitment as context is not an appearance. The CRM proposal is exempt.
  */
 
 type Title = string | ((ctx: SectionContext) => string);
@@ -72,8 +75,8 @@ const followUps: SignalSectionConfig = { id: "your-follow-ups", title: "Your fol
 
 export const INTERNAL_SECTIONS: Readonly<Record<InternalRole, readonly InternalSectionConfig[]>> = {
   salesperson: [
-    followUps,
     { id: "deal-blockers", title: "Deal blockers", members: dealBlocker },
+    followUps,
     {
       id: "customer-commitments",
       title: ({ meeting }) => `What ${externalNames(meeting)} committed to`,
@@ -150,26 +153,32 @@ function titleOf(title: Title, ctx: SectionContext): string {
 }
 
 /**
- * When a section holds both halves of a question ↔ commitment pair, they become one item: the commitment
- * with the question attached. Halves in different sections are left alone, so each shows in its own section.
+ * Pairing in internal views: every commitment that has a paired question carries it as context, wherever
+ * the commitment appears. If the question is also in the same section, it isn't listed separately (the pair
+ * renders as one item). Returns the items and the ids of the questions absorbed that way.
  */
-export function mergePairs(items: readonly InternalSignalItem[], pairs: ReadonlyMap<string, string>): InternalSignalItem[] {
+export function attachPairs(
+  items: readonly InternalSignalItem[],
+  pairs: ReadonlyMap<string, string>,
+  meeting: MeetingData,
+  viewer: InternalViewer,
+): { items: InternalSignalItem[]; absorbed: Set<string> } {
   const questionFor = new Map<string, string>(); // commitment id → question id
   for (const [q, c] of pairs) questionFor.set(c, q);
 
-  const ids = new Set(items.map((i) => i.id));
+  const inSection = new Set(items.map((i) => i.id));
   const absorbed = new Set<string>();
-  const merged = items.map((item): InternalSignalItem => {
+  const withContext = items.map((item): InternalSignalItem => {
     if (item.type !== "commitment") return item;
     const qid = questionFor.get(item.id);
-    if (!qid || !ids.has(qid)) return item;
-    const question = items.find((i) => i.id === qid);
-    if (!question || question.type !== "question") return item;
-    absorbed.add(qid);
-    const withQuestion: InternalCommitmentItem = { ...item, pairedQuestion: question };
-    return withQuestion;
+    const signal = qid ? meeting.signals.find((s) => s.id === qid) : undefined;
+    const question = signal ? projectInternal(signal, viewer, meeting) : null;
+    if (!qid || question?.type !== "question") return item;
+    if (inSection.has(qid)) absorbed.add(qid);
+    const paired: InternalCommitmentItem = { ...item, pairedQuestion: question };
+    return paired;
   });
-  return merged.filter((i) => !absorbed.has(i.id));
+  return { items: withContext.filter((i) => !absorbed.has(i.id)), absorbed };
 }
 
 function rubricRows(meeting: MeetingData, viewer: InternalViewer): RubricRowItem[] {
@@ -189,40 +198,49 @@ function rubricRows(meeting: MeetingData, viewer: InternalViewer): RubricRowItem
   });
 }
 
-function members(meeting: MeetingData, member: Member, ctx: SectionContext): Signal[] {
-  return meeting.signals.filter((s) => member(s, ctx));
+/** The section's members that no earlier section in this view has claimed. */
+function unclaimed(meeting: MeetingData, member: Member, ctx: SectionContext, claimed: ReadonlySet<string>): Signal[] {
+  return meeting.signals.filter((s) => !claimed.has(s.id) && member(s, ctx));
 }
 
 export function buildInternalSections(meeting: MeetingData, viewer: InternalViewer): InternalSection[] {
   if (!isInternalRoleKey(viewer.role)) throw new Error(`no internal sections for role ${viewer.role}`);
   const ctx: SectionContext = { meeting, viewer };
   const pairs = pairQuestionsWithCommitments(meeting.signals);
+  const claimed = new Set<string>();
 
   return INTERNAL_SECTIONS[viewer.role].map((cfg): InternalSection => {
     const title = titleOf(cfg.title, ctx);
     if ("build" in cfg) {
       if (cfg.build === "rubric_coverage") {
         // A checklist: kept in rubric order, including keys that never came up.
-        return { id: cfg.id, title, emphasis: null, items: rubricRows(meeting, viewer) };
+        const rows = rubricRows(meeting, viewer);
+        for (const row of rows) for (const c of row.coverage) claimed.add(c.id);
+        return { id: cfg.id, title, emphasis: null, items: rows };
       }
+      // Proposed actions are exempt from the one-appearance rule: they neither claim nor skip signals.
       const crm = proposeCrmUpdate(meeting, viewer);
       return { id: cfg.id, title, emphasis: null, items: crm ? [crm] : [] };
     }
-    const projected = members(meeting, cfg.members, ctx)
+    const projected = unclaimed(meeting, cfg.members, ctx, claimed)
       .map((s) => projectInternal(s, viewer, meeting))
       .filter((i): i is InternalSignalItem => i !== null);
-    return { id: cfg.id, title, emphasis: cfg.emphasis ?? null, items: mergePairs(projected, pairs).sort(byFirstEvidence) };
+    const { items } = attachPairs(projected, pairs, meeting, viewer);
+    for (const i of items) claimed.add(i.id); // absorbed questions are context, not appearances
+    return { id: cfg.id, title, emphasis: cfg.emphasis ?? null, items: items.sort(byFirstEvidence) };
   });
 }
 
 export function buildExternalSections(meeting: MeetingData, viewer: ExternalViewer): ExternalSection[] {
   if (!isExternalRoleKey(viewer.role)) throw new Error(`no external sections for role ${viewer.role}`);
   const ctx: SectionContext = { meeting, viewer };
+  const claimed = new Set<string>();
   return EXTERNAL_SECTIONS[viewer.role].map((cfg): ExternalSection => {
-    const items = members(meeting, cfg.members, ctx)
+    const items = unclaimed(meeting, cfg.members, ctx, claimed)
       .map((s) => projectExternal(s, viewer, meeting))
       .filter((i): i is ExternalItem => i !== null)
       .sort(byFirstEvidence);
+    for (const i of items) claimed.add(i.id);
     return { id: cfg.id, title: titleOf(cfg.title, ctx), items };
   });
 }

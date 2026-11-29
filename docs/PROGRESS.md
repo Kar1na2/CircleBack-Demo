@@ -355,3 +355,28 @@ pnpm typecheck       # also enforces the @ts-expect-error leak checks
 - UI: fetch with SWR and parse with `perspectiveViewSchema` / `compareViewSchema`. Narrow with `isExternalView`.
   `pairedQuestion` renders as "{Asker} asked: {quote}". A rubric row with empty `coverage` shows its `note`.
 - `ExternalView` is the type the email-draft LLM input must take.
+
+## Prompt 3 fixes (2026-11-29)
+
+### Projection fixes (commit "Perspectives: one appearance per view, …")
+- **One appearance per view** (`buildInternalSections` / `buildExternalSections`): a `claimed` set walks the sections in
+  config order, and a signal is listed only in the first section that claims it. A question absorbed into its
+  paired commitment as context is not claimed. Proposed CRM updates is exempt.
+- **Salesperson order** is now Deal blockers · Your follow-ups · What {customer} committed to · Decisions · Proposed
+  CRM updates. As a result, Tom's CFO step and the NetSuite question show only in Deal blockers, and "What Tom
+  committed to" holds only the seat count.
+- **Pair context wherever the commitment appears** (internal views, `attachPairs`). Example: Priya's "Waiting on
+  others" shows Marcus's item with her designer question. External commitments still carry no question context:
+  the field table doesn't list it, and the viewer already sees that question in "Your questions".
+- **External concerns** now carry `resolutionEvidence` (the reply quote). It was removed from `INTERNAL_ONLY_FIELDS`.
+- **External decisions** show `status` "Agreed" (made) or "Pending" (conditional), and never the condition. "conditional"
+  stays in the leak word list.
+- **CLAUDE.md**: the Perspectives section was rewritten to match (field table, pairing, one appearance per view, every
+  section reading from the Prompt 3 deviations that you kept, names, API shapes).
+- **Consequence to know**: Dana's "What you asked for" is now empty. Her conditional Q1-headcount decision is claimed first
+  by "Your decisions", which shows the condition too.
+- **Tests**: `tests/perspectives-appearance.test.ts` (18): no duplicate ids per view, first claim wins, CRM exempt, Priya's
+  Marcus item carries the designer question, Dana's owed items carry both questions, Tom's price concern shows Maya's reply,
+  Riley's shows Sam's, Tom's decision says Agreed. Three assertions in the subagent's `perspectives-leak.test.ts` were
+  updated to the revised field table (concern whitelist + `resolutionEvidence`, decision status mapping, internal-only
+  key list). Nothing else in its tests changed, and all its pairing and guard tests passed unchanged.

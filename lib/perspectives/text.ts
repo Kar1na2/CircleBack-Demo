@@ -133,7 +133,10 @@ function externalLine(item: ExternalItem, who: (id: string | null) => string): s
       const reply = a ? ` · reply ${mmss(a.timestamp)} "${a.quote}"` : "";
       return `    ${at(item.evidence)}  question    "${item.evidence[0].quote}" · ${item.status}${reply}`;
     }
-    case "concern":
-      return `    ${at(item.evidence)}  concern     "${item.evidence[0].quote}" · ${item.status}`;
+    case "concern": {
+      const r = item.resolutionEvidence[0];
+      const reply = r ? ` · reply ${mmss(r.timestamp)} "${r.quote}"` : "";
+      return `    ${at(item.evidence)}  concern     "${item.evidence[0].quote}" · ${item.status}${reply}`;
+    }
   }
 }
