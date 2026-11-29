@@ -117,7 +117,9 @@ because of it. It is one meeting, so it is a sanity check, not a measurement. Tw
    variance runs, and the committed run). The spec doesn't say what a postponement with nobody promising to find out
    is, so this is partly an open spec question.
 
-Earlier prompt versions on the held-out meeting, one run each: v7 6/6, v8 5/6, v9 4/6, v10 5/6.
+Earlier prompt versions on the held-out meeting, one run each: v7 6/6, v8 5/6, v9 4/6, v10 5/6. These are single runs, so
+they are noisy, but the drift from 6/6 at v7 to 4/6 at v11 is consistent with tuning toward the demo meetings, plus
+the deferred-vs-unanswered gap in the spec.
 
 **Other checks.**
 - The external-view leak, guard and pairing tests (`tests/perspectives-leak|guards|pairing.test.ts`) were written

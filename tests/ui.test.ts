@@ -4,6 +4,7 @@ import { compareKey, meetingsKey, viewKey } from "@/lib/ui/api";
 import { groupWithheld, webhookSummary } from "@/lib/ui/director";
 import { formatDate, formatDuration, formatMeetingDate, mmss } from "@/lib/ui/format";
 import { quoteSpan } from "@/lib/ui/highlight";
+import { splitSections } from "@/lib/ui/sections";
 import { fixtureCompare, fixtureView, MEETING_IDS, VIEWERS } from "./helpers";
 
 /** Pure UI helpers (Prompt 4). No DOM, no network. */
@@ -117,5 +118,20 @@ describe("SWR keys", () => {
     expect(meetingsKey).toBe("/api/meetings");
     expect(viewKey("mtg_sales_ledgerline", "tom-alvarez")).toBe("/api/meetings/mtg_sales_ledgerline/views/tom-alvarez");
     expect(compareKey(MEETING_IDS[0])).toBe(`/api/meetings/${MEETING_IDS[0]}/compare`);
+  });
+});
+
+type Titled = { title: string; items: readonly unknown[] };
+
+describe("empty sections", () => {
+  it("are left out of the cards and named on one line instead (Marcus: Your decisions)", () => {
+    const marcus = splitSections<Titled>(fixtureView("mtg_review_copperleaf", "marcus-webb").sections);
+    expect(marcus.emptyTitles).toEqual(["Your decisions"]);
+    expect(marcus.filled.every((s) => s.items.length > 0)).toBe(true);
+  });
+
+  it("no other fixture view has an empty section", () => {
+    const others = VIEWERS.filter(([, a]) => a !== "marcus-webb").flatMap(([m, a]) => splitSections<Titled>(fixtureView(m, a).sections).emptyTitles);
+    expect(others).toEqual([]);
   });
 });

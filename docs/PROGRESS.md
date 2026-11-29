@@ -704,3 +704,19 @@ refresh error appeared. Any page error or console error fails the run.
 4/6 (exit 0) · `pnpm screenshots`: 24 screenshots, all reviewed. Checks: instant navigation 10/10, the approve flow,
 and the header link on every internal view and compare pane (N matches the panel's cards, and the panel scrolls into
 view). Live calls this round: 4 drafts + 12 variance.
+
+## Last polish before recording (2026-11-29)
+
+1. **Empty sections** get no card. `splitSections` (`lib/ui/sections.ts`) keeps only filled sections as cards, and
+   `EmptySections` names the rest on one muted line at the very bottom of the pane, below the proposals panel
+   ("Nothing here: Your decisions"). Only Marcus has one, so his compare pane now opens on "What you asked for".
+   `pnpm screenshots` fails if any view or compare pane renders an empty section card. CLAUDE.md updated.
+2. **`draft-v4`** (2 live calls: 1558/190 and 1442/159 tokens; both passed every guard on the first try). The facts list
+   the recipient's own commitments as "{recipient} mentioned: …", and the prompt asks for "you mentioned you'd …",
+   never "You will …". The meeting date in the facts has no year. Tests: no "you will", "you mentioned" present, no
+   4-digit year, plus the earlier direction, relative-time and unsupported-claims checks.
+3. **README Evaluation**: one sentence under the held-out history (single runs, so noisy; the 6/6 → 4/6 drift is
+   consistent with tuning toward the demo meetings, plus the deferred-vs-unanswered spec gap).
+
+Results: typecheck, lint, build clean · `pnpm test` 365/365 · `pnpm eval` 25/25 · `pnpm screenshots` 24 screenshots, all
+checks pass, changed screens reviewed (Marcus's compare pane and /as view, the v4 email card).

@@ -2,15 +2,16 @@
 
 import type { ReactNode } from "react";
 import { isExternalView, type InternalSection, type PerspectiveView } from "@/lib/perspectives/types";
+import { splitSections } from "@/lib/ui/sections";
 import type { People } from "./people";
 import { SignalItem } from "./SignalItem";
 
-/** The viewer's sections in config order (server-built). Empty sections say "Nothing here". */
+/** The viewer's non-empty sections in config order (server-built). Empty ones go to `EmptySections`. */
 export function SectionList({ view, people }: { view: PerspectiveView; people: People }) {
   if (isExternalView(view)) {
     return (
       <div className="space-y-3">
-        {view.sections.map((s) => (
+        {splitSections(view.sections).filled.map((s) => (
           <SectionCard key={s.id} id={s.id} title={s.title} badge={String(s.items.length)} empty={s.items.length === 0}>
             {s.items.map((item) => (
               <SignalItem key={item.id} side="external" item={item} people={people} />
@@ -22,7 +23,7 @@ export function SectionList({ view, people }: { view: PerspectiveView; people: P
   }
   return (
     <div className="space-y-3">
-      {view.sections.map((s) => (
+      {splitSections(view.sections).filled.map((s) => (
         <SectionCard key={s.id} id={s.id} title={s.title} badge={internalBadge(s)} empty={s.items.length === 0}>
           {s.items.map((item) => (
             <SignalItem
@@ -36,6 +37,17 @@ export function SectionList({ view, people }: { view: PerspectiveView; people: P
         </SectionCard>
       ))}
     </div>
+  );
+}
+
+/** One muted line at the bottom of the pane: "Nothing here: Your decisions". Renders nothing when no section is empty. */
+export function EmptySections({ view }: { view: PerspectiveView }) {
+  const { emptyTitles } = splitSections<{ title: string; items: readonly unknown[] }>(view.sections);
+  if (emptyTitles.length === 0) return null;
+  return (
+    <p data-empty-sections="" className="px-1 pt-1 text-[12.5px] text-slate-400">
+      Nothing here: {emptyTitles.join(" · ")}
+    </p>
   );
 }
 

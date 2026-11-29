@@ -2,15 +2,15 @@
   "meetingId": "mtg_sales_ledgerline",
   "recipientId": "tom-alvarez",
   "senderId": "maya-chen",
-  "inputHash": "f0233f54f7b6813da166d6eea2036dbb28917396f56cac5111f14fcdcc347e59",
-  "promptVersion": "draft-v3",
+  "inputHash": "f04b65a66de1b3fad780600bce3706d8f6075500961347e2776f3da8d0a77653",
+  "promptVersion": "draft-v4",
   "model": "claude-sonnet-5-5",
   "servedModel": "claude-sonnet-5-5",
-  "subject": "Ledgerline pilot next steps",
-  "body": "Hi Tom,\n\nThank you for meeting on Tuesday, November 17, 2026. We agreed on a January pilot with the finance team at twelve seats. I will send the security questionnaire by Thursday, November 19. I will also confirm the NetSuite integration with our solutions team, so that question is still open. SAML SSO with Okta is included on every plan. If you commit to an annual plan, I can bring the price down to fifteen dollars a seat. You will run annual plan pricing by your CFO and send me the final seat count by Friday, November 20.\n\nMaya",
+  "subject": "Ledgerline pilot follow-up",
+  "body": "Hi Tom,\n\nThanks for meeting on Tuesday, November 17. We agreed on a January pilot with the finance team at twelve seats.\n\nI will confirm the NetSuite integration with our solutions team, and I will send the security questionnaire by Thursday, November 19. The NetSuite question is still open until then.\n\nYou mentioned you'd run annual plan pricing by your CFO and send the final seat count by Friday, November 20.\n\nBest,\nMaya",
   "usage": {
-    "inputTokens": 1458,
-    "outputTokens": 215
+    "inputTokens": 1558,
+    "outputTokens": 190
   },
-  "createdAt": "2026-11-29T13:11:58.620Z"
+  "createdAt": "2026-11-29T13:32:26.409Z"
 }

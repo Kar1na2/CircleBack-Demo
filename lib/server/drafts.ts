@@ -63,12 +63,12 @@ const llmDraftSchema = z.object({ subject: z.string(), body: z.string() });
 // ── The facts the model sees ────────────────────────────────────────────────────────────────────
 
 const LONG_DATE = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", weekday: "long", month: "long", day: "numeric" });
+/** No year: drafts name the meeting "Tuesday, November 17". */
 const MEETING_DATE = new Intl.DateTimeFormat("en-US", {
   timeZone: "America/Los_Angeles",
   weekday: "long",
   month: "long",
   day: "numeric",
-  year: "numeric",
 });
 
 /** Renders the recipient's view as facts. Throws if the sender isn't an attendee of that meeting. */
@@ -89,7 +89,9 @@ export function draftFactsFor(view: ExternalView, senderId: string): DraftFacts 
       case "commitment": {
         const due = item.due ? `, by ${LONG_DATE.format(new Date(`${item.due}T00:00:00Z`))}` : "";
         const forWhom = item.beneficiary ? ` (for ${who(item.beneficiary)})` : "";
-        return `${who(item.owner)} will: ${item.action}${due}${forWhom}`;
+        // The recipient's own commitments are things they mentioned, not orders: "you mentioned you'd …".
+        const verb = item.owner === view.viewer.id ? "mentioned" : "will";
+        return `${who(item.owner)} ${verb}: ${item.action}${due}${forWhom}`;
       }
       case "question":
       case "concern": {

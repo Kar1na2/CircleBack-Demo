@@ -61,9 +61,16 @@ describe.each(files)("committed draft %s", (file) => {
     expect(draftProblems(record, draftFacts)).toEqual([]);
   });
 
-  it("names the meeting by weekday or date, never 'today' or 'yesterday'", () => {
+  it("names the meeting by weekday or date, never 'today' or 'yesterday', and without a year", () => {
     expect(findRelativeTimeWords(text)).toEqual([]);
     expect(text).toMatch(/\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|November \d+)\b/);
+    expect(text).not.toMatch(/\b20\d\d\b/);
+  });
+
+  it("writes the recipient's own commitments as things they mentioned, never 'You will …'", () => {
+    expect(text).not.toMatch(/\byou will\b/i);
+    expect(facts).toMatch(/ mentioned: /);
+    expect(text).toMatch(/\byou mentioned\b/i);
   });
 
   it("the model's input itself holds none of the leak-list words", () => {
@@ -75,6 +82,8 @@ describe("draft input", () => {
   it("renders only the recipient's sections, never the transcript (Tom's facts omit what only the transcript says)", () => {
     const facts = renderDraftFacts(draftFactsFor(externalView("mtg_sales_ledgerline", "tom-alvarez"), "maya-chen"));
     expect(facts).toContain("Maya Chen will: Send security questionnaire, by Thursday, November 19 (for Tom Alvarez)");
+    expect(facts).toContain("Tom Alvarez mentioned: Send final seat count, by Friday, November 20 (for Maya Chen)");
+    expect(facts).toContain("Meeting: Ledgerline pilot — Harbor & Pine, Tuesday, November 17\n");
     expect(facts).not.toContain("volume pricing"); // the distractor line
     expect(facts).not.toContain("Brightspend"); // said in the meeting, but withheld from Tom's view
     expect(facts).not.toContain("eighteen dollars a seat per month"); // walkthrough line, not an item

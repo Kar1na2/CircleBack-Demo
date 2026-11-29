@@ -53,7 +53,11 @@ async function main() {
         await jumpToActions(page, "main", '[data-pane="sections"]');
         await shoot(page, `as--${m.id}--${a.id}--actions.png`);
         count++;
-      } else if ((await page.locator('[data-section="proposed-actions"]').count()) > 0) {
+      }
+      // Empty sections are one muted line at the bottom, never an empty card.
+      const emptyCards = await page.locator('[data-pane="sections"] section[data-section]', { hasText: "Nothing here" }).count();
+      if (emptyCards > 0) throw new Error(`${a.id}: ${emptyCards} empty section card(s) rendered`);
+      if (a.side !== "internal" && (await page.locator('[data-section="proposed-actions"]').count()) > 0) {
         throw new Error(`${a.id} is external but sees proposed actions`);
       }
     }
@@ -62,6 +66,9 @@ async function main() {
     const drawer = page.locator("[data-transcript-drawer]");
     if ((await drawer.getAttribute("data-transcript-drawer")) !== "closed") throw new Error(`${m.id}: drawer not collapsed on load`);
     if ((await page.locator("[data-director-strip]").count()) > 0) throw new Error(`${m.id}: director strip on by default`);
+    if ((await page.locator("[data-pane] section[data-section]", { hasText: "Nothing here" }).count()) > 0) {
+      throw new Error(`${m.id}: a compare pane renders an empty section card`);
+    }
     await clickChipAndVerify(page, page.locator('[data-pane="right"] [data-evidence-chip]').first());
     const drawerBox = await drawer.boundingBox();
     if ((await drawer.getAttribute("data-transcript-drawer")) !== "open" || !drawerBox || drawerBox.height > 220) {

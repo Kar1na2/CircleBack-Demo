@@ -2,15 +2,15 @@
   "meetingId": "mtg_interview_tidewater",
   "recipientId": "riley-tanaka",
   "senderId": "sam-okafor",
-  "inputHash": "4b0a2930dbe2a8afbdd0bb3e31766f3f981c109bcde0c42808ffa36c2f2c75e2",
-  "promptVersion": "draft-v3",
+  "inputHash": "063f6aaeb8ae35d1255f4bb16d6d5d43726ad17338aa8ee60d63dade0e0744d9",
+  "promptVersion": "draft-v4",
   "model": "claude-sonnet-5-5",
   "servedModel": "claude-sonnet-5-5",
   "subject": "Following up on Thursday's interview",
-  "body": "Hi Riley,\n\nThank you for meeting on Thursday, November 19, 2026. On-call is one week in six, with a secondary always on the rotation, and most people stay on one project for a full quarter. Your visa sponsorship question is still open. I will check with recruiting on it. I will also share next steps by Wednesday, November 25. You said you would send the open-source repo link.\n\nSam",
+  "body": "Hi Riley,\n\nThank you for meeting on Thursday, November 19. On-call for this team is one week in six, with a secondary always on the rotation. Most people stay on one project for a full quarter. Your visa sponsorship question is still open, and I'll check with recruiting. I'll also share next steps by Wednesday, November 25. You mentioned you'd send the open-source repo link.\n\nSam",
   "usage": {
-    "inputTokens": 1345,
-    "outputTokens": 155
+    "inputTokens": 1442,
+    "outputTokens": 159
   },
-  "createdAt": "2026-11-29T13:12:00.558Z"
+  "createdAt": "2026-11-29T13:32:28.867Z"
 }

@@ -154,8 +154,8 @@ Core ideas the demo must make obvious:
                                  actions are not sections (they come from their own endpoint), so they neither claim nor skip signals.
 
                                  Sections per role (config in `lib/perspectives/sections.ts`, not ad-hoc branches). Items are sorted by first
-                                 evidence timestamp; Rubric coverage stays in rubric order (a checklist). Empty sections render a muted
-                                 "Nothing here". "Your follow-ups" means the same for every role: own commitments + questions to you that
+                                 evidence timestamp; Rubric coverage stays in rubric order (a checklist). Empty sections get no card: they
+                                 are named on one muted line at the bottom of the pane ("Nothing here: Your decisions"). "Your follow-ups" means the same for every role: own commitments + questions to you that
                                  are deferred/unanswered. "External" means the attendee's side (email domain).
                                  - **salesperson**: Deal blockers (unresolved concerns, external commitments that aren't firm with their
                                    condition, external questions not answered) · Your follow-ups · What {customer} committed to
@@ -212,7 +212,8 @@ Core ideas the demo must make obvious:
                                                  **Email drafts take ONLY the recipient's external projection as LLM input** (typed `ExternalView`, enforced
                                                  by `@ts-expect-error` tests), so they cannot leak internal data. Only the view's sections are rendered for
                                                  the model, never the transcript. Drafts name the meeting by weekday or date, never relative time ("today",
-                                                 "yesterday", "earlier", …), and write one plain sentence per topic. A draft is rejected if its greeting
+                                                 "yesterday", "earlier", …) and without a year, write one plain sentence per topic, and put the
+                                                 recipient's own commitments as "you mentioned you'd …", never "You will …". A draft is rejected if its greeting
                                                  doesn't name the recipient or its sign-off isn't the sender, or if it contains an internal label word, an
                                                  evaluative term, a relative time word, or a weekday, month, number or price that isn't in the recipient's view. Cached like extractions:
                                                  hash(view + sender + draft PROMPT_VERSION + model), DB → `fixtures/drafts/` → LLM.

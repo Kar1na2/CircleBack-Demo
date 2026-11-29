@@ -12,7 +12,7 @@ import { peopleFor } from "./people";
 import { ProposedActionsLink, ProposedActionsPanel } from "./ProposedActionsPanel";
 import { ToastProvider } from "./Toast";
 import { RefreshNotice } from "./RefreshNotice";
-import { SectionList } from "./SectionList";
+import { EmptySections, SectionList } from "./SectionList";
 import { TranscriptPanel } from "./TranscriptPanel";
 import { ViewerHeader } from "./ViewerHeader";
 
@@ -110,6 +110,7 @@ function Pane({ view, side, meetingId }: { view: PerspectiveView; side: "left" |
           {banner && <Banner>{banner}</Banner>}
           <SectionList view={view} people={people} />
           {!isExternalView(view) && <ProposedActionsPanel meetingId={meetingId} viewerId={view.viewer.id} people={people} />}
+          <EmptySections view={view} />
         </div>
       </div>
     </div>
