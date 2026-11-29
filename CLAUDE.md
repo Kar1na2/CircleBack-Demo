@@ -58,7 +58,21 @@ Core ideas the demo must make obvious:
 
                  Dev environment: Windows + WSL2. The repo lives in the Linux filesystem (`~/...`), not `/mnt/c`.
 
-                 ## Data in: Circleback webhook (match exactly)
+                 ## Two build targets
+- **Full app** (default): everything in this file. Routes are `page.tsx` / `layout.tsx` / `route.ts`.
+- **Static demo** (`pnpm build:static`, STATIC_DEMO=1, deployed to GitHub Pages by `.github/workflows/pages.yml`):
+  `output: "export"` into `out/`, basePath from `PAGES_BASE_PATH`, trailingSlash, no Cache Components. Only
+  `*.static.tsx` files are routes (pageExtensions), so there are no route handlers and no Prisma-backed pages in it.
+  Pages read through the `DataSource` seam (`lib/data/source.ts`): `prismaSource` for the full app,
+  `fixtureSource` for the demo. `fixtureSource` builds everything at build time from `fixtures/` by the same code
+  paths: the signed fixture body is delivered twice through the webhook core (in memory), the stored raw model output
+  goes through the validation pipeline, then the same projections and proposals. It must never import Prisma, the
+  LLM SDK or read a secret (a test walks its import graph). No SWR revalidation. Approvals and edited email text live
+  in `localStorage` (versioned key, in-memory fallback) with a "Reset demo" button. The footer adds "Static build ·
+  data precomputed from committed fixtures · approvals are stored in your browser". `demo-links.json` holds the repo
+  and video URLs (TODO = not linked). `pnpm check:static-leaks` must pass on `out/` before deploying.
+
+## Data in: Circleback webhook (match exactly)
                  A Circleback automation's "Send webhook request" step POSTs one JSON meeting object per matching meeting.
                  It has no event types. Fields:
                  - `id` string · `name` string · `createdAt` ISO string · `duration` number (seconds)
@@ -317,7 +331,8 @@ Core ideas the demo must make obvious:
                                                                  `eval:heldout` (report, exits 0), `eval:variance --runs N` (N fresh live extractions per meeting,
                                                                  pass rate per item, caches nothing; never tune the prompt on it), `views:print`, `test`,
                                                                  `screenshots` (needs the app running; every page at 1440×900 into `screenshots/`), `drafts [--force]`
-                                                                 (write/export the email drafts), `demo:reset` (every proposal back to proposed).
+                                                                 (write/export the email drafts), `demo:reset` (every proposal back to proposed), `build:static`,
+                                                                 `serve:static`, `check:static-leaks`; `eval --fixtures` scores the committed fixtures without a DB.
                                                                  - Run every acceptance check yourself before you say a prompt is done. Don't ask me to run what you can run.
                                                                  - Commit at the end of each prompt with a descriptive message.
                                                                  - At the end of each prompt, append a section to `docs/PROGRESS.md` (what now exists, key file paths, commands,

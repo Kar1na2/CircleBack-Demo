@@ -5,11 +5,7 @@ import { EXTRACTION_SYSTEM_PROMPT, buildExtractionUserPrompt } from "@/lib/serve
 import type { ExtractionInput } from "./input";
 import { llmOutputSchema, type LlmOutput } from "./llm-output";
 
-export const DEFAULT_MODEL = "claude-sonnet-5-5";
-
-export function configuredModel(): string {
-  return process.env.ANTHROPIC_MODEL?.trim() || DEFAULT_MODEL;
-}
+export { configuredModel, DEFAULT_MODEL } from "./model";
 
 export function hasApiKey(): boolean {
   return Boolean(process.env.ANTHROPIC_API_KEY?.trim());

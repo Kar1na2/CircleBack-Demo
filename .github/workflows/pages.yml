@@ -1,0 +1,61 @@
+# Static demo → GitHub Pages. No server, no database, no API key: the site is precomputed from the committed
+# fixtures (pnpm build:static). This workflow uses no secrets.
+name: Deploy static demo to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Project pages are served under /<repository name>/.
+      PAGES_BASE_PATH: /${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4 # version from package.json "packageManager"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Tests (no network, no database)
+        run: pnpm test
+
+      - name: Eval gate on the committed extractions
+        run: pnpm eval --fixtures
+
+      - name: Build the static demo
+        run: pnpm build:static
+
+      - name: Leak check on the build output
+        run: pnpm check:static-leaks
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

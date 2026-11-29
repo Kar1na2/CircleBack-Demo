@@ -1,5 +1,8 @@
 # Follow-through
 
+**Live demo:** https://YOUR_GITHUB_USER.github.io/follow-through/ (TODO: the URL after the first Pages deploy). It is the static
+build, so it has no server, database or API key; see [Two build targets](#two-build-targets).
+
 **After a meeting, each attendee sees what *they* should see: their commitments, the decisions, their open
 questions and concerns. Every item links to the exact transcript words behind it.**
 
@@ -49,6 +52,38 @@ flowchart LR
    that one extraction. The browser never filters anything; it only receives what that viewer may see.
 5. **Act.** Internal viewers get proposed actions (CRM update, tracker tickets, tasks, a follow-up email) that a
    human approves. Every destination is a mock.
+
+## Two build targets
+
+One codebase, two ways to run it. Both use the same webhook core, validation pipeline, projections and proposal
+code. Only where the data comes from differs (`lib/data/source.ts`).
+
+| | Full app (local, recordings) | Static demo (GitHub Pages) |
+|---|---|---|
+| Build | `pnpm build && pnpm start` | `pnpm build:static` → `out/` |
+| Data | Postgres, filled by the signed webhook | `fixtures/`, read at build time by `FixtureSource` |
+| Extraction / drafts | Cache chain (DB → fixture → live LLM with a key) | The committed raw model output, re-validated at build |
+| Webhook | `POST /api/webhooks/circleback` | Each fixture body signed with a throwaway key and delivered twice, in memory |
+| Approvals | `OutboxItem` rows in Postgres | `localStorage` in your browser, plus a Reset demo button |
+| Needs | Docker, Node, optionally an API key | Nothing at runtime: static files, no secrets |
+
+```mermaid
+flowchart LR
+  CB["Circleback automation<br/>or pnpm seed"] -->|"signed POST"| WC
+  FX["fixtures/<br/>payloads · extractions · drafts"] -->|"each body signed, delivered twice<br/>(in memory, at build time)"| WC
+  subgraph shared["Same code in both targets"]
+    WC["Webhook core<br/>HMAC · Zod · dedupe"] --> VP["Validation pipeline<br/>verbatim quotes"] --> PJ["Projections<br/>+ proposed actions"]
+  end
+  WC -->|"full app"| PG[("Postgres")]
+  LLM["Claude (cached)"] -.->|"full app"| VP
+  PJ --> APP["Full app: next start<br/>API · SWR · approvals in Postgres"]
+  PJ --> OUT["Static demo: out/ → GitHub Pages<br/>approvals in the browser"]
+```
+
+The static build is checked on its **output**: `pnpm check:static-leaks` reads every file of Tom's and Riley's exported
+pages and fails if any leak word, internal-only field name, withheld signal id or other viewer's section appears
+outside the transcript. It is the static-site version of "the browser never receives what it may hide". A test also
+walks the static build's import graph to prove it never reaches Prisma, the LLM SDK or a secret.
 
 ## Design decisions
 
@@ -127,7 +162,7 @@ the deferred-vs-unanswered gap in the spec.
 - A spec fix found by testing: the first strength rule called "let me check and get back to you" *tentative*. It is a
   firm commitment to follow up, and the question it answers is *deferred*. The spec, prompt and expected files were
   corrected (prompt v8).
-- `pnpm test`: 361 tests, no network, no database.
+- `pnpm test`: 389 tests, no network, no database.
 
 ## Run it
 
@@ -155,10 +190,23 @@ Open http://localhost:3000, pick a meeting, then "View as …" or "Compare" (pre
 | `pnpm views:print` | every perspective as text |
 | `pnpm screenshots` | with the app running: every page at 1440×900, plus instant-navigation and approve-flow checks |
 | `pnpm demo:reset` | every proposed action back to "proposed" (for retaking a recording) |
+| `pnpm build:static` | static demo into `out/` (set `PAGES_BASE_PATH=/follow-through` for a project page) |
+| `pnpm serve:static` | serve `out/` like GitHub Pages (under `PAGES_BASE_PATH`, real 404s) on :4173 |
+| `pnpm check:static-leaks` | leak check on the static build's output |
+| `pnpm screenshots --static --base-url http://localhost:4173/follow-through` | the screenshot checks against the static demo |
+| `pnpm eval --fixtures` | the gate without a database (CI); automatic when `DATABASE_URL` is unset |
 | `pnpm test`, `pnpm typecheck`, `pnpm lint` | |
 
 With `ANTHROPIC_API_KEY` in `.env.local` (never exported in the shell), `pnpm extract --force` and
 `pnpm drafts --force` call the model (`ANTHROPIC_MODEL`, default `claude-sonnet-5-5`).
+
+### Deploying the static demo
+
+`.github/workflows/pages.yml` runs on every push to `main`: install, `pnpm test`, `pnpm eval --fixtures`,
+`pnpm build:static`, `pnpm check:static-leaks`, then it deploys `out/` to GitHub Pages. It uses no secrets. In the repo
+settings, set Pages → Source to **GitHub Actions**. Fill in `demo-links.json` (repo and video URLs) to link them from
+the demo's home page. `pnpm build:static` uses `.next/` as scratch space, so run `pnpm build` again before
+`pnpm start`.
 
 ### Pointing a real Circleback automation at it
 
@@ -176,10 +224,13 @@ With `ANTHROPIC_API_KEY` in `.env.local` (never exported in the shell), `pnpm ex
 
 - **Scripted meetings.** Three fictional meetings (`.example` domains), written to exercise the spec, plus one
   held-out meeting. Real transcripts will be messier.
-- **No auth.** The viewer is chosen by URL, and the approve endpoint is open. The demo reset only answers on
+- **No auth.** The viewer is chosen by URL (in both targets, including the director-only compare page), and the
+  approve endpoint is open. The demo reset only answers on
   localhost. Anyone who can reach the app can read every view.
-- **Missing pages return HTTP 200** while showing the 404 page: the page shell streams before the lookup fails.
-  The APIs return real 404s.
+- **Full app only: missing pages return HTTP 200** while showing the 404 page, because the page shell streams before
+  the lookup fails. The APIs return real 404s. The static demo serves a real `404.html` with status 404.
+- **The static demo is a snapshot.** Its data is precomputed from the committed fixtures. Approvals stay in your
+  browser, and nothing is received or sent.
 - **Mock destinations.** "Sent to CRM (mock)" only records the approval. Nothing is sent anywhere.
 - Cached pages can lag a re-extraction by about a minute (SWR revalidation then refreshes them). Webhook
   deliveries and approvals invalidate the cache immediately.

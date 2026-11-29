@@ -1,10 +1,10 @@
 import "server-only";
-import { z } from "zod";
 import { circlebackMeetingSchema } from "@/lib/circleback/schema";
 import { assignAttendeeIds } from "@/lib/meetings/speakers";
 import { PerspectiveError, toMeetingData } from "@/lib/perspectives/meeting";
 import type { MeetingData, MeetingSummary, WebhookDeliveryDto } from "@/lib/perspectives/types";
 import { loadMeetingContext } from "@/lib/server/context";
+import type { ApiFailure } from "@/lib/data/source";
 import { prisma } from "@/lib/server/db";
 import { DraftError } from "@/lib/server/drafts";
 import {
@@ -94,12 +94,7 @@ export async function listDeliveries(meetingId: string): Promise<WebhookDelivery
   }));
 }
 
-/** A request that can't be served: the HTTP status plus a JSON body that never carries secrets. */
-export interface ApiFailure {
-  ok: false;
-  status: number;
-  body: { error: string; code?: string };
-}
+export type { ApiFailure } from "@/lib/data/source";
 
 /** Maps a failure while building a view to an HTTP status and body. Logs the cause; never echoes secrets. */
 export function perspectiveFailure(route: string, err: unknown): ApiFailure {
@@ -123,6 +118,4 @@ export function perspectiveFailure(route: string, err: unknown): ApiFailure {
   return { ok: false, status: 500, body: { error: "internal error" } };
 }
 
-/** Route params, validated before any lookup (meeting ids are Circleback ids; attendee ids are slugs). */
-export const meetingIdParamSchema = z.string().regex(/^[A-Za-z0-9_-]{1,128}$/);
-export const attendeeIdParamSchema = z.string().regex(/^[a-z0-9-]{1,128}$/);
+export { attendeeIdParamSchema, meetingIdParamSchema } from "@/lib/data/source";

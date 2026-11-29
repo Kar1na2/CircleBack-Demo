@@ -1,12 +1,20 @@
 "use client";
 
 import Link from "next/link";
+import { STATIC_DEMO } from "@/lib/demo-mode";
 import useSWR from "swr";
 import type { MeetingSummary } from "@/lib/perspectives/types";
 import { fetchMeetings, meetingsKey, swrOptions } from "@/lib/ui/api";
 import { firstNameOf, formatDuration, formatMeetingDate, kindLabel, roleLabel, sideLabel } from "@/lib/ui/format";
 import { Pill } from "./Pill";
 import { RefreshNotice } from "./RefreshNotice";
+
+/**
+ * Full app: prefetch the whole page (cached page reads → instant navigation). Static export: Next's default
+ * prefetch, which fetches the exported __next.*.txt segment files; a full prefetch would ask the static host for
+ * `page/?_rsc=…`, which only a Next server can answer.
+ */
+const FULL_PREFETCH = STATIC_DEMO ? undefined : true;
 
 /** `/`: one card per meeting, one button per attendee perspective, plus Compare. */
 export function MeetingCards() {
@@ -54,7 +62,7 @@ function MeetingCard({ meeting }: { meeting: MeetingSummary }) {
           <Link
             key={a.id}
             href={`/meetings/${meeting.id}/as/${a.id}`}
-            prefetch={true}
+            prefetch={FULL_PREFETCH}
             className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-[13px] font-medium text-slate-700 hover:border-accent-600 hover:text-accent-800"
           >
             View as {firstNameOf(a.name, a.id)} · {roleLabel(a.role)}
@@ -64,7 +72,7 @@ function MeetingCard({ meeting }: { meeting: MeetingSummary }) {
       <div className="mt-auto pt-3">
         <Link
           href={`/meetings/${meeting.id}/compare`}
-          prefetch={true}
+          prefetch={FULL_PREFETCH}
           className="block rounded-md bg-accent-700 px-3 py-1.5 text-center text-[13px] font-medium text-white hover:bg-accent-800"
         >
           Compare

@@ -127,6 +127,45 @@ export const approveBodySchema = z
   .strict();
 export type ApproveBody = z.infer<typeof approveBodySchema>;
 
+/** The state of one proposal, wherever it is kept (an OutboxItem row, or nothing yet in the static demo). */
+export interface ProposalState {
+  id: string | null;
+  status: "proposed" | "approved" | "unavailable";
+  approvedAt: string | null;
+  /** The proposal's content (for an approved email, the approved text); null for an email with no draft. */
+  payload: unknown;
+  note: string | null;
+  recipient: { id: string; name: string } | null;
+}
+
+/** The client DTO for a proposal, its content parsed with the kind's strict schema. */
+export function proposalDto(spec: ProposalSpec, state: ProposalState): ProposalDto {
+  const base = {
+    id: state.id,
+    key: spec.key,
+    destination: DESTINATIONS[spec.kind],
+    status: state.status,
+    approvedAt: state.approvedAt,
+    signalIds: spec.signalIds,
+  };
+  switch (spec.kind) {
+    case "crm_update":
+      return { ...base, kind: "crm_update", content: crmContentSchema.parse(state.payload) };
+    case "tracker_ticket":
+      return { ...base, kind: "tracker_ticket", content: ticketContentSchema.parse(state.payload) };
+    case "task":
+      return { ...base, kind: "task", content: taskContentSchema.parse(state.payload) };
+    case "email_draft":
+      return {
+        ...base,
+        kind: "email_draft",
+        content: state.payload === null ? null : emailContentSchema.parse(state.payload),
+        recipient: state.recipient ?? { id: spec.recipientId, name: spec.recipientId },
+        note: state.note,
+      };
+  }
+}
+
 /** Toast text after approval. */
 export function sentMessage(kind: ProposalKind): string {
   return kind === "email_draft" ? "Sent (mock)" : `Sent to ${DESTINATIONS[kind]}`;

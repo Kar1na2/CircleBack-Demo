@@ -1,26 +1,69 @@
 /**
- * pnpm screenshots: captures every perspective (/meetings/:id/as/:attendeeId) and every compare page at
- * 1440×900 into screenshots/. Before each capture it clicks one evidence chip and checks that the transcript
- * highlighted exactly that chip's quote. It first checks that every link on `/` navigates from its prefetch. It needs a running app (`pnpm build && pnpm start`, or `pnpm dev`)
- * at APP_BASE_URL, and reads the meeting list from GET /api/meetings. It never calls the LLM itself.
+ * pnpm screenshots [--base-url URL] [--static]
+ * Captures every perspective (/meetings/:id/as/:attendeeId) and every compare page at 1440×900. Before each capture
+ * it clicks one evidence chip and checks that the transcript highlighted exactly that chip's quote. It first checks
+ * that every link on `/` navigates from its prefetch, and it runs the approve flow (approve → reload → reset).
+ * - Full app (default): needs `pnpm build && pnpm start` at BASE_URL / APP_BASE_URL; meetings come from
+ *   GET /api/meetings; every page must revalidate through its API route. Output: screenshots/.
+ * - `--static`: the exported demo (`pnpm build:static`, `pnpm serve:static`), e.g.
+ *   `--base-url http://localhost:4173/follow-through`. Meetings come from the fixtures; no page may call /api;
+ *   approvals live in the browser and are reset with the Reset demo button. Output: screenshots/static/.
+ * It never calls the LLM.
  */
 import "./lib/env";
+import { readdirSync, readFileSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { chromium, type Locator, type Page, type Request } from "playwright";
+import { circlebackMeetingSchema } from "@/lib/circleback/schema";
+import { meetingContextSchema } from "@/lib/meetings/context";
+import { buildMeetingRecords } from "@/lib/meetings/records";
 import { meetingListSchema } from "@/lib/perspectives/types";
 
-const BASE = (process.env.APP_BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
-const OUT = path.join(process.cwd(), "screenshots");
+const argValue = (name: string) => {
+  const i = process.argv.indexOf(name);
+  return i > 0 ? process.argv[i + 1] : undefined;
+};
+const STATIC = process.argv.includes("--static");
+const BASE = (argValue("--base-url") ?? process.env.BASE_URL ?? process.env.APP_BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+const OUT = path.join(process.cwd(), "screenshots", ...(STATIC ? ["static"] : []));
 const VIEWPORT = { width: 1440, height: 900 };
+/** The static export uses trailing slashes (`trailingSlash: true`). */
+const url = (route: string) => `${BASE}${route}${STATIC && !route.endsWith("/") ? "/" : ""}`;
+
+type MeetingList = { id: string; attendees: { id: string; role: string | null; side: "internal" | "external" }[] }[];
+
+/** The static demo's meetings, from the same fixture files its build reads (no API to ask). */
+function fixtureMeetings(): MeetingList {
+  const read = (...p: string[]): unknown => JSON.parse(readFileSync(path.join("fixtures", ...p), "utf8"));
+  return readdirSync(path.join("fixtures", "payloads"))
+    .filter((f) => f.endsWith(".json"))
+    .map((f) => {
+      const payload = circlebackMeetingSchema.parse(read("payloads", f));
+      const built = buildMeetingRecords(payload, meetingContextSchema.parse(read("context", f)));
+      if (!built.ok) throw new Error(built.reason);
+      return { id: payload.id, createdAt: payload.createdAt, attendees: built.records.attendees };
+    })
+    .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+}
 
 async function main() {
-  const res = await fetch(`${BASE}/api/meetings`).catch(() => null);
-  if (!res?.ok) {
-    console.error(`No app at ${BASE} (GET /api/meetings ${res ? res.status : "unreachable"}). Start it first: pnpm build && pnpm start`);
-    process.exit(1);
+  let meetings: MeetingList;
+  if (STATIC) {
+    meetings = fixtureMeetings();
+    const res = await fetch(url("/")).catch(() => null);
+    if (!res?.ok) {
+      console.error(`No static site at ${BASE}/ (${res ? res.status : "unreachable"}). Run pnpm build:static, then pnpm serve:static.`);
+      process.exit(1);
+    }
+  } else {
+    const res = await fetch(`${BASE}/api/meetings`).catch(() => null);
+    if (!res?.ok) {
+      console.error(`No app at ${BASE} (GET /api/meetings ${res ? res.status : "unreachable"}). Start it first: pnpm build && pnpm start`);
+      process.exit(1);
+    }
+    meetings = meetingListSchema.parse(await res.json()).meetings;
   }
-  const { meetings } = meetingListSchema.parse(await res.json());
   if (meetings.length === 0) {
     console.error("No meetings stored. Run pnpm seed first.");
     process.exit(1);
@@ -39,8 +82,9 @@ async function main() {
   const links = await checkInstantNavigation(page);
   console.log(`  instant navigation: ${links} View-as/Compare links render from their prefetch (no server render on click)`);
 
-  await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+  await page.goto(url("/"), { waitUntil: "networkidle" });
   await page.locator("[data-meeting]").first().waitFor();
+  if (STATIC && (await page.locator("[data-static-footer]").count()) === 0) throw new Error("static footer line missing");
   await shoot(page, "home.png");
   let count = 1;
   for (const m of meetings) {
@@ -99,17 +143,18 @@ async function main() {
  * request allowed is SWR's revalidation of /api/*, plus static code chunks.
  */
 async function checkInstantNavigation(page: Page): Promise<number> {
-  await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+  await page.goto(url("/"), { waitUntil: "networkidle" });
   const hrefs = await page
-    .locator('[data-meeting] a[href^="/meetings/"]')
+    .locator('[data-meeting] a[href*="/meetings/"]')
     .evaluateAll((as) => as.map((a) => a.getAttribute("href") ?? ""));
   for (const href of hrefs) {
-    await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+    await page.goto(url("/"), { waitUntil: "networkidle" });
     await page.waitForTimeout(300); // let the per-link prefetches finish
     const serverRenders: string[] = [];
     const onRequest = (r: Request) => {
       const u = new URL(r.url());
-      if (u.pathname.startsWith("/api/") || u.pathname.startsWith("/_next/static/")) return;
+      // Code chunks (under the base path in the static export) and the full app's SWR revalidation are allowed.
+      if (u.pathname.startsWith("/api/") || u.pathname.includes("/_next/static/")) return;
       serverRenders.push(u.pathname + u.search);
     };
     page.on("request", onRequest);
@@ -158,8 +203,9 @@ async function checkApproveFlow(page: Page): Promise<number> {
   const crm = page.locator('[data-proposal="crm_update"]');
   const status = async (card: Locator) => card.getAttribute("data-status");
 
-  await reset();
   await open(page, route);
+  await reset(page);
+  await page.reload({ waitUntil: "networkidle" });
   await email.scrollIntoViewIfNeeded();
   const subject = email.getByLabel("Email subject");
   const original = await subject.inputValue();
@@ -182,7 +228,7 @@ async function checkApproveFlow(page: Page): Promise<number> {
   await page.locator('[data-pane="sections"]').evaluate((el) => (el.scrollTop = el.scrollHeight));
   await shoot(page, "approve--after-reload.png");
 
-  await reset();
+  await reset(page);
   await page.reload({ waitUntil: "networkidle" });
   if ((await status(email)) !== "proposed" || (await status(crm)) !== "proposed") throw new Error("demo reset did not apply");
   if ((await email.getByLabel("Email subject").inputValue()) !== original) throw new Error("reset kept the edited subject");
@@ -190,13 +236,36 @@ async function checkApproveFlow(page: Page): Promise<number> {
   return 2;
 }
 
-async function reset() {
+/** Full app: POST /api/demo/reset. Static demo: the Reset demo button (approvals live in the browser). */
+async function reset(page: Page) {
+  if (STATIC) {
+    await page.locator("[data-reset-demo]").click();
+    await page.locator("[data-reset-demo]", { hasText: "Demo reset" }).waitFor();
+    return;
+  }
   const res = await fetch(`${BASE}/api/demo/reset`, { method: "POST" });
   if (!res.ok) throw new Error(`demo reset: HTTP ${res.status}`);
 }
 
-/** Opens a page and checks SWR revalidated it from its API route (200, parsed, no refresh error shown). */
+/**
+ * Opens a page. Full app: checks SWR revalidated it from its API route (200, parsed, no refresh error shown).
+ * Static demo: checks the page made no /api request at all (the data is all in the export).
+ */
 async function open(page: Page, route: string) {
+  if (STATIC) {
+    const apiCalls: string[] = [];
+    const onRequest = (r: Request) => {
+      if (new URL(r.url()).pathname.includes("/api/")) apiCalls.push(r.url());
+    };
+    page.on("request", onRequest);
+    const res = await page.goto(url(route), { waitUntil: "networkidle" });
+    page.off("request", onRequest);
+    if (!res?.ok()) throw new Error(`${route}: HTTP ${res?.status()}`);
+    if (apiCalls.length > 0) throw new Error(`${route}: the static demo called ${apiCalls.join(", ")}`);
+    await page.locator("[data-evidence-chip]").first().waitFor();
+    if ((await page.locator("[data-static-footer]").count()) === 0) throw new Error(`${route}: static footer line missing`);
+    return;
+  }
   const apiPath = route.replace(/^\/meetings\/([^/]+)\/as\/([^/]+)$/, "/api/meetings/$1/views/$2").replace(
     /^\/meetings\/([^/]+)\/compare$/,
     "/api/meetings/$1/compare",

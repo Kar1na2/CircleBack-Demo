@@ -10,7 +10,7 @@ const idSchema = z.string().regex(/^[a-z0-9]{10,40}$/);
  * Destinations are mocks: approving only records the approval. An email draft's body may carry the edited
  * { subject, body }. Expires the meeting's cached pages so a reload shows the approved state.
  */
-export async function POST(request: Request, ctx: RouteContext<"/api/outbox/[id]/approve">): Promise<Response> {
+export async function POST(request: Request, ctx: { params: Promise<{ id: string }> }): Promise<Response> {
   const parsed = idSchema.safeParse((await ctx.params).id);
   if (!parsed.success) return Response.json({ error: "invalid outbox id" }, { status: 400 });
   const text = await request.text();

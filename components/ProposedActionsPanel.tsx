@@ -3,14 +3,23 @@
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import useSWR from "swr";
-import type { ProposalDto, ProposalList } from "@/lib/perspectives/proposals";
+import { sentMessage, type ProposalDto, type ProposalList } from "@/lib/perspectives/proposals";
+import { STATIC_DEMO } from "@/lib/demo-mode";
 import type { EvidenceRef } from "@/lib/perspectives/types";
 import { approveProposal, fetchProposals, proposalsKey, swrOptions } from "@/lib/ui/api";
 import { cn, firstNameOf, formatDate } from "@/lib/ui/format";
+import { applyStaticApprovals, approveStatic, useStaticApprovals } from "@/lib/ui/static-approvals";
 import { EvidenceChip, EvidenceChips } from "./EvidenceChip";
 import { Pill } from "./Pill";
 import type { People } from "./people";
 import { useToast } from "./Toast";
+
+/**
+ * Full app: prefetch the whole page (cached page reads → instant navigation). Static export: Next's default
+ * prefetch, which fetches the exported __next.*.txt segment files; a full prefetch would ask the static host for
+ * `page/?_rsc=…`, which only a Next server can answer.
+ */
+const FULL_PREFETCH = STATIC_DEMO ? undefined : true;
 
 /**
  * "Proposed actions" at the bottom of an internal view: deterministic proposals (CRM update, tracker tickets,
@@ -27,12 +36,20 @@ export function ProposedActionsPanel({
   people: People;
 }) {
   const key = proposalsKey(meetingId, viewerId);
-  const { data, mutate } = useSWR(key, fetchProposals, swrOptions);
+  const { data: fetched, mutate } = useSWR(key, fetchProposals, swrOptions);
   const toast = useToast();
-  if (!data) return null;
+  const approvals = useStaticApprovals();
+  if (!fetched) return null;
+  // Static demo: the precomputed proposals, with this browser's approvals applied.
+  const data = STATIC_DEMO ? applyStaticApprovals(fetched, approvals) : fetched;
 
   async function approve(p: ProposalDto, edits?: { subject: string; body: string }) {
     if (!p.id) return;
+    if (STATIC_DEMO) {
+      approveStatic(p.key, edits);
+      toast(sentMessage(p.kind));
+      return;
+    }
     try {
       const result = await approveProposal(p.id, edits);
       const next = (list: ProposalList | undefined): ProposalList | undefined =>
@@ -66,7 +83,11 @@ export function ProposedActionsPanel({
         <span className="rounded-full bg-slate-100 px-1.5 text-[11.5px] font-medium leading-[18px] tabular-nums text-slate-500">
           {open} to review
         </span>
-        <span className="ml-auto text-[12px] text-slate-500">Nothing is sent until you approve · destinations are mocks</span>
+        <span className="ml-auto text-[12px] text-slate-500">
+          {STATIC_DEMO
+            ? "Nothing is sent · approvals are kept in this browser"
+            : "Nothing is sent until you approve · destinations are mocks"}
+        </span>
       </header>
       {data.proposals.length === 0 ? (
         <p className="px-4 py-2.5 text-[13px] text-slate-400">Nothing here</p>
@@ -214,7 +235,7 @@ function EmailCard({
   const caption = (
     <Link
       href={`/meetings/${meetingId}/as/${p.recipient.id}`}
-      prefetch={true}
+      prefetch={FULL_PREFETCH}
       data-draft-caption=""
       className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-accent-800 hover:underline"
     >

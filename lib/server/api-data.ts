@@ -1,28 +1,18 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { z } from "zod";
 import { buildCompare, buildView } from "@/lib/perspectives/view";
 import type { ProposalList } from "@/lib/perspectives/proposals";
 import type { CompareView, MeetingSummary, PerspectiveView } from "@/lib/perspectives/types";
 import { syncProposals } from "@/lib/server/proposals";
-import {
-  attendeeIdParamSchema,
-  listDeliveries,
-  listMeetings,
-  loadMeetingData,
-  meetingIdParamSchema,
-  perspectiveFailure,
-  type ApiFailure,
-} from "@/lib/server/views";
+import { meetingIdParamSchema, viewParamsSchema, type ApiResult } from "@/lib/data/source";
+import { listDeliveries, listMeetings, loadMeetingData, perspectiveFailure } from "@/lib/server/views";
 
 /**
  * The data behind each GET endpoint, as a result value. The route handlers serialize it, and the pages
  * render it as SWR's initial data, so the first paint and every later revalidation get the same JSON.
  */
 
-export type ApiResult<T> = { ok: true; data: T } | ApiFailure;
-
-const viewParamsSchema = z.object({ id: meetingIdParamSchema, attendeeId: attendeeIdParamSchema });
+export type { ApiResult } from "@/lib/data/source";
 
 /** GET /api/meetings */
 export async function getMeetingList(): Promise<ApiResult<{ meetings: MeetingSummary[] }>> {

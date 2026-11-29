@@ -720,3 +720,98 @@ view). Live calls this round: 4 drafts + 12 variance.
 
 Results: typecheck, lint, build clean · `pnpm test` 365/365 · `pnpm eval` 25/25 · `pnpm screenshots` 24 screenshots, all
 checks pass, changed screens reviewed (Marcus's compare pane and /as view, the v4 email card).
+
+## Prompt 6: static demo build for GitHub Pages (2026-11-29)
+
+### What now exists
+- **Data-source seam** (`lib/data/source.ts`): `DataSource` with `listMeetings`, `getView`, `getCompare` and
+  `getProposals` (drafts included), plus the shared `ApiResult` type and param schemas.
+  - `prismaSource` (`lib/data/prisma-source.ts`) wraps today's functions unchanged.
+  - `fixtureSource` (`lib/data/fixture-source.ts`) builds everything at build time from `fixtures/`, by the same
+    code paths:
+    1. Each payload is signed with a random per-build key and delivered twice through the webhook core into an
+       in-memory store, so the director strip's deliveries are computed.
+    2. Each committed extraction's input hash is checked, and its raw model output is re-validated; it must reproduce
+       the stored signals.
+    3. The same projections and `proposeActions` produce the views and proposals.
+    4. Drafts come from `fixtures/drafts`, checked against the hash of the recipient's view.
+  - Any drift fails the build.
+- **Webhook refactor:** `lib/server/webhook-core.ts` (`processDelivery` + a `DeliveryStore` port) holds the exact old
+  steps. `lib/server/webhook.ts` is now the Postgres store plus the env secret. Verified against Postgres with a
+  temporary meeting (stored: 2 attendees, 41 segments, log 200 → 200 duplicate), then removed: no rows or files left.
+  401 for wrong or missing signatures.
+- **Pure splits** so the static graph stays clean:
+  - `lib/server/extraction/model.ts` (model name, no key);
+  - `lib/server/draft-input.ts` (facts, hash, checks; `drafts.ts` re-exports it);
+  - `proposalDto` in `lib/perspectives/proposals.ts` (shared by both sources);
+  - `lib/perspectives/leak-words.ts`.
+- **Two page sets** chosen by `pageExtensions`:
+  - Full app: `page.tsx` / `layout.tsx` / `route.ts`, with Cache Components and Partial Prefetching.
+  - Static: `page.static.tsx` with `generateStaticParams` and `dynamicParams = false`, and `layout.static.tsx`
+    re-exporting the layout. No Cache Components.
+  - Both render shared bodies in `components/pages/` that take a `DataSource`.
+  - `pnpm build:static` (STATIC_DEMO=1) = `output: "export"`, `distDir: "out"`, basePath and assetPrefix from
+    `PAGES_BASE_PATH`, trailingSlash, `images.unoptimized`. 14 pages (home, 404, 7 views, 3 compares). No route
+    handlers, and a real `404.html`.
+- **Static client:**
+  - SWR never revalidates (`swrConfigFor`).
+  - Approvals and edited email text are kept in `localStorage` (`follow-through:static-demo:approvals:v1`, try/catch,
+    in-memory fallback, `useSyncExternalStore`, empty during hydration).
+  - Same cards and toast. A "Reset demo" button sits in the top bar.
+  - The footer adds "Static build · data precomputed from committed fixtures · approvals are stored in your browser".
+  - The home page shows one links line from `demo-links.json` (TODO placeholders render unlinked).
+- **`scripts/check-static-leaks.ts`** (`pnpm check:static-leaks`): for Tom's and Riley's exported pages (index.html,
+  index.txt and the `__next.*.txt` segment payloads), checks:
+  - no leak word or rubric label outside the transcript (every encoding of each transcript line is removed first);
+  - no internal-only, proposal or director-only keys;
+  - no withheld signal ids;
+  - no section title that only other viewers have.
+
+  It proves it isn't vacuous: own sections and ids must be found, and "Brightspend" exists only in the transcript.
+  Mutation test: injecting a leak word, a `"strength":` key, a withheld id and "Deal blockers" into a copy of `out/`
+  gave 6 findings.
+- `scripts/serve-static.ts` (`pnpm serve:static`): serves `out/` like GitHub Pages (base path, `dir/` →
+  `index.html`, `.txt` as text/plain, real 404).
+- `pnpm screenshots --base-url URL --static`: pages from the fixtures, no `/api` request allowed, the static footer
+  present, the approve flow through `localStorage` and the Reset demo button. Output in `screenshots/static/`.
+- `pnpm eval --fixtures` scores the committed fixtures without any database, and is automatic when `DATABASE_URL`
+  is unset. It is CI's gate.
+- `.github/workflows/pages.yml`: on push to main: install (frozen lockfile), test, eval --fixtures, build:static
+  (`PAGES_BASE_PATH=/<repo>`), check:static-leaks, upload-pages-artifact, deploy-pages. No secrets. `public/.nojekyll`
+  ends up in `out/`.
+- Tests: `tests/static-source.test.ts` (24):
+  - FixtureSource equals the fixture-built views and compares, with computed deliveries [stored, duplicate];
+  - proposals equal `proposeActions`, with drafts from fixtures;
+  - 404s for unknown meetings and viewers;
+  - the webhook core's paths (stored, duplicate, 500 with no secret, 401 ×3, 400 ×2, 422, 500 on a storage failure);
+  - the import-graph walk from every `*.static.tsx` and `fixture-source.ts` reaches no Prisma, SDK, API or cache
+    module and no `process.env` secret read.
+
+### Results
+- **Full app:** typecheck, lint and build clean · `pnpm test` 389/389 · `pnpm eval` 25/25 (DB) and `--fixtures`
+  25/25 · `pnpm screenshots`: 24, instant navigation 10/10, approve flow OK. The full app's HTML has no static
+  footer, Reset button or links line.
+- **Static:** `pnpm build:static` OK · `pnpm check:static-leaks` ✓ 2 pages · `pnpm screenshots --static`: 24, every
+  page renders with no `/api` call, chips highlight, instant navigation 10/10 (0 requests after a click), the approve
+  flow survives a reload, and the reset restores the draft.
+
+### Deviations and interpretations
+1. **Two page files per route** (`page.tsx` + `page.static.tsx`) rather than one. With Cache Components,
+   `dynamicParams` is unavailable and `generateStaticParams` can't return an empty list, so the full app can't carry
+   the static exports. The static build turns Cache Components off. Shared page bodies keep the duplication to a few
+   lines per route.
+2. **`.next/` is reused as scratch** by `pnpm build:static` (with `output: "export"`, `distDir` is the export dir
+   itself), so run `pnpm build` again before `pnpm start`.
+3. **Static links use Next's default prefetch, not `prefetch={true}`.** A full prefetch asks the host for
+   `page/?_rsc=…`, which only a Next server can answer (a static host returns the HTML and navigation hangs). The
+   default prefetch fetches the exported segment files, and static navigation is still instant.
+4. Found by the leak check: external pages used to receive an empty `{ proposals: [] }` list (in both targets). Now
+   proposals are requested only for internal viewers.
+5. Route and page files use explicit param types instead of the generated `RouteContext` / `PageProps`, which differ
+   between the two builds' route sets.
+6. No separate `getDrafts`: drafts come with `getProposals`, as in the full app.
+7. In the static demo, an approved card renders "proposed" for one frame after a reload, until `localStorage` is
+   read (a server-rendered page can't know this browser's approvals).
+8. `pnpm eval` without `DATABASE_URL` switches to `--fixtures` and says so. The workflow passes `--fixtures`
+   explicitly.
+9. The README's live demo URL and `demo-links.json` are placeholders (TODO) until you deploy and publish the videos.

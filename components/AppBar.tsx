@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { STATIC_DEMO } from "@/lib/demo-mode";
+import { ResetDemoButton } from "./ResetDemoButton";
 
 /** Persistent top bar (root layout). The wordmark is plain text: no logo, nothing borrowed from Circleback. */
 export function AppBar() {
@@ -9,9 +11,12 @@ export function AppBar() {
         Follow-through
       </Link>
       <span className="text-[12.5px] text-slate-400">after-meeting signals, one view per attendee</span>
-      <Link href="/" className="ml-auto text-[12.5px] text-slate-500 hover:text-accent-800">
-        All meetings
-      </Link>
+      <div className="ml-auto flex items-center gap-4">
+        {STATIC_DEMO && <ResetDemoButton />}
+        <Link href="/" className="text-[12.5px] text-slate-500 hover:text-accent-800">
+          All meetings
+        </Link>
+      </div>
     </div>
   );
 }

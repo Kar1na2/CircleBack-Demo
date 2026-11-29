@@ -4,12 +4,10 @@ import { resolveViewer } from "@/lib/perspectives/meeting";
 import {
   DESTINATIONS,
   approveBodySchema,
-  crmContentSchema,
   emailContentSchema,
+  proposalDto,
   proposeActions,
   sentMessage,
-  taskContentSchema,
-  ticketContentSchema,
   type EmailContent,
   type ProposalDto,
   type ProposalKind,
@@ -96,30 +94,14 @@ export async function syncProposals(
 
   const proposals = contents.map((c): ProposalDto => {
     const row = rows.get(c.spec.key);
-    const base = {
+    return proposalDto(c.spec, {
       id: row?.id ?? null,
-      key: c.spec.key,
-      destination: DESTINATIONS[c.spec.kind],
-      status: row ? (row.status === "approved" ? ("approved" as const) : ("proposed" as const)) : ("unavailable" as const),
+      status: row ? (row.status === "approved" ? "approved" : "proposed") : "unavailable",
       approvedAt: row?.approvedAt?.toISOString() ?? null,
-      signalIds: c.spec.signalIds,
-    };
-    switch (c.spec.kind) {
-      case "crm_update":
-        return { ...base, kind: "crm_update", content: crmContentSchema.parse(row?.payload ?? c.payload) };
-      case "tracker_ticket":
-        return { ...base, kind: "tracker_ticket", content: ticketContentSchema.parse(row?.payload ?? c.payload) };
-      case "task":
-        return { ...base, kind: "task", content: taskContentSchema.parse(row?.payload ?? c.payload) };
-      case "email_draft":
-        return {
-          ...base,
-          kind: "email_draft",
-          content: row ? emailContentSchema.parse(row.payload) : null,
-          recipient: c.recipient ?? { id: c.spec.recipientId, name: c.spec.recipientId },
-          note: c.note,
-        };
-    }
+      payload: row?.payload ?? c.payload,
+      note: c.note,
+      recipient: c.recipient ?? null,
+    });
   });
   return { viewerId, proposals };
 }

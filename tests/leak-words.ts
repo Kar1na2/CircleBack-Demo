@@ -1,6 +1,4 @@
-/**
- * Words that must never reach an external attendee: internal label names, plus the competitor from the sales
- * meeting (Tom's view withholds the competition concern). Used by the external-view leak tests and the email
- * draft tests. Moved here from perspectives-leak.test.ts unchanged.
- */
-export const FORBIDDEN_WORDS = ["strength", "condition", "tentative", "conditional", "rubric", "Brightspend", "competition"];
+/** The leak list, shared with the static-build check (lib/perspectives/leak-words.ts). */
+import { LEAK_WORDS } from "@/lib/perspectives/leak-words";
+
+export const FORBIDDEN_WORDS: string[] = [...LEAK_WORDS];

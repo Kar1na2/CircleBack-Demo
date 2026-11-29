@@ -6,7 +6,7 @@ import { getView, toResponse } from "@/lib/server/api-data";
  * Computed on the server. The response holds only what this viewer may see: an external viewer's items are
  * external DTOs, parsed with the strict external schema before they are sent.
  */
-export async function GET(_req: Request, ctx: RouteContext<"/api/meetings/[id]/views/[attendeeId]">): Promise<Response> {
+export async function GET(_req: Request, ctx: { params: Promise<{ id: string; attendeeId: string }> }): Promise<Response> {
   await connection();
   const { id, attendeeId } = await ctx.params;
   return toResponse(await getView(id, attendeeId));

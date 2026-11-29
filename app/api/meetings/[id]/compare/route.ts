@@ -7,7 +7,7 @@ import { getCompare, toResponse } from "@/lib/server/api-data";
  * Feeds the recording view: two perspectives side by side, a count of what the external attendee doesn't see
  * (type + topic only, never content), and the webhook delivery log. No viewer's page fetches this endpoint.
  */
-export async function GET(_req: Request, ctx: RouteContext<"/api/meetings/[id]/compare">): Promise<Response> {
+export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> }): Promise<Response> {
   await connection();
   const { id } = await ctx.params;
   return toResponse(await getCompare(id), { "X-Audience": "director-only" });
