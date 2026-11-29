@@ -3,6 +3,13 @@
 exports[`compare mtg_interview_tidewater > pair and withheld list 1`] = `
 {
   "audience": "director-only",
+  "labelsHiddenFromExternal": {
+    "fields": [
+      "strength",
+      "topic",
+    ],
+    "items": 4,
+  },
   "left": {
     "id": "sam-okafor",
     "name": "Sam Okafor",
@@ -32,6 +39,10 @@ exports[`compare mtg_interview_tidewater > pair and withheld list 1`] = `
 exports[`compare mtg_review_copperleaf > pair and withheld list 1`] = `
 {
   "audience": "director-only",
+  "labelsHiddenFromExternal": {
+    "fields": [],
+    "items": 0,
+  },
   "left": {
     "id": "priya-nair",
     "name": "Priya Nair",
@@ -39,8 +50,8 @@ exports[`compare mtg_review_copperleaf > pair and withheld list 1`] = `
     "side": "internal",
   },
   "right": {
-    "id": "dana-ruiz",
-    "name": "Dana Ruiz",
+    "id": "marcus-webb",
+    "name": "Marcus Webb",
     "role": "executive",
     "side": "internal",
   },
@@ -51,6 +62,14 @@ exports[`compare mtg_review_copperleaf > pair and withheld list 1`] = `
 exports[`compare mtg_sales_ledgerline > pair and withheld list 1`] = `
 {
   "audience": "director-only",
+  "labelsHiddenFromExternal": {
+    "fields": [
+      "strength",
+      "condition",
+      "topic",
+    ],
+    "items": 5,
+  },
   "left": {
     "id": "maya-chen",
     "name": "Maya Chen",

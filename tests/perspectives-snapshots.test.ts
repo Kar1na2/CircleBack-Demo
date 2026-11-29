@@ -34,6 +34,7 @@ describe.each(MEETING_IDS)("compare %s", (meetingId) => {
       left: c.left.viewer,
       right: c.right.viewer,
       withheldFromExternal: c.withheldFromExternal,
+      labelsHiddenFromExternal: c.labelsHiddenFromExternal,
     }).toMatchSnapshot();
     expect(c.left).toEqual(fixtureView(meetingId, c.left.viewer.id));
     expect(c.right).toEqual(fixtureView(meetingId, c.right.viewer.id));

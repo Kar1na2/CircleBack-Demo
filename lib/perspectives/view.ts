@@ -1,4 +1,5 @@
 import type { MeetingKind, Role } from "@/lib/meetings/context";
+import type { Signal } from "@/lib/signals/schema";
 import { PerspectiveError, resolveViewer } from "./meeting";
 import { BANNERS, buildExternalSections, buildInternalSections } from "./sections";
 import {
@@ -9,6 +10,9 @@ import {
   type ExternalViewer,
   type InternalView,
   type InternalViewer,
+  LABEL_FIELDS,
+  type LabelField,
+  type LabelsHidden,
   type MeetingAttendee,
   type MeetingData,
   type PerspectiveView,
@@ -16,7 +20,7 @@ import {
   type WebhookDeliveryDto,
   type WithheldItem,
 } from "./types";
-import { evidenceRefs, projectExternal } from "./visibility";
+import { evidenceRefs, projectExternal, projectInternal } from "./visibility";
 
 /**
  * One viewer's perspective, computed on the server from the meeting's single extraction. Deterministic:
@@ -80,15 +84,48 @@ export const COMPARE_PAIRS: Readonly<Record<MeetingKind, readonly [Role, Role]>>
   interview: ["interviewer", "candidate"],
 };
 
-/** The first attendee (payload order) with each role of the meeting kind's pair. */
+/** The attendees a signal connects: asker and askee, owner and beneficiary, raiser, deciders. */
+export function signalPeople(s: Signal): string[] {
+  switch (s.type) {
+    case "commitment":
+      return [s.owner, s.beneficiary].filter((x): x is string => x !== null);
+    case "question":
+      return [s.askedBy, s.directedTo].filter((x): x is string => x !== null);
+    case "decision":
+      return [...s.decidedBy];
+    case "concern":
+      return [s.raisedBy];
+    case "coverage":
+      return [];
+  }
+}
+
+/** How many signals connect two attendees (both appear in the signal's people). */
+export function linkCount(meeting: MeetingData, a: string, b: string): number {
+  return meeting.signals.filter((s) => {
+    const people = signalPeople(s);
+    return people.includes(a) && people.includes(b);
+  }).length;
+}
+
+/**
+ * Left: the first attendee (payload order) with the left role. Right: of the attendees with the right role, the
+ * one the most signals connect to the left attendee, ties by payload order. Their views mirror each other, which
+ * is what a side-by-side shows best (review: Priya | Marcus, through the rollback doc and the designer).
+ */
 export function comparePair(meeting: MeetingData): [MeetingAttendee, MeetingAttendee] {
   const [leftRole, rightRole] = COMPARE_PAIRS[meeting.kind];
-  const pick = (role: Role) => {
-    const a = meeting.attendees.find((x) => x.role === role);
-    if (!a) throw new PerspectiveError("no_role", `${meeting.id} has no ${role} to compare`);
-    return a;
+  const withRole = (role: Role) => {
+    const found = meeting.attendees.filter((x) => x.role === role);
+    if (found.length === 0) throw new PerspectiveError("no_role", `${meeting.id} has no ${role} to compare`);
+    return found;
   };
-  return [pick(leftRole), pick(rightRole)];
+  const left = withRole(leftRole)[0];
+  const candidates = withRole(rightRole);
+  const right = candidates.reduce((best, c) =>
+    linkCount(meeting, left.id, c.id) > linkCount(meeting, left.id, best.id) ? c : best,
+  );
+  return [left, right];
 }
 
 /** Signals the external viewer doesn't see at all, as type (+ topic for concerns) only. In transcript order. */
@@ -100,17 +137,45 @@ export function withheldFromExternal(meeting: MeetingData, viewer: ExternalViewe
     .map(({ s }): WithheldItem => (s.type === "concern" ? { type: s.type, topic: s.topic } : { type: s.type }));
 }
 
+/**
+ * Field-level hiding: signals the external viewer DOES see, whose internal projection carries a label the external
+ * projection drops. Computed by projecting each signal both ways and comparing; `LABEL_FIELDS` only says which
+ * internal-only fields are labels (annotations on the item) rather than people, paraphrase or context.
+ */
+export function labelsHiddenFromExternal(
+  meeting: MeetingData,
+  external: ExternalViewer,
+  internal: InternalViewer,
+): LabelsHidden {
+  const hidden = new Set<LabelField>();
+  let items = 0;
+  for (const s of meeting.signals) {
+    const ext = projectExternal(s, external, meeting);
+    const int = ext ? projectInternal(s, internal, meeting) : null;
+    if (!ext || !int) continue;
+    const internalFields = new Map(Object.entries(int));
+    const dropped = LABEL_FIELDS.filter((f) => internalFields.get(f) != null && !(f in ext));
+    if (dropped.length > 0) items++;
+    for (const f of dropped) hidden.add(f);
+  }
+  return { items, fields: LABEL_FIELDS.filter((f) => hidden.has(f)) };
+}
+
 /** Director-only: both perspectives, what the external side doesn't get, and the webhook deliveries. */
 export function buildCompare(meeting: MeetingData, deliveries: WebhookDeliveryDto[]): CompareView {
   const [l, r] = comparePair(meeting);
   const left = buildView(meeting, l.id);
   const right = buildView(meeting, r.id);
-  const external = [l, r].map((a) => resolveViewer(meeting, a.id)).find((v) => v.side === "external");
+  const viewers = [l, r].map((a) => resolveViewer(meeting, a.id));
+  const external = viewers.find((v): v is ExternalViewer => v.side === "external");
+  const internal = viewers.find((v): v is InternalViewer => v.side === "internal");
   return {
     audience: "director-only",
     left,
     right,
-    withheldFromExternal: external?.side === "external" ? withheldFromExternal(meeting, external) : [],
+    withheldFromExternal: external ? withheldFromExternal(meeting, external) : [],
+    labelsHiddenFromExternal:
+      external && internal ? labelsHiddenFromExternal(meeting, external, internal) : { items: 0, fields: [] },
     deliveries,
   };
 }

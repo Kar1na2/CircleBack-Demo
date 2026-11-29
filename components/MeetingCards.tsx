@@ -54,6 +54,7 @@ function MeetingCard({ meeting }: { meeting: MeetingSummary }) {
           <Link
             key={a.id}
             href={`/meetings/${meeting.id}/as/${a.id}`}
+            prefetch={true}
             className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-[13px] font-medium text-slate-700 hover:border-accent-600 hover:text-accent-800"
           >
             View as {firstNameOf(a.name, a.id)} · {roleLabel(a.role)}
@@ -63,6 +64,7 @@ function MeetingCard({ meeting }: { meeting: MeetingSummary }) {
       <div className="mt-auto pt-3">
         <Link
           href={`/meetings/${meeting.id}/compare`}
+          prefetch={true}
           className="block rounded-md bg-accent-700 px-3 py-1.5 text-center text-[13px] font-medium text-white hover:bg-accent-800"
         >
           Compare

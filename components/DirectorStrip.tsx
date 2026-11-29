@@ -1,18 +1,22 @@
-import type { WebhookDeliveryDto, WithheldItem } from "@/lib/perspectives/types";
+import type { LabelsHidden, WebhookDeliveryDto, WithheldItem } from "@/lib/perspectives/types";
+import type { ReactNode } from "react";
 import { groupWithheld, webhookSummary } from "@/lib/ui/director";
 
 /**
  * Director-only strip on the compare page (toggled with `d`). It shows how much the external attendee's view
- * leaves out, as type + topic only and never the content, and how the webhook deliveries went.
+ * leaves out, as type + topic only and never the content: whole items withheld, then the labels dropped from items
+ * they do see (both computed from the projections). Then how the webhook deliveries went.
  */
 export function DirectorStrip({
   externalName,
   withheld,
+  labelsHidden,
   deliveries,
 }: {
   /** First name of the external attendee, or null when everyone in the meeting is internal. */
   externalName: string | null;
   withheld: readonly WithheldItem[];
+  labelsHidden: LabelsHidden;
   deliveries: readonly WebhookDeliveryDto[];
 }) {
   const groups = groupWithheld(withheld);
@@ -35,13 +39,20 @@ export function DirectorStrip({
               </span>
             </span>
             {groups.map((g) => (
-              <span
-                key={g.label}
-                className="rounded-full bg-slate-700 px-2 text-[12px] leading-5 text-slate-200 ring-1 ring-inset ring-slate-600"
-              >
+              <StripChip key={g.label}>
                 {g.label}
                 {g.count > 1 ? ` ×${g.count}` : ""}
+              </StripChip>
+            ))}
+            <span className="ml-2 text-slate-400">·</span>
+            <span className="ml-1" data-labels-hidden={labelsHidden.items}>
+              labels hidden on{" "}
+              <span className="font-semibold">
+                {labelsHidden.items} {labelsHidden.items === 1 ? "item" : "items"}
               </span>
+            </span>
+            {labelsHidden.fields.map((f) => (
+              <StripChip key={f}>{f}</StripChip>
             ))}
           </>
         ) : (
@@ -55,5 +66,13 @@ export function DirectorStrip({
         press <kbd className="rounded border border-slate-600 px-1 font-mono">d</kbd> to hide
       </span>
     </section>
+  );
+}
+
+function StripChip({ children }: { children: ReactNode }) {
+  return (
+    <span className="rounded-full bg-slate-700 px-2 text-[12px] leading-5 text-slate-200 ring-1 ring-inset ring-slate-600">
+      {children}
+    </span>
   );
 }

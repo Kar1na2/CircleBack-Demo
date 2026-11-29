@@ -183,9 +183,14 @@ Core ideas the demo must make obvious:
                                  - `GET /api/meetings/:id/views/:attendeeId` → `{ meeting, viewer, banner?, sections, transcript }`. An external
                                    view's `meeting` has no `kind` and its attendees are `{ id, name }` only. Evidence refs are `{ segment, quote, timestamp }`.
                                  - `GET /api/meetings/:id/compare` (director-only; `audience: "director-only"`) → `{ left, right,
-                                   withheldFromExternal: [{ type, topic? }], deliveries }`. Pairs: salesperson|customer, presenter|executive
-                                   (the first in payload order, Dana), interviewer|candidate. Withheld = signals the external viewer's projection
-                                   drops entirely (hidden fields of visible items aren't counted); `topic` only for concerns.
+                                   withheldFromExternal: [{ type, topic? }], labelsHiddenFromExternal: { items, fields }, deliveries }`.
+                                   Pairs: salesperson|customer, presenter|executive, interviewer|candidate. Left = the first attendee with the
+                                   left role; right = the one with the right role that the most signals connect to the left attendee
+                                   (asker/askee, owner/beneficiary, raiser, deciders), ties by payload order. Review: Priya | Marcus, whose
+                                   views mirror each other (rollback doc, designer); Dana stays reachable via /as. Withheld = signals the
+                                   external viewer's projection drops entirely; `topic` only for concerns. Labels hidden = items the external
+                                   viewer does see whose internal projection carries a label the external one drops (labels: `strength`,
+                                   `condition`, `topic`), computed by projecting each signal both ways.
 
                                                ## Proposed actions (deterministic proposals, human approves; destinations are mocks)
                                                - salesperson: CRM (mock) update. Next step = earliest-due own commitment; blockers list; one task per own
@@ -200,12 +205,15 @@ Core ideas the demo must make obvious:
 
                                                  ## Screens
                                                  - `/`: three meeting cards (name, kind, date, attendees). Each has one button per perspective plus "Compare".
+                                                   These links are fully prefetched (`prefetch={true}` over cached page reads), so navigation is instant. No skeletons.
                                                  - `/meetings/[id]/as/[attendeeId]`: one perspective. Header: "Viewing as Tom Alvarez · Customer · External".
                                                    Sections on the left, transcript on the right. Every item has `mm:ss` timestamp chips; clicking one scrolls
                                                      the transcript and highlights the exact quote.
                                                      - `/meetings/[id]/compare`: the recording view. Two perspectives side by side, shared transcript drawer
-                                                       below. A toggleable director strip (key `d`) shows "Withheld from {external}: N items" listing only
-                                                         type + topic, plus webhook deliveries (signature valid, duplicates ignored). Data comes from a separate
+                                                       below (collapsed by default; a chip in either pane opens it, scrolls and highlights; at most 220px tall).
+                                                       A toggleable director strip (key `d`, off by default) shows "Withheld from {external}: N items" listing only
+                                                         type + topic, then "labels hidden on N items [strength, condition, topic]", plus webhook deliveries
+                                                         (signature valid, duplicates ignored). Data comes from a separate
                                                            `GET /api/meetings/:id/compare` endpoint that is labeled director-only.
                                                            - Look: calm, light theme, slate neutrals, one accent color, system font stack, dense but readable at
                                                              1440×900. Status pills: Answered (green), Still open/Deferred (amber), Tentative (amber outline),
@@ -285,7 +293,8 @@ Core ideas the demo must make obvious:
                                                                ## Conventions
                                                                - Prompts live in `lib/server/prompts/*.ts` and export `PROMPT_VERSION`.
                                                                - Scripts: `pnpm db:up`, `db:push`, `db:reset`, `dev`, `seed` (signs and POSTs every fixture twice; the
-                                                                 second POST must be deduped), `extract [--force] [--meeting id]`, `extract:export`, `eval`, `views:print`, `test`.
+                                                                 second POST must be deduped), `extract [--force] [--meeting id]`, `extract:export`, `eval`, `views:print`, `test`,
+                                                                 `screenshots` (needs the app running; every page at 1440×900 into `screenshots/`).
                                                                  - Run every acceptance check yourself before you say a prompt is done. Don't ask me to run what you can run.
                                                                  - Commit at the end of each prompt with a descriptive message.
                                                                  - At the end of each prompt, append a section to `docs/PROGRESS.md` (what now exists, key file paths, commands,

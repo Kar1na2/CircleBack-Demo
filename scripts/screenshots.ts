@@ -1,13 +1,13 @@
 /**
  * pnpm screenshots: captures every perspective (/meetings/:id/as/:attendeeId) and every compare page at
  * 1440×900 into screenshots/. Before each capture it clicks one evidence chip and checks that the transcript
- * highlighted exactly that chip's quote. It needs a running app (`pnpm build && pnpm start`, or `pnpm dev`)
+ * highlighted exactly that chip's quote. It first checks that every link on `/` navigates from its prefetch. It needs a running app (`pnpm build && pnpm start`, or `pnpm dev`)
  * at APP_BASE_URL, and reads the meeting list from GET /api/meetings. It never calls the LLM itself.
  */
 import "./lib/env";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
-import { chromium, type Locator, type Page } from "playwright";
+import { chromium, type Locator, type Page, type Request } from "playwright";
 import { meetingListSchema } from "@/lib/perspectives/types";
 
 const BASE = (process.env.APP_BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
@@ -36,6 +36,9 @@ async function main() {
     if (msg.type() === "error") problems.push(`console error on ${page.url()}: ${msg.text()}`);
   });
 
+  const links = await checkInstantNavigation(page);
+  console.log(`  instant navigation: ${links} View-as/Compare links render from their prefetch (no server render on click)`);
+
   await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
   await page.locator("[data-meeting]").first().waitFor();
   await shoot(page, "home.png");
@@ -49,7 +52,14 @@ async function main() {
     }
 
     await open(page, `/meetings/${m.id}/compare`);
+    const drawer = page.locator("[data-transcript-drawer]");
+    if ((await drawer.getAttribute("data-transcript-drawer")) !== "closed") throw new Error(`${m.id}: drawer not collapsed on load`);
+    if ((await page.locator("[data-director-strip]").count()) > 0) throw new Error(`${m.id}: director strip on by default`);
     await clickChipAndVerify(page, page.locator('[data-pane="right"] [data-evidence-chip]').first());
+    const drawerBox = await drawer.boundingBox();
+    if ((await drawer.getAttribute("data-transcript-drawer")) !== "open" || !drawerBox || drawerBox.height > 220) {
+      throw new Error(`${m.id}: a chip must open the drawer at most 220px tall (got ${drawerBox?.height})`);
+    }
     await shoot(page, `compare--${m.id}.png`);
     await page.keyboard.press("d");
     await page.locator("[data-director-strip]").waitFor();
@@ -63,6 +73,35 @@ async function main() {
     process.exit(1);
   }
   console.log(`${count} screenshots in ${path.relative(process.cwd(), OUT)}/`);
+}
+
+/**
+ * Every View-as and Compare link on `/` must be fully prefetched: after the prefetches settle, a click renders the
+ * destination (an evidence chip is visible) without any server render request (`?_rsc=` or a document). The only
+ * request allowed is SWR's revalidation of /api/*, plus static code chunks.
+ */
+async function checkInstantNavigation(page: Page): Promise<number> {
+  await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+  const hrefs = await page
+    .locator('[data-meeting] a[href^="/meetings/"]')
+    .evaluateAll((as) => as.map((a) => a.getAttribute("href") ?? ""));
+  for (const href of hrefs) {
+    await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(300); // let the per-link prefetches finish
+    const serverRenders: string[] = [];
+    const onRequest = (r: Request) => {
+      const u = new URL(r.url());
+      if (u.pathname.startsWith("/api/") || u.pathname.startsWith("/_next/static/")) return;
+      serverRenders.push(u.pathname + u.search);
+    };
+    page.on("request", onRequest);
+    await page.locator(`a[href="${href}"]`).click();
+    await page.locator("[data-evidence-chip]").first().waitFor({ timeout: 2000 });
+    await page.waitForTimeout(300);
+    page.off("request", onRequest);
+    if (serverRenders.length > 0) throw new Error(`${href} is not instant: the click requested ${serverRenders.join(", ")}`);
+  }
+  return hrefs.length;
 }
 
 /** Opens a page and checks SWR revalidated it from its API route (200, parsed, no refresh error shown). */

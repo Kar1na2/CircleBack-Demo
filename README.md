@@ -52,9 +52,11 @@ strict schemas before they are sent.
 - `/meetings/:id/as/:attendeeId`: one perspective. Sections on the left, the transcript on the right. Every item has
   `mm:ss` chips; clicking one scrolls the transcript and highlights the exact quoted words.
 - `/meetings/:id/compare`: two perspectives side by side over one shared transcript drawer. Press `d` for the
-  director strip (what the external attendee doesn't see, as type + topic only, and the webhook deliveries).
+  director strip (what the external attendee doesn't see: whole items as type + topic only, and the labels
+  dropped from items they do see), plus the webhook deliveries. The review meeting pairs Priya with Marcus.
 
-Pages render their data on the server and SWR revalidates it from the APIs above; the browser never computes a view.
+Pages render their data on the server from cached reads, so the View-as and Compare links prefetch whole pages and
+navigation is instant; SWR revalidates from the APIs above. The browser never computes a view.
 `pnpm screenshots` (with the app running: `pnpm build && pnpm start`) captures every page at 1440×900 into
 `screenshots/` after clicking an evidence chip on each.
 

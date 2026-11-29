@@ -16,7 +16,8 @@ import { ViewerHeader } from "./ViewerHeader";
 
 /**
  * `/meetings/[id]/compare`, the recording view: two perspectives side by side over one shared transcript
- * drawer. The director strip (key `d`, off by default) reads the director-only compare payload.
+ * drawer (collapsed by default; a chip opens it; at most 220px tall). The director strip (key `d`, off by default)
+ * reads the director-only compare payload.
  */
 export function CompareScreen({ meetingId }: { meetingId: string }) {
   const { data, error } = useSWR(compareKey(meetingId), fetchCompare, swrOptions);
@@ -55,6 +56,7 @@ export function CompareScreen({ meetingId }: { meetingId: string }) {
           <DirectorStrip
             externalName={external ? firstNameOf(external.viewer.name, external.viewer.id) : null}
             withheld={data.withheldFromExternal}
+            labelsHidden={data.labelsHiddenFromExternal}
             deliveries={data.deliveries}
           />
         )}
@@ -64,12 +66,15 @@ export function CompareScreen({ meetingId }: { meetingId: string }) {
           <Pane view={right} side="right" />
         </div>
 
-        <div className="shrink-0 border-t border-slate-300 bg-white" data-transcript-drawer={drawerOpen ? "open" : "closed"}>
+        <div
+          className="flex max-h-[220px] shrink-0 flex-col border-t border-slate-300 bg-white"
+          data-transcript-drawer={drawerOpen ? "open" : "closed"}
+        >
           <button
             type="button"
             onClick={() => setDrawerOpen((o) => !o)}
             aria-expanded={drawerOpen}
-            className="flex h-9 w-full cursor-pointer items-center gap-2 px-6 text-left text-[13px] hover:bg-slate-50"
+            className="flex h-9 w-full shrink-0 cursor-pointer items-center gap-2 px-6 text-left text-[13px] hover:bg-slate-50"
           >
             <span className="font-semibold text-slate-800">Transcript</span>
             <span className="text-slate-500">
@@ -77,8 +82,8 @@ export function CompareScreen({ meetingId }: { meetingId: string }) {
             </span>
             <span className="ml-auto text-slate-500">{drawerOpen ? "Hide ▾" : "Show ▴"}</span>
           </button>
-          <div className={cn("border-t border-slate-100 px-4", !drawerOpen && "hidden")}>
-            <TranscriptPanel lines={lines} speakerNames={speakerNames} showHeader={false} className="h-[216px]" />
+          <div className={cn("flex min-h-0 flex-1 flex-col border-t border-slate-100 px-4", !drawerOpen && "hidden")}>
+            <TranscriptPanel lines={lines} speakerNames={speakerNames} showHeader={false} className="min-h-0 flex-1" />
           </div>
         </div>
       </div>

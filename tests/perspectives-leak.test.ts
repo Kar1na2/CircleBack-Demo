@@ -314,14 +314,15 @@ describe.each(MEETING_IDS)("compare payload %s (director-only)", (meetingId) => 
     left: z.unknown(),
     right: z.unknown(),
     withheldFromExternal: z.array(z.record(z.string(), z.unknown())),
+    labelsHiddenFromExternal: z.object({ items: z.number(), fields: z.array(z.string()) }).strict(),
     deliveries: z.array(z.unknown()),
   });
   const parsed = compareDto.parse(compare);
   const external = externalAttendeeOf(meetingId);
 
-  it("is labeled director-only and has exactly { audience, left, right, withheldFromExternal, deliveries }", () => {
+  it("is labeled director-only and has exactly { audience, left, right, withheldFromExternal, labelsHiddenFromExternal, deliveries }", () => {
     expect(isRecord(compare) && Object.keys(compare).sort()).toEqual(
-      ["audience", "deliveries", "left", "right", "withheldFromExternal"],
+      ["audience", "deliveries", "labelsHiddenFromExternal", "left", "right", "withheldFromExternal"],
     );
     expect(parsed.audience).toBe("director-only");
     expect(parsed.deliveries).toEqual([]);

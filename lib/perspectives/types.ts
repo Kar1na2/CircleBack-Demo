@@ -409,12 +409,26 @@ export const webhookDeliveryDtoSchema = z
   .strict();
 export type WebhookDeliveryDto = z.infer<typeof webhookDeliveryDtoSchema>;
 
+/**
+ * Internal-only fields that are labels: annotations an internal viewer sees on an item (strength, its condition,
+ * a concern's topic). The other internal-only fields are people, the paraphrase, or context.
+ */
+export const LABEL_FIELDS = ["strength", "condition", "topic"] as const satisfies readonly InternalOnlyField[];
+export type LabelField = (typeof LABEL_FIELDS)[number];
+
+/** On how many of the items the external attendee does see a label was dropped, and which labels. */
+export const labelsHiddenSchema = z
+  .object({ items: z.number().int().nonnegative(), fields: z.array(z.enum(LABEL_FIELDS)) })
+  .strict();
+export type LabelsHidden = z.infer<typeof labelsHiddenSchema>;
+
 export const compareViewSchema = z
   .object({
     audience: z.literal("director-only"),
     left: perspectiveViewSchema,
     right: perspectiveViewSchema,
     withheldFromExternal: z.array(withheldItemSchema),
+    labelsHiddenFromExternal: labelsHiddenSchema,
     deliveries: z.array(webhookDeliveryDtoSchema),
   })
   .strict();

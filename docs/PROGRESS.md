@@ -510,3 +510,50 @@ refresh error appeared. Any page error or console error fails the run.
 11. `playwright` (the library, not `@playwright/test`) is a dev dependency, and only the Chromium headless shell
     was downloaded. New runtime dependency: `swr` 2.5.1.
 12. `pnpm screenshots` is a new script. CLAUDE.md's script list was not edited.
+
+## UI fixes before Prompt 5 (2026-11-29)
+
+### What changed
+1. **Compare pairs** (`lib/perspectives/view.ts`, `comparePair`): left = the first attendee with the left role. Right =
+   the attendee with the right role that the most signals connect to the left attendee (asker/askee,
+   owner/beneficiary, raiser, deciders; `signalPeople`, `linkCount`), ties by payload order. Review is now
+   **Priya | Marcus**, with 4 links (rollback question and doc, designer question and commitment) against Dana's 0.
+   Sales and interview are unchanged (one candidate each). CLAUDE.md "API shapes" states the rule. Dana stays
+   reachable via /as.
+2. **Transcript drawer**: still collapsed by default, and a chip still opens it, scrolls and highlights. When open it is
+   at most 220px tall in total (36px bar + transcript). The screenshot script asserts collapsed-on-load, strip
+   off by default, and open height ≤ 220.
+3. **Field-level hiding in the director strip.** `labelsHiddenFromExternal(meeting, external, internal)` projects each
+   signal both ways. It counts the items the external viewer does see whose internal projection carries a label the
+   external one drops. `LABEL_FIELDS = strength, condition, topic` (`lib/perspectives/types.ts`). The compare DTO gains
+   `labelsHiddenFromExternal: { items, fields }`. Fixture values: Tom 5 items [strength, condition, topic], Riley 4
+   [strength, topic], review 0 (no external). Strip text: "Withheld from Tom: 1 item [concern · competition] ·
+   labels hidden on 5 items [strength, condition, topic] · Webhook: …".
+4. **Instant navigation.** The View-as and Compare links use `prefetch={true}`. With Partial Prefetching, a prefetch
+   includes only cached content, so the /as and /compare pages now read through `getViewForPage` /
+   `getCompareForPage` (`lib/server/api-data.ts`: `"use cache"`, `cacheLife("minutes")`, tag `meeting:<id>`) instead of
+   `connection()`. The webhook route expires the tag (`revalidateTag(tag, { expire: 0 })`) whenever a delivery
+   names a meeting. The API routes stay uncached, so SWR's revalidation always reads the DB. Page reads are
+   cache-only (`allowLlm: false`), so a prefetch can never start an LLM extraction. `/` itself stays uncached
+   (`connection()`): it is the entry page, and caching it would bake build-time DB data into the static shell.
+5. **CLAUDE.md**: compare pairs, compare API shape, the drawer, the director-strip labels, prefetching on `/`, and
+   `screenshots` in the script list.
+
+### Verification
+- `pnpm screenshots` now first checks every View-as and Compare link on `/` (10): after the prefetches settle, the
+  click renders the destination with no server-render request. The only request is SWR's `/api/*` revalidation.
+  Control: a click on the uncached home issues `/?_rsc=…`, so the check does detect server renders. Measured
+  click → content: about 65–80ms, including Playwright overhead.
+- `pnpm test` 332/332 (new: `tests/compare.test.ts`; compare snapshots updated: review right = marcus-webb, labels
+  hidden added). Leak-test change: the compare payload's exact key list now includes `labelsHiddenFromExternal`.
+  `pnpm eval` 25/25. typecheck, lint and build are clean. I reviewed all 14 screenshots.
+
+### Deviations and interpretations
+1. Which internal-only fields count as "labels" is a fixed list (strength, condition, topic). The counts are computed.
+   The other internal-only fields that a visible item loses (summary on commitments, questions and concerns;
+   askedBy, directedTo, raisedBy, decidedBy) aren't reported as labels.
+2. Cached page data can be up to about a minute stale after a re-extract (`cacheLife("minutes")`; the CLI can't
+   expire Next's cache). SWR's on-mount revalidation replaces it with fresh API data. Webhook deliveries expire it
+   immediately.
+3. If no cached extraction exists, a page shows the 503 panel ("run pnpm extract") instead of calling the LLM. The
+   API routes keep the full chain (DB → fixture → LLM with a key).

@@ -1,4 +1,5 @@
 import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
 import { z } from "zod";
 import { buildCompare, buildView } from "@/lib/perspectives/view";
 import type { CompareView, MeetingSummary, PerspectiveView } from "@/lib/perspectives/types";
@@ -30,12 +31,21 @@ export async function getMeetingList(): Promise<ApiResult<{ meetings: MeetingSum
   }
 }
 
+interface LoadOptions {
+  /** false: cache only (DB → committed fixture), never the LLM. The pages use this; the API routes don't. */
+  allowLlm?: boolean;
+}
+
 /** GET /api/meetings/:id/views/:attendeeId — only what this viewer may see. */
-export async function getView(rawId: string, rawAttendeeId: string): Promise<ApiResult<PerspectiveView>> {
+export async function getView(
+  rawId: string,
+  rawAttendeeId: string,
+  options: LoadOptions = {},
+): Promise<ApiResult<PerspectiveView>> {
   const params = viewParamsSchema.safeParse({ id: rawId, attendeeId: rawAttendeeId });
   if (!params.success) return { ok: false, status: 400, body: { error: "invalid meeting or attendee id" } };
   try {
-    const meeting = await loadMeetingData(params.data.id);
+    const meeting = await loadMeetingData(params.data.id, options);
     if (!meeting) return { ok: false, status: 404, body: { error: `no meeting ${params.data.id}` } };
     return { ok: true, data: buildView(meeting, params.data.attendeeId) };
   } catch (err) {
@@ -44,16 +54,39 @@ export async function getView(rawId: string, rawAttendeeId: string): Promise<Api
 }
 
 /** DIRECTOR-ONLY. GET /api/meetings/:id/compare */
-export async function getCompare(rawId: string): Promise<ApiResult<CompareView>> {
+export async function getCompare(rawId: string, options: LoadOptions = {}): Promise<ApiResult<CompareView>> {
   const id = meetingIdParamSchema.safeParse(rawId);
   if (!id.success) return { ok: false, status: 400, body: { error: "invalid meeting id" } };
   try {
-    const meeting = await loadMeetingData(id.data);
+    const meeting = await loadMeetingData(id.data, options);
     if (!meeting) return { ok: false, status: 404, body: { error: `no meeting ${id.data}` } };
     return { ok: true, data: buildCompare(meeting, await listDeliveries(id.data)) };
   } catch (err) {
     return perspectiveFailure("compare", err);
   }
+}
+
+// ── Page reads ──────────────────────────────────────────────────────────────────────────────────
+// The /as and /compare pages read through these cached wrappers, so a <Link prefetch={true}> carries the whole page
+// (an uncached read would be left out of the prefetch) and a click renders with no fallback. They never call the
+// LLM: a prefetch must not start an extraction. The API routes stay uncached, so SWR always revalidates against
+// the database. The webhook expires a meeting's tag whenever a delivery for it is logged.
+
+/** Cache tag for everything a meeting's pages show. */
+export const meetingTag = (meetingId: string) => `meeting:${meetingId}`;
+
+export async function getViewForPage(rawId: string, rawAttendeeId: string): Promise<ApiResult<PerspectiveView>> {
+  "use cache";
+  cacheLife("minutes");
+  if (meetingIdParamSchema.safeParse(rawId).success) cacheTag(meetingTag(rawId));
+  return getView(rawId, rawAttendeeId, { allowLlm: false });
+}
+
+export async function getCompareForPage(rawId: string): Promise<ApiResult<CompareView>> {
+  "use cache";
+  cacheLife("minutes");
+  if (meetingIdParamSchema.safeParse(rawId).success) cacheTag(meetingTag(rawId));
+  return getCompare(rawId, { allowLlm: false });
 }
 
 /** Serializes a result the way the route handlers always have. */
