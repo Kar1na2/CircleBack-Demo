@@ -43,3 +43,6 @@ next-env.d.ts
 
 # prisma generated client (pnpm install / db:push regenerate it)
 /lib/generated/
+
+# pnpm screenshots output (regenerate any time)
+/screenshots/

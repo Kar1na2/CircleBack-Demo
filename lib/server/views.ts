@@ -93,22 +93,29 @@ export async function listDeliveries(meetingId: string): Promise<WebhookDelivery
   }));
 }
 
-/** Maps a failure while building a view to an HTTP response. Logs the cause; never echoes secrets. */
-export function perspectiveErrorResponse(route: string, err: unknown): Response {
+/** A request that can't be served: the HTTP status plus a JSON body that never carries secrets. */
+export interface ApiFailure {
+  ok: false;
+  status: number;
+  body: { error: string; code?: string };
+}
+
+/** Maps a failure while building a view to an HTTP status and body. Logs the cause; never echoes secrets. */
+export function perspectiveFailure(route: string, err: unknown): ApiFailure {
   if (err instanceof PerspectiveError) {
     const status = err.code === "unknown_attendee" ? 404 : 422;
-    return Response.json({ error: err.message, code: err.code }, { status });
+    return { ok: false, status, body: { error: err.message, code: err.code } };
   }
   if (err instanceof ExtractionUnavailableError) {
     console.error(`[${route}] extraction unavailable: ${err.message}`);
-    return Response.json({ error: err.message }, { status: 503 });
+    return { ok: false, status: 503, body: { error: err.message } };
   }
   if (err instanceof ExtractionLlmError) {
     console.error(`[${route}] extraction LLM call failed: ${err.message}`);
-    return Response.json({ error: "extraction LLM call failed" }, { status: 502 });
+    return { ok: false, status: 502, body: { error: "extraction LLM call failed" } };
   }
   console.error(`[${route}] unhandled error`, err);
-  return Response.json({ error: "internal error" }, { status: 500 });
+  return { ok: false, status: 500, body: { error: "internal error" } };
 }
 
 /** Route params, validated before any lookup (meeting ids are Circleback ids; attendee ids are slugs). */

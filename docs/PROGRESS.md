@@ -422,3 +422,91 @@ pnpm typecheck       # also enforces the @ts-expect-error leak checks
     doesn't say what a postponement with no promise to find out is. Not tuned on.
 - Results: `pnpm test` 309/309 · typecheck, lint clean · `pnpm eval` 25/25 · `pnpm eval:heldout` 4/6 (exit 1) · `pnpm views:print` OK.
 - Live calls this session: 3 (v9 extraction) + 1 (held-out).
+
+## Prompt 4: UI (2026-11-29)
+
+### What now exists
+- **Three screens**, each a server component that renders its data with the same function as its API route and
+  hands it to SWR as `fallback` under the API URL. SWR revalidates once on mount (`revalidateOnFocus: false`) and
+  every response is parsed with the Prompt 3 strict Zod schemas (`lib/ui/api.ts`). The browser never builds,
+  filters or hides a view: it renders the DTO it was given.
+  - `/`: one card per meeting (kind pill, name, PT date, duration, attendees with role · side), a "View as {first
+    name} · {Role}" button per attendee with a role, and Compare.
+  - `/meetings/[id]/as/[attendeeId]`: header "Viewing as … · Role · Internal|External", the optional banner, sections
+    on the left (60%), the transcript on the right (40%, its own scroll).
+  - `/meetings/[id]/compare`: "What Maya sees" / "What Tom sees" panes, a collapsible shared transcript drawer
+    (collapsed by default, opened by any chip), and the director strip on `d` (off by default).
+- **Evidence linking** (`components/EvidenceFocus.tsx`, `TranscriptPanel.tsx`): a chip click scrolls the transcript's
+  own container (never the page) to center `#seg-<idx>`, flashes the exact quoted span for 2s
+  (`lib/ui/highlight.ts`: `indexOf`, then `locateQuote` as the fallback), then leaves an underline and a left bar on
+  the most recently clicked quote. Chips that cite the same quote are active together, across both compare panes.
+- **App frame**: full-height layout (`app/layout.tsx`): a persistent top bar, each page scrolling inside `main`, and
+  the honesty footer always on screen. 14px base, slate neutrals, one accent (teal, `--color-accent-*` in
+  `app/globals.css`), system font stack. Pills follow CLAUDE.md "Look". Strength pills render only for internal
+  items, because the external DTO has no strength field.
+- **No skeletons**: every Suspense fallback is `null`, so a direct load streams the content in the same response.
+
+### Key files
+| Path | What |
+|---|---|
+| `lib/server/api-data.ts` | `getMeetingList`, `getView`, `getCompare` → `ApiResult`; `toResponse`. Used by the routes AND the pages |
+| `lib/server/views.ts` | `perspectiveErrorResponse` is now `perspectiveFailure` → `{status, body}` (same statuses and messages) |
+| `lib/ui/api.ts` | SWR keys (`meetingsKey`, `viewKey`, `compareKey`), Zod-parsing fetchers, `ApiError` |
+| `lib/ui/format.ts`, `director.ts`, `highlight.ts` | Pure: dates from Intl parts (no hydration drift), webhook summary, withheld grouping, quote span |
+| `components/` | `SectionList`, `SignalItem`, `Pill`, `EvidenceChip`, `TranscriptPanel`, `ViewerHeader`, `Banner`, `DirectorStrip`, `HonestyFooter`, plus `EvidenceFocus`, `AppBar`, `ErrorPanel`, `RefreshNotice`, `people.ts`, and the three screens (`MeetingCards`, `PerspectiveScreen`, `CompareScreen`) |
+| `app/meetings/[id]/as/[attendeeId]/page.tsx`, `app/meetings/[id]/compare/page.tsx` | Server pages (Suspense → `connection()` → data → `SWRConfig`) |
+| `scripts/screenshots.ts` | `pnpm screenshots` (Playwright, Chromium only) |
+| `tests/ui.test.ts` | Every chip in all 7 fixture views highlights an exact span of its own segment; director text; formatting; keys |
+
+### Commands
+```bash
+pnpm build && pnpm start      # or pnpm dev
+pnpm screenshots              # needs the app running at APP_BASE_URL; writes screenshots/*.png (gitignored)
+```
+`pnpm screenshots` writes `home.png`, `as--<meeting>--<attendee>.png` × 7, and `compare--<meeting>.png` and
+`compare--<meeting>--director.png` × 3. Before each capture it clicks the first chip (on compare pages, in the
+right-hand pane) and fails unless the clicked segment is inside the transcript viewport and its `<mark>` text equals
+the chip's quote. For every page it also checks that SWR revalidated from that page's API route (200) and that no
+refresh error appeared. Any page error or console error fails the run.
+
+### Results (run in this session)
+- `pnpm typecheck`, `pnpm lint`, `pnpm build` clean (the three pages are Partial Prerender). `pnpm test` 324/324
+  (309 + 15 new). `pnpm eval` 25/25.
+- `pnpm screenshots` (production build): 14 screenshots, all checks pass. I reviewed every image. Fixes made after
+  review: a one-line pane header and a 216px left-aligned drawer, so the compare panes aren't cramped; a hanging
+  indent on wrapped reply lines; "View as" buttons placed right under the attendees, with Compare pinned to the
+  bottom; a bare line count in the transcript header (the last timestamp read like a duration).
+- All 11 live API responses (list + 7 views + 3 compares) parse with the client fetchers.
+- Tom's page HTML plus RSC payload contains none of `strength`, `tentative`, `"topic"`, `competition`, `condition`,
+  `pairedQuestion`, `rubricKey`, `Deal blockers`. None of these words appear in the transcript text either.
+- Settled marker checked at 2.9s: `data-quote-highlight="marked"` (underline plus left bar).
+
+### Deviations and interpretations
+1. **7 perspective screenshots, not 6** (both executives, as in Prompt 3), plus `home.png` and a second compare
+   shot per meeting with the director strip on: 14 files. `screenshots/` is gitignored.
+2. **Unknown meeting or attendee pages show the 404 UI with HTTP 200.** Under `cacheComponents` the static shell has
+   already streamed when `notFound()` runs. The APIs still return real 404/400/422 statuses.
+3. **Pages don't fetch their own API over HTTP.** They call the same `lib/server/api-data.ts` function the route
+   calls, so the first paint and the SWR revalidation are the same JSON. The route handlers were refactored to use
+   it, with unchanged bodies, statuses and the `X-Audience` header.
+4. **Status labels.** Internal decisions: made → "Agreed" (green, the same word Tom sees), conditional →
+   "Conditional" (blue outline) plus "Condition: …". Internal questions: Answered / Deferred / Unanswered. Internal
+   concerns: Resolved / Partly addressed / Open (amber when unresolved). Strength: Firm (neutral outline), Conditional
+   (blue outline), Tentative (amber outline).
+5. **Internal commitments show `action` as the primary text, not `summary`.** The summary is in the DTO but isn't
+   rendered. A condition renders as "Condition: …". In "condition"-emphasis sections, a decision leads with its
+   condition, with the summary below.
+6. Only the most recently clicked quote keeps the persistent marker.
+7. Director strip: identical withheld entries are grouped ("coverage ×3"). For the review meeting (everyone
+   internal) it reads "Withheld: none · every attendee is internal". While it is visible it shows a "press d to
+   hide" hint. It renders nothing while hidden.
+8. Extra small components not in the list: `AppBar` (text wordmark + "All meetings"), `ErrorPanel` (e.g. 503 when
+   no cached extraction exists), and `RefreshNotice` (an amber line if an SWR revalidation fails; the server data
+   stays on screen). The compare header also carries the line "Same meeting, same extraction, two views".
+9. Proposed CRM updates renders the proposal only ("Built from the items above · not sent"). Approve, `OutboxItem`,
+   the toast and the email drafts are not built.
+10. On a client navigation (Link from `/`) the main area is blank during the server round trip, because the fallback
+    is `null`. It shows no skeleton or loading text.
+11. `playwright` (the library, not `@playwright/test`) is a dev dependency, and only the Chromium headless shell
+    was downloaded. New runtime dependency: `swr` 2.5.1.
+12. `pnpm screenshots` is a new script. CLAUDE.md's script list was not edited.

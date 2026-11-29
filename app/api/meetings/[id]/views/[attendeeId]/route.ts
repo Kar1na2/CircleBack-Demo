@@ -1,14 +1,5 @@
 import { connection } from "next/server";
-import { z } from "zod";
-import { buildView } from "@/lib/perspectives/view";
-import {
-  attendeeIdParamSchema,
-  loadMeetingData,
-  meetingIdParamSchema,
-  perspectiveErrorResponse,
-} from "@/lib/server/views";
-
-const paramsSchema = z.object({ id: meetingIdParamSchema, attendeeId: attendeeIdParamSchema });
+import { getView, toResponse } from "@/lib/server/api-data";
 
 /**
  * GET /api/meetings/:id/views/:attendeeId → { meeting, viewer, banner?, sections, transcript }
@@ -17,13 +8,6 @@ const paramsSchema = z.object({ id: meetingIdParamSchema, attendeeId: attendeeId
  */
 export async function GET(_req: Request, ctx: RouteContext<"/api/meetings/[id]/views/[attendeeId]">): Promise<Response> {
   await connection();
-  const params = paramsSchema.safeParse(await ctx.params);
-  if (!params.success) return Response.json({ error: "invalid meeting or attendee id" }, { status: 400 });
-  try {
-    const meeting = await loadMeetingData(params.data.id);
-    if (!meeting) return Response.json({ error: `no meeting ${params.data.id}` }, { status: 404 });
-    return Response.json(buildView(meeting, params.data.attendeeId));
-  } catch (err) {
-    return perspectiveErrorResponse("views", err);
-  }
+  const { id, attendeeId } = await ctx.params;
+  return toResponse(await getView(id, attendeeId));
 }

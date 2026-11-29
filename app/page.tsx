@@ -1,49 +1,38 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { prisma } from "@/lib/server/db";
-
-// Placeholder list (Prompt 1). The real meeting cards come later.
-const meetingDate = new Intl.DateTimeFormat("en-US", {
-  timeZone: "America/Los_Angeles",
-  dateStyle: "medium",
-  timeStyle: "short",
-});
+import { SWRConfig } from "swr";
+import { ErrorPanel } from "@/components/ErrorPanel";
+import { MeetingCards } from "@/components/MeetingCards";
+import { getMeetingList } from "@/lib/server/api-data";
+import { meetingsKey } from "@/lib/ui/api";
 
 export default function Home() {
   return (
-    <main className="mx-auto max-w-3xl px-6 py-8">
-      <h1 className="text-xl font-semibold">Follow-through</h1>
-      <Suspense fallback={<p className="mt-4 text-sm text-slate-500">Loading meetings…</p>}>
-        <MeetingList />
-      </Suspense>
-    </main>
+    <div className="h-full overflow-y-auto">
+      <div className="mx-auto max-w-6xl px-6 py-6">
+        <h1 className="text-[17px] font-semibold text-slate-900">Meetings</h1>
+        <p className="mt-1 max-w-3xl text-slate-600">
+          Each meeting arrived as a signed webhook and was extracted once. Every attendee gets their own view of that
+          one extraction, and every item links to the transcript line behind it.
+        </p>
+        <div className="mt-5">
+          {/* No skeleton: the fallback is empty and the server-rendered data streams in with the page. */}
+          <Suspense fallback={null}>
+            <MeetingData />
+          </Suspense>
+        </div>
+      </div>
+    </div>
   );
 }
 
-async function MeetingList() {
+async function MeetingData() {
   await connection(); // DB read happens per request, never at build time
-  const meetings = await prisma.meeting.findMany({
-    orderBy: { createdAt: "asc" },
-    include: { attendees: { orderBy: { id: "asc" } } },
-  });
-
-  if (meetings.length === 0) {
-    return <p className="mt-4 text-sm text-slate-500">No meetings yet. Run `pnpm seed`.</p>;
-  }
-
+  const result = await getMeetingList();
+  if (!result.ok) return <ErrorPanel status={result.status} message={result.body.error} />;
   return (
-    <ul className="mt-4 space-y-3" data-testid="meeting-list">
-      {meetings.map((m) => (
-        <li key={m.id} className="rounded border border-slate-200 p-3">
-          <div className="font-medium">{m.name}</div>
-          <div className="text-sm text-slate-600">
-            {m.kind} · {meetingDate.format(m.createdAt)} · {m.id}
-          </div>
-          <div className="text-sm text-slate-600">
-            {m.attendees.map((a) => `${a.name ?? a.email ?? a.id} (${a.role ?? "no role"}, ${a.side})`).join(" · ")}
-          </div>
-        </li>
-      ))}
-    </ul>
+    <SWRConfig value={{ fallback: { [meetingsKey]: result.data } }}>
+      <MeetingCards />
+    </SWRConfig>
   );
 }

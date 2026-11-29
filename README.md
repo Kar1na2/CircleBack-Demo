@@ -46,4 +46,16 @@ strict schemas before they are sent.
   doesn't see (type + topic only), and the webhook deliveries.
 - `pnpm views:print`: every perspective as compact text
 
+## Screens
+
+- `/`: the three meetings, with one "View as …" button per attendee plus Compare.
+- `/meetings/:id/as/:attendeeId`: one perspective. Sections on the left, the transcript on the right. Every item has
+  `mm:ss` chips; clicking one scrolls the transcript and highlights the exact quoted words.
+- `/meetings/:id/compare`: two perspectives side by side over one shared transcript drawer. Press `d` for the
+  director strip (what the external attendee doesn't see, as type + topic only, and the webhook deliveries).
+
+Pages render their data on the server and SWR revalidates it from the APIs above; the browser never computes a view.
+`pnpm screenshots` (with the app running: `pnpm build && pnpm start`) captures every page at 1440×900 into
+`screenshots/` after clicking an evidence chip on each.
+
 All companies, people and emails in `fixtures/` are fictional (`.example` domains).

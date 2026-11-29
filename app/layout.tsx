@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { AppBar } from "@/components/AppBar";
+import { HonestyFooter } from "@/components/HonestyFooter";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -6,16 +8,14 @@ export const metadata: Metadata = {
   description: "After-meeting signals, one view per attendee, every item backed by a transcript quote.",
 };
 
+/** A full-height app frame: each page scrolls inside `main`, so the honesty footer is always on screen. */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="flex min-h-full flex-col bg-white text-slate-900">
-        <div className="flex-1">{children}</div>
-        <footer className="border-t border-slate-200 px-6 py-3 text-xs text-slate-500">
-          Unofficial prototype · not affiliated with Circleback · meetings are scripted · payloads follow
-          Circleback&apos;s documented webhook schema · extraction runs on a live LLM (cached) · CRM and
-          tracker are mocks
-        </footer>
+      <body className="flex h-full flex-col overflow-hidden bg-slate-50 text-slate-900">
+        <AppBar />
+        <main className="min-h-0 flex-1">{children}</main>
+        <HonestyFooter />
       </body>
     </html>
   );
