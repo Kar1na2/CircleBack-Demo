@@ -4,7 +4,7 @@ name: Deploy static demo to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [master] # the repository's default branch
   workflow_dispatch:
 
 permissions:

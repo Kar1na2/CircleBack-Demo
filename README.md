@@ -1,6 +1,6 @@
 # Follow-through
 
-**Live demo:** https://YOUR_GITHUB_USER.github.io/follow-through/ (TODO: the URL after the first Pages deploy). It is the static
+**Live demo:** https://kar1na2.github.io/CircleBack-Demo/. It is the static
 build, so it has no server, database or API key; see [Two build targets](#two-build-targets).
 
 **After a meeting, each attendee sees what *they* should see: their commitments, the decisions, their open
@@ -190,10 +190,10 @@ Open http://localhost:3000, pick a meeting, then "View as …" or "Compare" (pre
 | `pnpm views:print` | every perspective as text |
 | `pnpm screenshots` | with the app running: every page at 1440×900, plus instant-navigation and approve-flow checks |
 | `pnpm demo:reset` | every proposed action back to "proposed" (for retaking a recording) |
-| `pnpm build:static` | static demo into `out/` (set `PAGES_BASE_PATH=/follow-through` for a project page) |
+| `pnpm build:static` | static demo into `out/` (set `PAGES_BASE_PATH=/CircleBack-Demo` for a project page) |
 | `pnpm serve:static` | serve `out/` like GitHub Pages (under `PAGES_BASE_PATH`, real 404s) on :4173 |
 | `pnpm check:static-leaks` | leak check on the static build's output |
-| `pnpm screenshots --static --base-url http://localhost:4173/follow-through` | the screenshot checks against the static demo |
+| `pnpm screenshots --static --base-url http://localhost:4173/CircleBack-Demo` | the screenshot checks against the static demo |
 | `pnpm eval --fixtures` | the gate without a database (CI); automatic when `DATABASE_URL` is unset |
 | `pnpm test`, `pnpm typecheck`, `pnpm lint` | |
 
@@ -202,7 +202,7 @@ With `ANTHROPIC_API_KEY` in `.env.local` (never exported in the shell), `pnpm ex
 
 ### Deploying the static demo
 
-`.github/workflows/pages.yml` runs on every push to `main`: install, `pnpm test`, `pnpm eval --fixtures`,
+`.github/workflows/pages.yml` runs on every push to `master`: install, `pnpm test`, `pnpm eval --fixtures`,
 `pnpm build:static`, `pnpm check:static-leaks`, then it deploys `out/` to GitHub Pages. It uses no secrets. In the repo
 settings, set Pages → Source to **GitHub Actions**. Fill in `demo-links.json` (repo and video URLs) to link them from
 the demo's home page. `pnpm build:static` uses `.next/` as scratch space, so run `pnpm build` again before

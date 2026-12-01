@@ -776,7 +776,7 @@ checks pass, changed screens reviewed (Marcus's compare pane and /as view, the v
   present, the approve flow through `localStorage` and the Reset demo button. Output in `screenshots/static/`.
 - `pnpm eval --fixtures` scores the committed fixtures without any database, and is automatic when `DATABASE_URL`
   is unset. It is CI's gate.
-- `.github/workflows/pages.yml`: on push to main: install (frozen lockfile), test, eval --fixtures, build:static
+- `.github/workflows/pages.yml`: on push to master (was main; fixed below): install (frozen lockfile), test, eval --fixtures, build:static
   (`PAGES_BASE_PATH=/<repo>`), check:static-leaks, upload-pages-artifact, deploy-pages. No secrets. `public/.nojekyll`
   ends up in `out/`.
 - Tests: `tests/static-source.test.ts` (24):
@@ -815,3 +815,17 @@ checks pass, changed screens reviewed (Marcus's compare pane and /as view, the v
 8. `pnpm eval` without `DATABASE_URL` switches to `--fixtures` and says so. The workflow passes `--fixtures`
    explicitly.
 9. The README's live demo URL and `demo-links.json` are placeholders (TODO) until you deploy and publish the videos.
+
+## Deploy prep (2026-11-30)
+
+- **Bug fixed:** `pages.yml` triggered on pushes to `main`, but this repo's branch (and the GitHub repo's default
+  branch) is `master`, so a push would never have deployed. It now triggers on `master`.
+- The GitHub repo is `Kar1na2/CircleBack-Demo` (public). Pages is already set to Source = GitHub Actions, so the site
+  will be https://kar1na2.github.io/CircleBack-Demo/ (base path `/CircleBack-Demo`, from the repo name). The README's
+  live-demo line and its `PAGES_BASE_PATH` / `--base-url` examples use it, and `demo-links.json` has the repo URL.
+  The three video links stay TODO.
+- The remote was 7 commits behind (`d9481fb`, before the UI fixes). Nothing has been pushed from here.
+- Verified the workflow's steps locally under `/CircleBack-Demo`: `pnpm test` 389/389 · `pnpm eval --fixtures` 25/25 ·
+  `build:static` 14/14 pages · `check:static-leaks` ✓ · served with `serve:static` → 200 home, real 404 ·
+  `pnpm screenshots --static`: 24, instant navigation 10/10, the approve flow and reset pass. The home page shows
+  "Source on GitHub" linked and the recordings unlinked.
