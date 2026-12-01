@@ -1,5 +1,21 @@
 # Recording plan
 
+## Automated (no voiceover)
+
+```bash
+pnpm record:demos                      # videos/sales.mp4, review.mp4, interview.mp4, full-tour.mp4
+pnpm record:demos --only review        # one clip
+BASE_URL=http://localhost:3000 pnpm record:demos   # record the full app instead (outbox reset first)
+```
+
+Shot lists and captions live in `scripts/demo-script.ts` (data); the player is `scripts/record-demos.ts`, the
+recording-only overlays (cursor, ripple, outline, caption bar, cards) are `scripts/lib/rec-overlay.ts`. By default the
+static export is served locally under its Pages base path (rebuilt when stale). Review frames land in `videos/frames/`
+(one every 5 s, plus one per caption). Captions differ from the narrated plan below; the narrated plan is for a manual
+take with voiceover.
+
+## Manual take with voiceover
+
 Three screen recordings, 60–90 s each, one per meeting, all on the compare view (Maya | Tom, Priya | Marcus,
 Sam | Riley).
 

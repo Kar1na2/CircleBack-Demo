@@ -194,6 +194,7 @@ Open http://localhost:3000, pick a meeting, then "View as …" or "Compare" (pre
 | `pnpm serve:static` | serve `out/` like GitHub Pages (under `PAGES_BASE_PATH`, real 404s) on :4173 |
 | `pnpm check:static-leaks` | leak check on the static build's output |
 | `pnpm screenshots --static --base-url http://localhost:4173/CircleBack-Demo` | the screenshot checks against the static demo |
+| `pnpm record:demos` | the three captioned demo videos plus `full-tour.mp4` into `videos/` (static build served locally; needs ffmpeg) |
 | `pnpm eval --fixtures` | the gate without a database (CI); automatic when `DATABASE_URL` is unset |
 | `pnpm test`, `pnpm typecheck`, `pnpm lint` | |
 

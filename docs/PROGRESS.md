@@ -829,3 +829,92 @@ checks pass, changed screens reviewed (Marcus's compare pane and /as view, the v
   `build:static` 14/14 pages · `check:static-leaks` ✓ · served with `serve:static` → 200 home, real 404 ·
   `pnpm screenshots --static`: 24, instant navigation 10/10, the approve flow and reset pass. The home page shows
   "Source on GitHub" linked and the recordings unlinked.
+
+## Prompt 7: automated, captioned demo videos (2026-12-01)
+
+### What now exists
+- **`pnpm record:demos [--capture cdp|playwright] [--only sales,review] [--rebuild] [--out dir]`**
+  (`scripts/record-demos.ts`). Runs end to end with no manual steps:
+  - Site: `BASE_URL` if set, otherwise the static export served locally with `scripts/serve-static.ts` under its Pages
+    base path (`PAGES_BASE_PATH`, default `/<repo name>` from `demo-links.json` = `/CircleBack-Demo`). `out/` is
+    rebuilt (`pnpm build:static`) when it is missing, was exported for another base path, is older than any source
+    file (mtime), or `--rebuild` is passed.
+  - One fresh Chromium context per scenario (1440×900, DPR 1): clean localStorage, so nothing starts approved. Against
+    the full app, the outbox is reset through `POST /api/demo/reset` before and after each take.
+  - Output in `videos/` (gitignored): `sales.mp4`, `review.mp4`, `interview.mp4`, `full-tour.mp4` (H.264 High, CRF 20,
+    veryfast, yuv420p, 30 fps CFR, `moov` before `mdat`). Also `videos/frames/` (one frame every 5 s plus one per
+    caption, `<clip>-caption-NN.png`) and `videos/<clip>.timeline.json` (caption start/end, top/bottom).
+  - It fails on any page or console error, a caption that covers what it points at or runs past 2 lines, a target
+    that something covers at click time, or a clip more than 15 s off its target. If ffmpeg is missing, it stops with
+    the `apt-get` command.
+- **Shot lists as data** (`scripts/demo-script.ts`): `title` / `shot` / `end` steps. A shot has its caption (verbatim from
+  the prompt), `before` actions (navigation, no caption), `during` actions (`click`, `point`, `press`, `wait`) and an
+  optional `avoid` list. Targets are CSS over the app's existing `data-*` attributes plus a text filter. Hold =
+  max(2.5 s, words / 2.8 + 1 s) as a minimum; a shot lasts until both the hold and its actions (+ a linger) are done.
+  Per-scenario pace (the interview's shots are held longer).
+- **Recording-only overlays** (`scripts/lib/rec-overlay.ts`, a plain JS string injected with `addInitScript`): one
+  shadow root appended to `<html>` on first use (after hydration, outside `<body>`, `pointer-events: none`). Cursor dot
+  (600 ms CSS glide) plus ripple; the cursor moves 26/30 px off after each click so it never sits on the result. Pulsing
+  orange outline that follows its element every frame, clipped to its scroll panes and the viewport. Caption bar
+  (22px white on #0b0e13, 2-line clamp) at the bottom just above the honesty footer, or at the top when the pointed or
+  clicked element is in the lower third or under the bar. A per-frame watcher re-places it the moment anything
+  protected (a toast, the highlighted quote) appears under it. 2.5 s title / end cards. The app's code is unchanged; no
+  `data-testid` was needed.
+- **Capture helpers** (`scripts/lib/video.ts`): `CdpCapture` (`Page.startScreencast`, JPEG quality 100; each frame is
+  written with its compositor timestamp and shown for exactly its on-screen time through an ffconcat list → `fps=30`),
+  the Playwright webm trim + encode, the full-tour join (concat filter with 1.5 s still cards), and frame extraction.
+- `pnpm record:demos` is in CLAUDE.md's script list, the README command table and RECORDING.md (new "Automated"
+  section; the narrated manual plan stays below it).
+
+### Capture comparison (step 5)
+Sales recorded both ways, then the same static moment (Tom's view, "What Ledgerline owes you") was compared against a
+lossless Playwright screenshot of that page:
+
+| capture | PSNR | SSIM |
+|---|---|---|
+| CDP screencast, JPEG q100 → x264 CRF 20 | **43.6 dB** | **0.9959** |
+| Playwright recordVideo (VP8 webm) → x264 CRF 20 | 41.2 dB | 0.9924 |
+
+At 4× zoom, the Playwright clip shows ringing around glyphs and pills; CDP is close to the reference (slightly soft
+from 4:2:0 chroma). Both are readable at 1:1. **CDP is the default**; `--capture playwright` stays available. Both
+start on the title card (Playwright's webm is trimmed by the time from page creation to the card, +0.15 s; the CDP
+capture starts with the card already on screen, so it has no blank frames).
+
+### Results (final run, final code)
+| clip | length | target |
+|---|---|---|
+| `videos/sales.mp4` | 91.8 s | 90 s |
+| `videos/review.mp4` | 71.4 s | 70 s |
+| `videos/interview.mp4` | 73.2 s | 75 s |
+| `videos/full-tour.mp4` | 239.4 s | (3 clips + 2 × 1.5 s) |
+
+- Every 5 s frame and every caption frame of all three clips reviewed. Fixed after review: the title card wrapping
+  one word (now 40px, `text-wrap: balance`); the 95%-opaque bar showing text through it (now opaque); a section point
+  that scrolled "Deal blockers" out of view (now the section headers); the outline cut off at the screen edge on the
+  full-width strip and pane headers (clamped; points at the strip's "Withheld" group and the pane titles); the cursor
+  covering "Approved" (moves off after clicks); the app's focus ring on the last clicked chip when `d` was pressed (the
+  recorder blurs first, as a click on empty space would); the transcript drawer squeezing the proposals panes (the
+  recorder clicks "Hide" before those shots). No navigation shows a blank page (checked at 0.2 s steps).
+- `BASE_URL=http://localhost:3000` (full app, Postgres, `pnpm build && pnpm start`): review clip 71.5 s, no errors,
+  outbox back to `proposed` afterwards.
+- `pnpm typecheck`, `pnpm lint` clean · `pnpm test` 389/389 (no app code changed).
+
+### Deviations and interpretations
+1. **Caption bar position:** "at the bottom" is just above the honesty footer, not over it, so the footer stays
+   readable in every frame. The bar moves to the top when the target is in the lower third or would be covered.
+2. **Captions are verbatim**, including straight apostrophes and the pronouns as written ("her", "she", "his"). The
+   app's own text stays pronoun-free; CLAUDE.md's rule is about extraction summaries.
+3. **Extra points under the given captions** (no new captions): Maya's intro points at the three things it names
+   (Deal blockers, Your follow-ups, the Proposed actions link); Tom's intro at What we agreed and What Ledgerline owes
+   you; "Side by side" at both pane titles; "Both views share one transcript" also at Tom's 04:10 chip, lit by the same
+   quote; Priya's 03:40 shot also at the paired question; "Withheld from Riley" also at Sam's Rubric coverage. "A chip
+   in Maya's pane" is the 04:10 CFO chip. The recorder clicks the drawer's "Hide" before the Proposed actions shots.
+4. **Full-tour divider cards** (text unspecified): "Internal review" / "Interview" with "Follow-through · N of 3".
+5. **`build:static` reuses `.next/` as scratch**: when `record:demos` rebuilds `out/`, run `pnpm build` before
+   `pnpm start`.
+6. **Against the full app** the director strip shows the database's real delivery count (e.g. 4 deliveries · 3
+   duplicates after repeated seeds), not the static build's 2 · 1.
+7. **Extra outputs** not asked for: per-caption frames, timeline JSON, `--only`, `--out`, `--rebuild`, `--capture`.
+8. ffmpeg's `fps=1/5` samples land about 2.5 s into each 5 s window, so a few sampled frames catch a 0.25 s caption
+   fade. That's a transition, not a defect.
+9. Fonts are the system fonts in WSL (DejaVu Sans), as in the screenshots.

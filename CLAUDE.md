@@ -332,7 +332,8 @@ Core ideas the demo must make obvious:
                                                                  pass rate per item, caches nothing; never tune the prompt on it), `views:print`, `test`,
                                                                  `screenshots` (needs the app running; every page at 1440×900 into `screenshots/`), `drafts [--force]`
                                                                  (write/export the email drafts), `demo:reset` (every proposal back to proposed), `build:static`,
-                                                                 `serve:static`, `check:static-leaks`; `eval --fixtures` scores the committed fixtures without a DB.
+                                                                 `serve:static`, `check:static-leaks`, `record:demos` (captioned demo videos into `videos/`, gitignored; shot lists
+                                                                 in `scripts/demo-script.ts`); `eval --fixtures` scores the committed fixtures without a DB.
                                                                  - Run every acceptance check yourself before you say a prompt is done. Don't ask me to run what you can run.
                                                                  - Commit at the end of each prompt with a descriptive message.
                                                                  - At the end of each prompt, append a section to `docs/PROGRESS.md` (what now exists, key file paths, commands,

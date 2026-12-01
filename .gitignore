@@ -46,3 +46,6 @@ next-env.d.ts
 
 # pnpm screenshots output (regenerate any time)
 /screenshots/
+
+# pnpm record:demos output (regenerate any time)
+/videos/

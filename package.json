@@ -24,6 +24,7 @@
     "drafts": "tsx --conditions=react-server scripts/drafts.ts",
     "views:print": "tsx --conditions=react-server scripts/views-print.ts",
     "screenshots": "tsx scripts/screenshots.ts",
+    "record:demos": "tsx scripts/record-demos.ts",
     "demo:reset": "tsx --conditions=react-server scripts/demo-reset.ts",
     "test": "vitest run"
   },
